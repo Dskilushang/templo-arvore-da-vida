@@ -164,7 +164,19 @@ const translations = {
       error: 'Erro ao carregar os dados. Tente novamente.',
       logoutConfirm: 'Deseja terminar sessão?',
       demoMode: 'Modo demonstração — dados locais, sem ligação ao Supabase. As alterações não são guardadas.',
-      accessDenied: 'É necessário iniciar sessão para aceder a esta área.'
+      accessDenied: 'É necessário iniciar sessão para aceder a esta área.',
+      passwordTitle: 'Palavra-passe',
+      passwordIntro: 'Altere a palavra-passe da sua conta de administrador.',
+      currentPassword: 'Palavra-passe atual',
+      newPassword: 'Nova palavra-passe',
+      confirmPassword: 'Confirmar nova palavra-passe',
+      passwordSave: 'Alterar palavra-passe',
+      passwordMismatch: 'A nova palavra-passe e a confirmação não coincidem.',
+      passwordTooShort: 'A nova palavra-passe deve ter pelo menos 8 caracteres.',
+      passwordSame: 'A nova palavra-passe deve ser diferente da atual.',
+      passwordWrong: 'Palavra-passe atual incorreta.',
+      passwordUpdated: 'Palavra-passe alterada com sucesso.',
+      passwordNotAvailable: 'Disponível apenas com o Supabase ligado (modo real).'
     }
   },
 
@@ -327,7 +339,19 @@ const translations = {
       error: 'Erreur lors du chargement des données. Veuillez réessayer.',
       logoutConfirm: 'Voulez-vous vraiment vous déconnecter ?',
       demoMode: 'Mode démonstration — données locales, sans connexion à Supabase. Les modifications ne sont pas enregistrées.',
-      accessDenied: 'Vous devez vous connecter pour accéder à cet espace.'
+      accessDenied: 'Vous devez vous connecter pour accéder à cet espace.',
+      passwordTitle: 'Mot de passe',
+      passwordIntro: 'Changez le mot de passe de votre compte administrateur.',
+      currentPassword: 'Mot de passe actuel',
+      newPassword: 'Nouveau mot de passe',
+      confirmPassword: 'Confirmer le nouveau mot de passe',
+      passwordSave: 'Changer le mot de passe',
+      passwordMismatch: 'Le nouveau mot de passe et la confirmation ne correspondent pas.',
+      passwordTooShort: 'Le nouveau mot de passe doit contenir au moins 8 caractères.',
+      passwordSame: "Le nouveau mot de passe doit être différent de l'actuel.",
+      passwordWrong: 'Mot de passe actuel incorrect.',
+      passwordUpdated: 'Mot de passe modifié avec succès.',
+      passwordNotAvailable: 'Disponible uniquement avec Supabase connecté (mode réel).'
     }
   },
 
@@ -493,7 +517,19 @@ const translations = {
       error: 'Kuvanga mbi mu kuvukisa mambu.',
       logoutConfirm: 'Kubasika?',
       demoMode: 'Kizandu kia kumonisa — mambu ma lokal, ka me kwenda ku Supabase ve.',
-      accessDenied: 'Fwana kota na nkumbu mpi mfindu.'
+      accessDenied: 'Fwana kota na nkumbu mpi mfindu.',
+      passwordTitle: 'Mfindu kia nkutu',
+      passwordIntro: 'Soasa mfindu kia nkumbu aku ya bakani.',
+      currentPassword: 'Mfindu kia nkutu kia ntama',
+      newPassword: 'Mfindu kia nkutu kia mpa',
+      confirmPassword: 'Tatika mfindu kia nkutu kia mpa',
+      passwordSave: 'Soasa mfindu kia nkutu',
+      passwordMismatch: 'Mfindu kia mpa kele na kifani ko.',
+      passwordTooShort: 'Mfindu kia mpa fwana kuvanda na bite ni 8 to kuluta.',
+      passwordSame: 'Mfindu kia mpa fwana kuvandila ka mfindu kia ntama ko.',
+      passwordWrong: 'Mfindu kia nkutu kia ntama kele mbote ve.',
+      passwordUpdated: 'Mfindu kia nkutu kiasoamana.',
+      passwordNotAvailable: 'Ke kizolwa ve kaka na Supabase (mode ya kieleka).'
     }
   },
 
@@ -659,7 +695,19 @@ const translations = {
       error: 'Likambo na kozwa mikapo.',
       logoutConfirm: 'Kobima?',
       demoMode: 'Etanda ya demos — mikapo ya lokal, ezali kokende na Supabase te.',
-      accessDenied: 'Esengeli kokota liboso.'
+      accessDenied: 'Esengeli kokota liboso.',
+      passwordTitle: 'Motindo ya nkuku',
+      passwordIntro: 'Bongisa motindo ya nkuku ya compte na yo ya bokambi.',
+      currentPassword: 'Motindo ya nkuku ya ntango eza',
+      newPassword: 'Motindo ya nkuku ya sika',
+      confirmPassword: 'Tatola motindo ya nkuku ya sika',
+      passwordSave: 'Bongisa motindo ya nkuku',
+      passwordMismatch: 'Motindo ya sika na tatoli ezali ekokani te.',
+      passwordTooShort: 'Motindo ya sika esengeli kozala na bilembo 8 to eleki.',
+      passwordSame: 'Motindo ya sika esengeli kozala nde ntango eza te.',
+      passwordWrong: 'Motindo ya nkuku ya ntango eza ezali malamu te.',
+      passwordUpdated: 'Motindo ya nkuku ebongisami.',
+      passwordNotAvailable: 'Ekoki kaka na Supabase (mode ya solo).'
     }
   }
 };

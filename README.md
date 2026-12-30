@@ -139,7 +139,9 @@ window.APP_CONFIG = {
 **Projet actif :** `templo-arvore-da-vida-prod` — réf. `zotmixjydzgksmnaxoet`, région `eu-west-1`
 (`https://zotmixjydzgksmnaxoet.supabase.co`). La migration `supabase/migrations/001_init.sql`
 (tables, index, politiques RLS, données de départ) **y est déjà appliquée** : 7 départements
-et 6 activités sont en place. Le compte administrateur reste à créer (Authentication → Users).
+et 6 activités sont en place. Le compte administrateur `admin@temploarvoredavida.ao` existe
+(inscriptions publiques désactivées) ; son mot de passe temporaire est communiqué séparément et
+se change directement dans l'admin, onglet **Palavra-passe**.
 
 > L'ancien projet `fticplakkqyyyahnbqng` est en pause (inactif) et n'est plus utilisé.
 
@@ -151,12 +153,14 @@ et 6 activités sont en place. Le compte administrateur reste à créer (Authent
 | `membres` | `nom`, `departement`, `email`, `telephone`, `actif` | 🔒 authentifiés | authentifiés |
 | `rapports` | `nom`, `departement`, `fichier_url`, `statut` | 🔒 authentifiés | authentifiés |
 
-### Créer un compte administrateur
+### Compte administrateur
 
-1. Dans Supabase (projet `zotmixjydzgksmnaxoet`) : **Authentication → Users → Add user**
-   (email + mot de passe, cochez « Auto Confirm User »).
-2. Communiquez les identifiants à l'administrateur ; il se connecte via `admin.html`
-   (aucun mot de passe n'est stocké dans le code).
+- **Email :** `admin@temploarvoredavida.ao` (utilisateur créé dans Supabase Auth ; aucune
+  inscription publique — `disable_signup = true`).
+- **Mot de passe :** temporaire, communiqué hors du dépôt. Pour le changer : se connecter à
+  `admin.html` puis **Palavra-passe** (le mot de passe actuel est redemandé).
+- Pour créer un autre compte : Supabase (projet `zotmixjydzgksmnaxoet`) →
+  **Authentication → Users → Add user** (cochez « Auto Confirm User »).
 
 ---
 
