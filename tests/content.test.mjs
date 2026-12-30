@@ -196,6 +196,8 @@ test('page Politique de Privacidade présente, bilingue, liée depuis le site', 
   assert.match(html, /id="legal-title"/);
   assert.match(html, /data-legal-lang="pt"/);
   assert.match(html, /data-legal-lang="fr"/);
+  assert.match(html, /data-legal-lang="kg"/);
+  assert.match(html, /data-legal-lang="ln"/);
   assert.match(html, /src="i18n.js"/);
   assert.doesNotMatch(html, /admin123/);
   const idx = read('index.html');

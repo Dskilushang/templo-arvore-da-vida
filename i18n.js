@@ -946,6 +946,152 @@ if (typeof module !== 'undefined' && module.exports) {
         }
       ],
       back: 'Retour au site'
+    },
+    kg: {
+      title: 'Mambu ya kuvweka',
+      subtitle: 'Mambu ya kele na beto na nzila ya mambu na nge kana ke talaka site yayi.',
+      updated: 'Lukutikilu ya nsuka: 30 ya ngonda ya zole na zole ya mvula 2026',
+      sections: [
+        {
+          h: '1. Bantu beto',
+          p: [
+            'Site yayi kele site ya kimfumu ya kimvuka <strong>Templo Árvore da Vida — 4ª Geração (T.A.V.)</strong>, Nzo ya Nzambi Kimbanguiste, na Calemba 2, pene na PEP — Kilamba Kiaxi, Luanda, Angola.',
+            'Muntu ya ntete na kusunga mambu: kimvuka Templo Árvore da Vida (T.A.V.). Kusolusana: <a href="mailto:temploarvoredavida@gmail.com">temploarvoredavida@gmail.com</a> · 931 089 204 · 921 227 093 · 948 226 809 · 945 125 149.'
+          ]
+        },
+        {
+          h: '2. Mambu beto ke bakaka mpi na nki',
+          ul: [
+            '<strong>Fomu ya kusolusana</strong> — nkumbu, adrese ya email, nsangu mpi ndínga ya site. Nzila: kuvutula nsangu na nge. Ntinu: lumveka na nge, na ntangu ya kutinda fomu.',
+            '<strong>Kizandu kia bakani (lutwadisu)</strong> — nkumbu, kibundu, email mpi telefone ya bantu ba kimvuka, mpi mikanda ya kati. Mambu yayi <strong>ke monanaka ve na bantu yonso</strong>: kaka bakani ya ke kota na nkumbu mpi mfindu lenda mona. Nzila: kutwadisa luzingu lua nzo ya Nzambi.',
+            '<strong>Mikanda ya tekiniki</strong> — adrese IP, datu mpi ngonga, mutindu ya navigateur ke sonamaka na nzila ya muntu ke vweka site (Vercel) sambu na lutaninu mpi kisalu ya mbote ya site.',
+            '<strong>Cookies ve</strong> ya kusolisa bantu to ya kutanga bantu. Lukutikilu ya ndínga ke bikamaka kaka na kima na nge (memoire ya lokal ya navigateur) mpi ke tindamaka ve na beto.'
+          ]
+        },
+        {
+          h: '3. Bantu ya mambu ke kabwanaka na bo',
+          p: ['Mambu ke tekamaka ve mpi ke pesamaka ve sambu na kusolisa bantu. Ke salwaka kaka na bisalu ya kele na ntina sambu site ke sala mbote:'],
+          ul: [
+            '<strong>Formspree</strong> (Estados Unidos) — kubaka mpi kutinda nsangu ya fomu ya kusolusana.',
+            '<strong>Google</strong> (Gmail mpi Google Fonts, Estados Unidos) — kubaka nsangu na kisika temploarvoredavida@gmail.com mpi kutwisa bilembo ya ke sonamaka na site.',
+            '<strong>Supabase</strong> (Union Européenne, Irlande) — baza ya mambu ke vweka mambu ya kizandu kia bakani, na lutaninu ya nkumbu mpi mfindu.',
+            '<strong>Vercel</strong> (Estados Unidos) — kuvweka site mpi mikanda ya tekiniki.'
+          ],
+          note: 'Bisalu yayi lenda vanda na nganda ya Angola: mambu na nge lenda nata mpi kusalwa na mikili ya nkaka, mingi na Estados Unidos.'
+        },
+        {
+          h: '4. Ngonga ikwa beto ke vweka',
+          ul: [
+            'Nsangu ya fomu ya kusolusana: nsangu yonso ke talamaka na kati ya <strong>bazu 7</strong> na nima ya kukaba. Oyo kele ve na ntina ya mvula na mvula sambu na kimvuka ke fwisamaka; oyo ke bikala ke vwekamaka kaka na ntangu yo ke sadisaka mpi lenda fwisama na ntangu yonso kana muntu yina tindaka yo me lomba.',
+            'Mambu ya bantu: na ntangu yina muntu kele na kimvuka; ke fwisamaka kana me basika.',
+            'Mikanda ya tekiniki ya muntu ke vweka site: na kutadila ngonga ya Vercel (ntangu ya nkufi).'
+          ]
+        },
+        {
+          h: '5. Binatoni na nge',
+          p: [
+            'Lenda lomba na ntangu yonso kutala mambu na nge, kubongisa to kufwisa yo, mpi kubasisa lumveka ya fomu ya kusolusana. Sonika kaka na <a href="mailto:temploarvoredavida@gmail.com">temploarvoredavida@gmail.com</a> to benga na nimero mosi ya ke na zulu. Beto ta vutula na ntangu ya mbote.'
+          ]
+        },
+        {
+          h: '6. Lutaninu',
+          p: [
+            'Site ke salaka na nzila ya kufwa (HTTPS). Kuzwa kizandu kia bakani ke lutanamaka na mfindu ya mosi mosi mpi mambu ya bantu ke monanaka ve na bantu yonso. Kansi, ata sistemes mosi ke lungisaka ve ntete: kubika tindila mambu ya nsweka na fomu ya kusolusana.'
+          ]
+        },
+        {
+          h: '7. Cookies',
+          p: [
+            'Site yayi <strong>ke salaka ve na cookies</strong> mpi ke tangaka ve bantu. Yo yina kele ve na mboka ya kudinda.'
+          ]
+        },
+        {
+          h: '8. Mabongisilu',
+          p: [
+            'Mambu yayi lenda soamana. Datu ya kubongisa ya nsuka ke monanaka ntangu yonso na ntete ya ditata yayi.'
+          ]
+        },
+        {
+          h: '9. Ntendula',
+          p: [
+            'Mukanda yayi kele mambu ya tekiniki mpi ke nungaka ve lukumbu ya nkanda ya bantu ya mayele. Kana nge ke na badilu na mambu na nge, tala muntu ya mayele.'
+          ]
+        }
+      ],
+      back: 'Vutuka ku site'
+    },
+    ln: {
+      title: 'Mibeko ya Nkukunu',
+      subtitle: 'Oyo tosalaka na mikapo na yo tango ozali kotala site oyo.',
+      updated: 'Mbongisami ya suka: 30 ya sanza ya libwa na mibale ya mobu 2026',
+      sections: [
+        {
+          h: '1. Biso nde banani',
+          p: [
+            'Site oyo ezali site ya leta ya lingomba <strong>Templo Árvore da Vida — 4ª Geração (T.A.V.)</strong>, Ndako ya Nzambi Kimbanguiste, na Calemba 2, pene na PEP — Kilamba Kiaxi, Luanda, Angola.',
+            'Moto ya bokambi na mikapo: lingomba Templo Árvore da Vida (T.A.V.). Kobenga biso: <a href="mailto:temploarvoredavida@gmail.com">temploarvoredavida@gmail.com</a> · 931 089 204 · 921 227 093 · 948 226 809 · 945 125 149.'
+          ]
+        },
+        {
+          h: '2. Mikapo tokoko mpe mpo na nini',
+          ul: [
+            '<strong>Formulaire ya kobenga biso</strong> — nkombo, adrese ya email, nsango mpe monoko oyo oponi na site. Ntina: kozongela yo eyano. Ndandanda: bolingi na yo, tango otindi formulaire.',
+            '<strong>Esika ya bakambi (bokambi)</strong> — nkombo, mosala, email mpe telefone ya bato ya lingomba, elongo na mikanda ya kati. Mikapo oyo <strong>ezali polele te</strong>: kaka bakambi oyo bakoti na nkombo mpe motindo nde bakoki kotala. Ntina: bokambi ya bomoi ya ndako ya Nzambi.',
+            '<strong>Mikanda ya teknik</strong> — adrese IP, datu elongo na ngonga, lolenge ya navigateur, ekomamaka na nzela ya moto oyo azali kozwa site (Vercel) mpo na bokengi mpe mosala malamu ya site.',
+            '<strong>Cookies te</strong> ya kobakisa bato to ya kotanga bato. Boponi ya monoko ebombamaka kaka na esaleli na yo (memoire ya lokal ya navigateur) mpe etindamaka te epai na biso.'
+          ]
+        },
+        {
+          h: '3. Bato oyo mikapo ekabolami na bango',
+          p: ['Mikapo etɛkɛmɛkɛ te mpe epesamaka te mpo na piblisite. Esalemaka kaka na bisaleli oyo esengeli mpo site esalaka malamu:'],
+          ul: [
+            '<strong>Formspree</strong> (Estados Unidos) — kozwa mpe kotinda nsango ya formulaire ya kobenga biso.',
+            '<strong>Google</strong> (Gmail mpe Google Fonts, Estados Unidos) — kozwa nsango na boite temploarvoredavida@gmail.com mpe kozwa bilembo ya kokoma oyo esalelami na site.',
+            '<strong>Supabase</strong> (Union Européenne, Irlande) — baz ya mikapo oyo ebombaka makambo ya esika ya bakambi, na bokengi ya nkombo mpe motindo.',
+            '<strong>Vercel</strong> (Estados Unidos) — kobomba site mpe mikanda ya teknik.'
+          ],
+          note: 'Bisaleli oyo ekoki kozala libanda ya Angola: mikapo na yo ekoki komemamaka mpe kosalemaka na mikili mosusu, mingi na Estados Unidos.'
+        },
+        {
+          h: '4. Boumeli boni tobombaka yango',
+          ul: [
+            'Nsango ya formulaire ya kobenga biso: nsango nyonso etalelamaka na boumeli ya <strong>mikolo 7</strong> nsima ya kozwama. Oyo ezali na ntina te ya libela mpo na lingomba ekolimwisama; oyo ekokomaka ebombamaka kaka tango ezali na ntina mpe ekoki kolimwisama tango nyonso soki moto oyo etindaki yo asengi.',
+            'Mikapo ya bato: tango moto azali na lingomba; ekolimwisama tango akobima.',
+            'Mikanda ya teknik ya mobombi: na boumeli ya momesano ya Vercel (tanga mokuse).'
+          ]
+        },
+        {
+          h: '5. Makoki na yo',
+          p: [
+            'Okoki kosenga tango nyonso kotala mikapo na yo, kobongisa to kolimwisa yango, mpe kolongola bolingi oyo opesaki mpo na formulaire ya kobenga biso. Koma kaka na <a href="mailto:temploarvoredavida@gmail.com">temploarvoredavida@gmail.com</a> to benga nimero moko ya oyo ezali na likolo. Tokozongela yo na boumeli malamu.'
+          ]
+        },
+        {
+          h: '6. Bokengi',
+          p: [
+            'Site esalelaka nzela ya kufungama te (HTTPS). Kokota na esika ya bakambi ekengamaka na motindo ya moto moko moko mpe mikapo ya bato ezali polele te. Kasi, ata bisaleli nyonso ezali te malamu libela: kotinda mikapo ya nkuku na formulaire ya kobenga biso te.'
+          ]
+        },
+        {
+          h: '7. Cookies',
+          p: [
+            'Site oyo <strong>esalelaka cookies te</strong> mpe etangaka bato te. Yango wana ezali na bandeau ya bolingi te.'
+          ]
+        },
+        {
+          h: '8. Mbongisami',
+          p: [
+            'Mibeko oyo ekoki kobongisama. Datumu ya mbongisami ya suka ezalaka ntango nyonso na likolo ya lokasa oyo.'
+          ]
+        },
+        {
+          h: '9. Eleke',
+          p: [
+            'Mokanda oyo ezali nyongso ya teknik mpe ezali te esika ya toli ya mobeko. Soki ozali na mituna na makoki na yo, tala moto ya mayele.'
+          ]
+        }
+      ],
+      back: 'Zonga na site'
     }
   };
 
@@ -962,6 +1108,7 @@ if (typeof module !== 'undefined' && module.exports) {
 
   function render(lang) {
     var data = CONTENT[lang] || CONTENT.pt;
+    var provisional = (lang === 'kg' || lang === 'ln');
     document.documentElement.lang = lang;
     document.title = data.title + ' — Templo Árvore da Vida';
     var h1 = document.getElementById('legal-title');
@@ -969,7 +1116,11 @@ if (typeof module !== 'undefined' && module.exports) {
     var sub = document.getElementById('legal-subtitle');
     if (sub) sub.textContent = data.subtitle;
     var upd = document.getElementById('legal-updated');
-    if (upd) upd.textContent = data.updated;
+    if (upd) {
+      upd.textContent = data.updated + (provisional
+        ? (lang === 'kg' ? ' — Traduction provisoire, à valider par la communauté.' : ' — Traduction provisoire, à valider par la communauté.')
+        : '');
+    }
     var back = document.getElementById('legal-back');
     if (back) back.textContent = data.back;
     var mount = document.getElementById('legal-content');
