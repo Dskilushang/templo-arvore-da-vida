@@ -267,3 +267,23 @@ le temps de l'activité + 30 jours).
 
 Note : en mode démonstration (sans Supabase), un seul événement et un seul groupe d'exemple
 sont affichés, marqués « Exemplo » — rien d'officiel n'est inventé.
+
+### 4.11 Icônes Bootstrap Icons + page « Pedidos » (30/12/2026)
+
+- **Bootstrap Icons v1.13.2** (licence MIT) copié en local dans
+  `assets/vendor/bootstrap-icons/` (CSS + woff2 + woff + licence) — aucun CDN.
+  Les glyphes Unicode de l'administration (▦ ◷ ☺ ▤ ◉ …) et le bouton thème sont
+  remplacés par de vraies icônes (`bi-speedometer2`, `bi-calendar-week`, `bi-people`,
+  `bi-megaphone`, `bi-key`, `bi-sun` / `bi-moon-stars`…).
+- **`pedidos.html` — page « Pedidos » (Demandes)**, inspirée de la page « Sacramentos »
+  des annexes mais transposée à la communauté (aucun sacrement, aucun paiement) :
+  demande de prière, visite, conseil spirituel, action sociale / aide, autre sujet.
+  Formulaire (nom, email, téléphone, message, honeypot), enregistré dans `inscriptions`
+  avec `type = 'demande'` ; visible dans l'administration (rubrique *Inscrições*).
+- Traductions 4 langues (PT/FR/KG/LN), liens depuis l'accueil (Contact + pied de page),
+  le pied de page des pages Événements/Groupes et le `sitemap.xml`.
+- Politique de confidentialité (4 langues) : mention des demandes.
+- Base : migration `002` mise à jour (`'demande'`) + `003_inscriptions_demandes.sql`.
+
+Pistes non retenues des annexes : sacrements (propres à l'Église catholique), boutique,
+paiement, compte membre, jeux, lecteur de leçons.

@@ -63,6 +63,7 @@ par défaut**. Les autres langues sont des options activées par le visiteur (vo
 ├── index.html              # Site vitrine public (4 langues)
 ├── evenements.html         # Agenda des événements + formulaire d'inscription
 ├── groupes.html            # Groupes de la communauté + formulaire d'inscription
+├── pedidos.html            # Demandes (prière, visite, conseil, action sociale)
 ├── admin.html              # Espace d'administration (login + dashboard)
 ├── privacidade.html        # Politique de confidentialité (4 langues)
 ├── style.css               # Feuille de styles unique (palette vert / or / ivoire)
@@ -80,10 +81,13 @@ par défaut**. Les autres langues sont des options activées par le visiteur (vo
 │   │   ├── logo-templo-arvore-da-vida.png / .webp   # logotype officiel
 │   │   ├── cartaz-oficial.jpg                        # cartaz officiel (programme + contacts)
 │   │   └── favicon-128.png
-│   └── vendor/supabase-2.120.1.js
+│   └── vendor/
+│       ├── supabase-2.120.1.js
+│       └── bootstrap-icons/          # icônes Bootstrap Icons v1.13.2 (MIT, en local)
 ├── supabase/migrations/
 │   ├── 001_init.sql        # Schéma des tables + politiques RLS + seed
-│   └── 002_evenements_groupes.sql  # evenements, groupes, inscriptions + RLS
+│   ├── 002_evenements_groupes.sql  # evenements, groupes, inscriptions + RLS
+│   └── 003_inscriptions_demandes.sql  # type 'demande' pour les demandes
 ├── tests/                  # Tests unitaires et de fumée
 ├── scripts/check-links.mjs # Vérification des liens locaux
 ├── .env.example            # Modèle de configuration locale (config.local.js)

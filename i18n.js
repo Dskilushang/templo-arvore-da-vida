@@ -36,6 +36,7 @@ const translations = {
       events: 'Eventos',
       groups: 'Grupos',
       subscriptions: 'Inscrições',
+      requests: 'Pedidos',
     },
     langNames: { pt: 'Português', fr: 'Français', kg: 'Kikongo', ln: 'Lingala' },
     theme: { toDark: 'Tema escuro', toLight: 'Tema claro' },
@@ -136,6 +137,32 @@ const translations = {
       honeypot: 'Deixe este campo vazio',
       privacyNote: 'Os seus dados servem apenas para responder à sua inscrição.'
     },
+    requests: {
+      title: 'Pedidos',
+      lead: 'Envie um pedido de oração, uma visita, um pedido de conselho ou outro assunto. A equipa da comunidade lê e entra em contacto.',
+      formTitle: 'Enviar um pedido',
+      type: 'Assunto',
+      chooseType: 'Escolha o assunto',
+      types: {
+        priere: 'Pedido de oração',
+        visite: 'Pedido de visita',
+        conseil: 'Conselho espiritual',
+        action: 'Acção social / Ajuda',
+        autre: 'Outro assunto'
+      },
+      name: 'O seu nome',
+      email: 'O seu email',
+      phone: 'Telefone',
+      message: 'A sua mensagem',
+      send: 'Enviar pedido',
+      sending: 'A enviar…',
+      success: 'O seu pedido foi enviado. A comunidade vai ler e responder com cuidado.',
+      error: 'Ocorreu um erro ao enviar. Tente novamente.',
+      honeypot: 'Deixe este campo vazio',
+      privacyNote: 'Os seus dados são usados apenas para responder ao seu pedido.',
+      seePage: 'Enviar um pedido',
+      contactIntro: 'Prefere escrever-nos diretamente? Use o formulário de contacto ou ligue-nos.'
+    },
     departments: {
       title: 'Departamentos',
       subtitle: 'Os ministérios que animam a vida da igreja.',
@@ -231,6 +258,7 @@ const translations = {
       subscriptionsNote: 'Pedidos enviados pelos formulários do site (eventos e grupos).',
       typeEvent: 'Evento',
       typeGroup: 'Grupo',
+      typeRequest: 'Pedido',
     }
   },
 
@@ -265,6 +293,7 @@ const translations = {
       events: 'Événements',
       groups: 'Groupes',
       subscriptions: 'Inscriptions',
+      requests: 'Demandes',
     },
     langNames: { pt: 'Portugais', fr: 'Français', kg: 'Kikongo', ln: 'Lingala' },
     theme: { toDark: 'Thème sombre', toLight: 'Thème clair' },
@@ -365,6 +394,32 @@ const translations = {
       honeypot: "Laissez ce champ vide",
       privacyNote: "Vos données servent uniquement à répondre à votre inscription."
     },
+    requests: {
+      title: "Demandes",
+      lead: "Envoyez une demande de prière, une visite, un conseil ou un autre sujet. L'équipe de la communauté lit votre message et vous contacte.",
+      formTitle: "Envoyer une demande",
+      type: "Sujet",
+      chooseType: "Choisissez le sujet",
+      types: {
+        priere: "Demande de prière",
+        visite: "Demande de visite",
+        conseil: "Conseil spirituel",
+        action: "Action sociale / Aide",
+        autre: "Autre sujet"
+      },
+      name: "Votre nom",
+      email: "Votre e-mail",
+      phone: "Téléphone",
+      message: "Votre message",
+      send: "Envoyer la demande",
+      sending: "Envoi en cours…",
+      success: "Votre demande a été envoyée. La communauté la lira et vous répondra avec attention.",
+      error: "Une erreur s'est produite. Réessayez.",
+      honeypot: "Laissez ce champ vide",
+      privacyNote: "Vos données servent uniquement à répondre à votre demande.",
+      seePage: "Envoyer une demande",
+      contactIntro: "Vous préférez nous écrire directement ? Utilisez le formulaire de contact ou appelez-nous."
+    },
     departments: {
       title: 'Départements',
       subtitle: 'Les ministères qui animent la vie de l\'église.',
@@ -460,6 +515,7 @@ const translations = {
       subscriptionsNote: 'Demandes envoyées depuis les formulaires du site (événements et groupes).',
       typeEvent: 'Événement',
       typeGroup: 'Groupe',
+      typeRequest: 'Demande',
     }
   },
 
@@ -497,6 +553,7 @@ const translations = {
       events: 'Bisalu bia mvu',
       groups: 'Bibundu',
       subscriptions: 'Kusonama',
+      requests: 'Kulomba',
     },
     langNames: { pt: 'Português', fr: 'Français', kg: 'Kikongo', ln: 'Lingala' },
     theme: { toDark: 'Mwtindu ya mpimpa', toLight: 'Mwtindu ya mwini' },
@@ -597,6 +654,32 @@ const translations = {
       honeypot: 'Bika kisika muna ve',
       privacyNote: 'Mambu na nge osalelwaka kaka mu kuvutula.'
     },
+    requests: {
+      title: 'Mambu ya kulomba',
+      lead: 'Tinda kulomba na nkunga, lukutakanu, ndongisilu to mambu ya nkaka. Bantu ba nzo ya Nzambi ke tangaka mpe ke solusanaka na nge.',
+      formTitle: 'Tinda kulomba',
+      type: 'Mambu',
+      chooseType: 'Pona mambu',
+      types: {
+        priere: 'Kulomba na nkunga',
+        visite: 'Kulomba lukutakanu',
+        conseil: 'Ndongisilu ya mpeve',
+        action: 'Kusadisa bantu / Lusadisu',
+        autre: 'Mambu ya nkaka'
+      },
+      name: 'Nkumbu na nge',
+      email: 'Email na nge',
+      phone: 'Telefone',
+      message: 'Nsangu na nge',
+      send: 'Tinda kulomba',
+      sending: 'Ke natinda…',
+      success: 'Kulomba na nge kutumwa. Nzo ya Nzambi ke tanga mpe ke vutula na dikele.',
+      error: 'Kuvwanda na ntinu. Mekula mpe kusala.',
+      honeypot: 'Bika kisika muna ve',
+      privacyNote: 'Mambu na nge osalelwaka kaka mu kuvutula.',
+      seePage: 'Tinda kulomba',
+      contactIntro: 'Kana olingi kusonika beto, sadila fomu ya kusolusana to bunga telefone.'
+    },
     departments: {
       title: 'Bibundu',
       subtitle: 'Mabundu ke twadisa kisalu kia nzo ya Nzambi.',
@@ -692,6 +775,7 @@ const translations = {
       subscriptionsNote: 'Mambu ma kutumwa na ba formulaires ya site (makita mpi bibundu).',
       typeEvent: 'Lukutakanu',
       typeGroup: 'Kibundu',
+      typeRequest: 'Kulomba',
     }
   },
 
@@ -729,6 +813,7 @@ const translations = {
       events: 'Makambo ya tango',
       groups: 'Bingómbá',
       subscriptions: 'Bokomi nkombo',
+      requests: 'Mabondeli',
     },
     langNames: { pt: 'Português', fr: 'Français', kg: 'Kikongo', ln: 'Lingala' },
     theme: { toDark: 'Lolenge ya molili', toLight: 'Lolenge ya pole' },
@@ -829,6 +914,32 @@ const translations = {
       honeypot: 'Tika esika oyo pamba',
       privacyNote: 'Makambo na yo esalelami kaka mpo ya kozongela yo.'
     },
+    requests: {
+      title: 'Mabondeli',
+      lead: 'Tinda libondeli ya losambo, ya bokambi, ya kosalisa to ya likambo mosusu. Bato ya ndako ya Nzambi bakotanga mpe bakobenga yo.',
+      formTitle: 'Tinda libondeli',
+      type: 'Likambo',
+      chooseType: 'Pona likambo',
+      types: {
+        priere: 'Libondeli ya losambo',
+        visite: 'Libondeli ya bokambi',
+        conseil: 'Toli ya molimo',
+        action: 'Kosalisa bato / Lisalisi',
+        autre: 'Lilambo mosusu'
+      },
+      name: 'Nkombo na yo',
+      email: 'Email na yo',
+      phone: 'Telefone',
+      message: 'Nsango na yo',
+      send: 'Tinda libondeli',
+      sending: 'Ezali kotinda…',
+      success: 'Libondeli na yo etindami. Ndako ya Nzambi ekotanga mpe ekobenga yo.',
+      error: 'Ezali na bosolo te. Kutu yo mayele.',
+      honeypot: 'Tika esika oyo pamba',
+      privacyNote: 'Makambo na yo esalelami kaka mpo ya kozongela yo.',
+      seePage: 'Tinda libondeli',
+      contactIntro: 'Soki olingi kokoma biso, sadela formulaire ya kobenga biso to benga biso kwa telefone.'
+    },
     departments: {
       title: 'Misala',
       subtitle: 'Misala oyo ezali kotambwisa bomoyi ya ndako ya Nzambi.',
@@ -924,6 +1035,7 @@ const translations = {
       subscriptionsNote: 'Mabondeli oyo etindami na ba formulaires ya site (makita mpi bingómbá).',
       typeEvent: 'Likita',
       typeGroup: 'Lingómbá',
+      typeRequest: 'Libondeli',
     }
   }
 };
@@ -1026,6 +1138,7 @@ if (typeof module !== 'undefined' && module.exports) {
           ul: [
             '<strong>Formulário de contacto</strong> — nome, endereço de email, mensagem e a língua escolhida no site. Finalidade: responder ao seu pedido. Base: o seu consentimento, ao enviar o formulário.',
             '<strong>Inscrições em eventos e grupos</strong> — nome, email, telefone e mensagem facultativa enviados pelos formulários das páginas « Eventos » e « Grupos ». Finalidade: organizar a actividade e entrar em contacto. Base: o seu consentimento, ao enviar o formulário. Visível apenas para a administração da comunidade.',
+            '<strong>Pedidos (oração, visita, conselho, acção social)</strong> — nome, email, telefone e mensagem enviados pela página « Pedidos ». Finalidade: responder com cuidado. Base: o seu consentimento, ao enviar o formulário. Visível apenas para a administração da comunidade e eliminado depois de tratado.',
             '<strong>Área reservada (administração)</strong> — nome, departamento, email e telefone de membros da comunidade, bem como relatórios internos. Estes dados <strong>não são públicos</strong>: só os administradores autenticados lhes podem aceder. Finalidade: gestão da vida da igreja.',
             '<strong>Registos técnicos</strong> — o endereço IP, a data e hora e o tipo de navegador são registados automaticamente pelo alojador (Vercel) para segurança e funcionamento do site.',
             '<strong>Nenhum cookie</strong> de publicidade ou de estatística é usado. A escolha de língua fica guardada apenas no seu aparelho (memória local do navegador) e não é enviada para nós.'
@@ -1101,6 +1214,7 @@ if (typeof module !== 'undefined' && module.exports) {
           ul: [
             '<strong>Formulaire de contact</strong> — nom, adresse email, message et langue choisie sur le site. Finalité : répondre à votre demande. Base : votre consentement, au moment de l\u2019envoi.',
             '<strong>Inscriptions aux événements et aux groupes</strong> — nom, email, téléphone et message facultatif envoyés par les formulaires des pages « Événements » et « Groupes ». Finalité : organiser l\u2019activité et vous contacter. Base : votre consentement, au moment de l\u2019envoi. Visibles uniquement par l\u2019administration de la communauté.',
+            '<strong>Demandes (prière, visite, conseil, action sociale)</strong> — nom, email, téléphone et message envoyés par la page « Demandes ». Finalité : répondre avec attention. Base : votre consentement, au moment de l\u2019envoi. Visibles uniquement par l\u2019administration de la communauté et supprimées après traitement.',
             '<strong>Espace réservé (administration)</strong> — nom, département, email et téléphone des membres de la communauté, ainsi que des rapports internes. Ces données <strong>ne sont pas publiques</strong> : seuls les administrateurs connectés y ont accès. Finalité : gestion de la vie de l\u2019église.',
             '<strong>Journaux techniques</strong> — l\u2019adresse IP, la date et l\u2019heure, le type de navigateur sont enregistrés automatiquement par l\u2019hébergeur (Vercel) pour la sécurité et le bon fonctionnement du site.',
             '<strong>Aucun cookie</strong> publicitaire ou statistique n\u2019est utilisé. Le choix de langue reste sur votre appareil (mémoire locale du navigateur) et ne nous est pas transmis.'
@@ -1176,6 +1290,7 @@ if (typeof module !== 'undefined' && module.exports) {
           ul: [
             '<strong>Fomu ya kusolusana</strong> — nkumbu, adrese ya email, nsangu mpi ndínga ya site. Nzila: kuvutula nsangu na nge. Ntinu: lumveka na nge, na ntangu ya kutinda fomu.',
             '<strong>Kusonama mu makita mpi bibundu</strong> — nkumbu, email, telefone mpi nsangu oyo kutumwa na ba fomu ya bakasa « Bisalu bia mvu » mpi « Bibundu ». Nzila: kubongisa kisalu mpi kosolusana na nge. Ntinu: lumveka na nge. Bakani kaka lenda mona.',
+            '<strong>Kulomba (nkunga, lukutakanu, ndongisilu, kusadisa bantu)</strong> — nkumbu, email, telefone mpi nsangu oyo kutumwa na bakasa « Kulomba ». Nzila: kuvutula na dikele. Ntinu: lumveka na nge. Bakani kaka lenda mona mpi ke fwisamaka na nima ya kusala.',
             '<strong>Kizandu kia bakani (lutwadisu)</strong> — nkumbu, kibundu, email mpi telefone ya bantu ba kimvuka, mpi mikanda ya kati. Mambu yayi <strong>ke monanaka ve na bantu yonso</strong>: kaka bakani ya ke kota na nkumbu mpi mfindu lenda mona. Nzila: kutwadisa luzingu lua nzo ya Nzambi.',
             '<strong>Mikanda ya tekiniki</strong> — adrese IP, datu mpi ngonga, mutindu ya navigateur ke sonamaka na nzila ya muntu ke vweka site (Vercel) sambu na lutaninu mpi kisalu ya mbote ya site.',
             '<strong>Cookies ve</strong> ya kusolisa bantu to ya kutanga bantu. Lukutikilu ya ndínga ke bikamaka kaka na kima na nge (memoire ya lokal ya navigateur) mpi ke tindamaka ve na beto.'
@@ -1251,6 +1366,7 @@ if (typeof module !== 'undefined' && module.exports) {
           ul: [
             '<strong>Formulaire ya kobenga biso</strong> — nkombo, adrese ya email, nsango mpe monoko oyo oponi na site. Ntina: kozongela yo eyano. Ndandanda: bolingi na yo, tango otindi formulaire.',
             '<strong>Kokomisa nkombo na makambo mpe bingómbá</strong> — nkombo, email, telefone mpe nsango oyo etindami na ba formulaire ya bakasa « Makambo ya tango » mpe « Bingómbá ». Ntina: kobongisa mosala mpe kobenga yo. Ndandaka: bolingi na yo. Bakambi kaka bakoki komona.',
+            '<strong>Mabondeli (losambo, bokambi, lisalisi, kosalisa bato)</strong> — nkombo, email, telefone mpe nsango oyo etindami na lokasa « Mabondeli ». Ntina: kozongela na bokasi. Ndandaka: bolingi na yo. Bakambi kaka bakoki komona mpe elimwamaka na nsima ya kosalela.',
             '<strong>Esika ya bakambi (bokambi)</strong> — nkombo, mosala, email mpe telefone ya bato ya lingomba, elongo na mikanda ya kati. Mikapo oyo <strong>ezali polele te</strong>: kaka bakambi oyo bakoti na nkombo mpe motindo nde bakoki kotala. Ntina: bokambi ya bomoi ya ndako ya Nzambi.',
             '<strong>Mikanda ya teknik</strong> — adrese IP, datu elongo na ngonga, lolenge ya navigateur, ekomamaka na nzela ya moto oyo azali kozwa site (Vercel) mpo na bokengi mpe mosala malamu ya site.',
             '<strong>Cookies te</strong> ya kobakisa bato to ya kotanga bato. Boponi ya monoko ebombamaka kaka na esaleli na yo (memoire ya lokal ya navigateur) mpe etindamaka te epai na biso.'

@@ -27,6 +27,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script src="theme.js"></script>
+  <link rel="stylesheet" href="assets/vendor/bootstrap-icons/bootstrap-icons.min.css">
   <link rel="stylesheet" href="style.css">
 </head>
 <body class="site-body">
@@ -240,7 +241,10 @@
               <label for="contact-website" data-i18n="contact.honeypot">Deixe este campo vazio</label>
               <input id="contact-website" name="_gotcha" type="text" tabindex="-1" autocomplete="off">
             </div>
-            <button class="btn btn-primary" type="submit" data-i18n="contact.send">Enviar mensagem</button>
+            <div class="form-actions">
+              <button class="btn btn-primary" type="submit" data-i18n="contact.send">Enviar mensagem</button>
+              <a class="btn btn-ghost-dark" href="pedidos.html" data-i18n="requests.seePage">Enviar um pedido</a>
+            </div>
             <p class="form-message" id="form-message" hidden></p>
             <p class="form-legal"><a href="privacidade.html" data-i18n="footer.privacy">Política de Privacidade</a></p>
           </form>
@@ -276,7 +280,7 @@
       <div class="footer-meta">
         <p><span id="footer-year">2026</span> · Templo Árvore da Vida · <span data-i18n="footer.rights">Todos os direitos reservados.</span></p>
         <p><a href="mailto:temploarvoredavida@gmail.com">temploarvoredavida@gmail.com</a> · <a href="#contact" data-i18n="nav.contact">Contacto</a></p>
-        <p><a href="evenements.html" data-i18n="nav.events">Eventos</a> · <a href="groupes.html" data-i18n="nav.groups">Grupos</a> · <a href="privacidade.html" data-i18n="footer.privacy">Política de Privacidade</a> · <a href="admin.html" data-i18n="nav.admin">Área reservada</a></p>
+        <p><a href="evenements.html" data-i18n="nav.events">Eventos</a> · <a href="groupes.html" data-i18n="nav.groups">Grupos</a> · <a href="pedidos.html" data-i18n="nav.requests">Pedidos</a> · <a href="privacidade.html" data-i18n="footer.privacy">Política de Privacidade</a> · <a href="admin.html" data-i18n="nav.admin">Área reservada</a></p>
       </div>
     </div>
   </footer>

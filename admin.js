@@ -547,7 +547,9 @@
     var rowsHtml = rows.length
       ? rows.map(function (item) {
           var when = Utils.formatDate(item.created_at, currentLang);
-          var typeLabel = item.type === 'evenement' ? t('admin.typeEvent') : t('admin.typeGroup');
+          var typeLabel = item.type === 'evenement' ? t('admin.typeEvent')
+            : item.type === 'demande' ? t('admin.typeRequest')
+            : t('admin.typeGroup');
           return '<li class="row crud-row">' +
             '<span class="row-main">' +
               '<span class="badge-soft">' + esc(typeLabel) + '</span> ' +

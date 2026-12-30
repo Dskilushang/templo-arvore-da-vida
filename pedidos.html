@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="pt" data-lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pedidos — Templo Árvore da Vida</title>
+  <meta name="description" content="Pedidos ao Templo Árvore da Vida — comunidade kimbanguista em Calemba 2, junto à PEP, Kilamba Kiaxi, Luanda, Angola. Pedido de oração, visita, conselho espiritual ou acção social.">
+  <meta name="theme-color" content="#0d2b22">
+  <link rel="canonical" href="https://templo-arvore-da-vida.vercel.app/pedidos.html">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://templo-arvore-da-vida.vercel.app/pedidos.html">
+  <meta property="og:site_name" content="Templo Árvore da Vida (T.A.V.)">
+  <meta property="og:title" content="Pedidos — Templo Árvore da Vida">
+  <meta property="og:description" content="Envie um pedido de oração, uma visita ou outro assunto à comunidade kimbanguista Templo Árvore da Vida, em Calemba 2, Luanda.">
+  <meta property="og:image" content="https://templo-arvore-da-vida.vercel.app/assets/img/cartaz-oficial.jpg">
+  <meta property="og:locale" content="pt_AO">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" sizes="128x128" href="assets/img/favicon-128.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="theme.js"></script>
+  <link rel="stylesheet" href="assets/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="site-body">
+  <a class="skip-link" href="#main">Saltar para o conteúdo</a>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="Templo Árvore da Vida — início">
+        <span class="brand-mark" aria-hidden="true">
+          <img src="assets/img/favicon-128.png" alt="" width="44" height="44" loading="eager">
+        </span>
+        <span class="brand-stack">
+          <span class="brand-text">
+            <strong data-i18n="brand.name">Templo</strong>
+            <em data-i18n="brand.highlight">Árvore</em>
+            <span data-i18n="brand.suffix">da Vida</span>
+          </span>
+          <span class="brand-sigle" data-i18n="brand.sigle">T.A.V. — 4ª Geração</span>
+        </span>
+      </a>
+
+      <button class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="primary-nav" id="primary-nav" aria-label="Navegação principal">
+        <ul>
+          <li><a href="index.html" data-i18n="nav.home">Início</a></li>
+          <li><a href="index.html#about" data-i18n="nav.about">Sobre nós</a></li>
+          <li><a href="index.html#activities" data-i18n="nav.activities">Actividades</a></li>
+          <li><a href="evenements.html" data-i18n="nav.events">Eventos</a></li>
+          <li><a href="groupes.html" data-i18n="nav.groups">Grupos</a></li>
+          <li><a href="pedidos.html" aria-current="page" data-i18n="nav.requests">Pedidos</a></li>
+          <li><a href="index.html#gallery" data-i18n="nav.gallery">Galeria</a></li>
+          <li><a href="index.html#contact" data-i18n="nav.contact">Contacto</a></li>
+        </ul>
+        <div class="header-actions">
+          <span data-theme-mount></span>
+          <div class="lang-switch" role="group" aria-label="Idioma / Langue / Ndínga">
+            <button type="button" class="lang-btn" data-lang="pt" aria-pressed="true" title="Português">PT</button>
+            <button type="button" class="lang-btn" data-lang="fr" aria-pressed="false" title="Français">FR</button>
+            <button type="button" class="lang-btn" data-lang="kg" aria-pressed="false" title="Kikongo">KG</button>
+            <button type="button" class="lang-btn" data-lang="ln" aria-pressed="false" title="Lingala">LN</button>
+          </div>
+          <a class="btn btn-outline btn-sm" href="admin.html" data-i18n="nav.admin">Área reservada</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="container">
+        <p class="page-hero-kicker" data-i18n="brand.sigle">T.A.V. — 4ª Geração</p>
+        <h1 data-i18n="requests.title">Pedidos</h1>
+        <p class="lead" data-i18n="requests.lead"></p>
+      </div>
+    </section>
+
+    <section class="section page-section">
+      <div class="container">
+        <form class="request-form card" id="requestForm" novalidate>
+          <h2 class="request-form-title" data-i18n="requests.formTitle">Enviar um pedido</h2>
+          <div class="field">
+            <label for="request-type" data-i18n="requests.type">Assunto</label>
+            <select id="request-type" name="type" required>
+              <option value="" data-i18n="requests.chooseType">Escolha o assunto</option>
+            </select>
+          </div>
+          <div class="request-grid">
+            <div class="field">
+              <label for="req-nom" data-i18n="requests.name">O seu nome</label>
+              <input id="req-nom" name="nom" type="text" autocomplete="name" required>
+            </div>
+            <div class="field">
+              <label for="req-email" data-i18n="requests.email">O seu email</label>
+              <input id="req-email" name="email" type="email" autocomplete="email">
+            </div>
+            <div class="field">
+              <label for="req-tel" data-i18n="requests.phone">Telefone</label>
+              <input id="req-tel" name="telephone" type="tel" autocomplete="tel">
+            </div>
+          </div>
+          <div class="field">
+            <label for="req-msg" data-i18n="requests.message">A sua mensagem</label>
+            <textarea id="req-msg" name="message" rows="5" required></textarea>
+          </div>
+          <div class="hp-field" aria-hidden="true">
+            <label for="req-gotcha" data-i18n="requests.honeypot">Deixe este campo vazio</label>
+            <input id="req-gotcha" name="_gotcha" type="text" tabindex="-1" autocomplete="off">
+          </div>
+          <p class="modal-note" id="request-note" data-i18n="requests.privacyNote"></p>
+          <button class="btn btn-primary" type="submit" id="request-submit" data-i18n="requests.send">Enviar pedido</button>
+          <p class="form-message" id="request-message" hidden></p>
+          <p class="form-legal"><a href="privacidade.html" data-i18n="footer.privacy">Política de Privacidade</a></p>
+        </form>
+
+        <div class="page-actions">
+          <a class="btn btn-ghost-dark" href="index.html#contact" data-i18n="nav.contact">Contacto</a>
+          <a class="btn btn-ghost-dark" href="evenements.html" data-i18n="events.seeAll">Ver a agenda completa</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <p class="footer-brand">Templo <em>Árvore</em> da Vida</p>
+        <p class="footer-tagline"><span data-i18n="brand.sigle">T.A.V. — 4ª Geração</span> · <span data-i18n="brand.tagline">Comunidade kimbanguista · Calemba 2, Luanda</span></p>
+      </div>
+      <div class="footer-meta">
+        <p><span id="footer-year">2026</span> · Templo Árvore da Vida · <span data-i18n="footer.rights">Todos os direitos reservados.</span></p>
+        <p><a href="mailto:temploarvoredavida@gmail.com">temploarvoredavida@gmail.com</a> · <a href="index.html#contact" data-i18n="nav.contact">Contacto</a></p>
+        <p><a href="index.html" data-i18n="nav.home">Início</a> · <a href="privacidade.html" data-i18n="footer.privacy">Política de Privacidade</a> · <a href="admin.html" data-i18n="nav.admin">Área reservada</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="i18n.js"></script>
+  <script src="utils.js"></script>
+  <script src="data.js"></script>
+  <script src="assets/vendor/supabase-2.120.1.js"></script>
+  <script src="supabase-client.js"></script>
+  <script src="site.js"></script>
+  <script src="motion.js"></script>
+</body>
+</html>

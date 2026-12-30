@@ -35,7 +35,8 @@
 
   function paintButton(btn) {
     var theme = currentTheme();
-    btn.textContent = theme === 'dark' ? '☀' : '☾';
+    // Icône Bootstrap Icons (même famille que les annexes) ; repli texte si la police n'est pas chargée.
+    btn.innerHTML = '<i class="bi ' + (theme === 'dark' ? 'bi-sun' : 'bi-moon-stars') + '" aria-hidden="true"></i>';
     btn.setAttribute('aria-pressed', theme === 'dark' ? 'true' : 'false');
     btn.setAttribute('aria-label', labelFor(theme));
     btn.setAttribute('title', labelFor(theme));
