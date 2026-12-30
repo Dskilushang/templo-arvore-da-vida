@@ -201,3 +201,21 @@ Simão Kimbangu Kiangani. Aucune mention d'affiliation institutionnelle ni de «
 Remplacé partout (PT/FR/KG/LN) : `config.js` (`confession`), `i18n.js` (meta, tagline, badge,
 identité, histoire), `index.html`, `admin.html`, `404.html`, `privacidade.html`, `site.js`,
 `README.md`. L'histoire rattache la communauté à la foi kimbanguiste sans revendiquer d'appartenance institutionnelle.
+
+### 4.8 Design de mouvement (30/12/2026)
+
+Le site était fonctionnel mais statique (2 animations seulement : spinner admin, menu mobile).
+Ajout d'un module **`motion.js`** + styles dédiés :
+
+- **Révélation au défilement** (`IntersectionObserver`) des cartes, titres de section,
+  horaires, annonces, départements, galerie, identité, panneaux admin — cascade par groupes.
+- **Héro** : entrée en cascade du texte, flottement doux du logo, halo animé, carte interactive.
+- **Navigation** : en-tête qui se compacte et s'omble au défilement, soulignement animé des liens.
+- **Interactions** : élévation des cartes au survol, zoom doux des visuels de galerie,
+  pulsation du point d'annonce, boutons à retour élastique.
+- **Repères de lecture** : barre de progression en haut, bouton « retour en haut ».
+- **Transitions de page** : `@view-transition` (navigateurs compatibles, enhancement).
+- **Accessibilité** : tout est neutralisé si `prefers-reduced-motion: reduce` ; si JS est
+  absent ou `IntersectionObserver` indisponible, aucun état caché n'est appliqué
+  (l'état initial n'existe que sous `html.js-motion`).
+- Script chargé sur `index.html`, `admin.html` et `privacidade.html` (dernier script, non bloquant).

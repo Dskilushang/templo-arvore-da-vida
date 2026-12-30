@@ -98,7 +98,7 @@ test('tous les fichiers locaux référencés par les pages existent', () => {
 
 test('les pages chargent les scripts dans le bon ordre', () => {
   const html = read('index.html');
-  const order = ['config.js', 'i18n.js', 'utils.js', 'data.js', 'supabase-client.js', 'site.js'];
+  const order = ['config.js', 'i18n.js', 'utils.js', 'data.js', 'supabase-client.js', 'site.js', 'motion.js'];
   let last = -1;
   for (const script of order) {
     const pos = html.indexOf(script);
@@ -223,4 +223,20 @@ test('description officielle : communauté kimbanguiste (sans « Igreja Kimbangu
   // le nom de la communauté reste inchangé
   assert.match(read('config.js'), /name: 'Templo Árvore da Vida'/);
   assert.match(read('config.js'), /fullName: 'Templo Árvore da Vida — 4ª Geração \(T\.A\.V\.\)'/);
+});
+
+test('design de mouvement : motion.js + styles, respect de prefers-reduced-motion', () => {
+  assert.ok(existsSync(resolve(root, 'motion.js')), 'motion.js présent');
+  for (const page of ['index.html', 'admin.html', 'privacidade.html']) {
+    assert.match(read(page), /<script src="motion\.js"><\/script>/, `${page} charge motion.js`);
+  }
+  const js = read('motion.js');
+  assert.match(js, /IntersectionObserver/);
+  const css = read('style.css');
+  assert.match(css, /html\.js-motion \.reveal/);
+  assert.match(css, /@keyframes rise-in/);
+  assert.match(css, /@keyframes float-soft/);
+  assert.match(css, /prefers-reduced-motion/);
+  // l'état caché n'est appliqué que sous html.js-motion (dégradation sans JS)
+  assert.doesNotMatch(css, /^\.reveal\s*\{/m);
 });
