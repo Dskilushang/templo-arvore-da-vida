@@ -107,6 +107,9 @@
           <button type="button" class="admin-nav-item" data-page="inscriptions">
             <i class="bi bi-envelope" aria-hidden="true"></i> <span data-i18n="nav.subscriptions">Inscrições</span>
           </button>
+          <button type="button" class="admin-nav-item" data-page="contenu">
+            <i class="bi bi-pencil-square" aria-hidden="true"></i> <span data-i18n="nav.content">Conteúdo do site</span>
+          </button>
           <button type="button" class="admin-nav-item" data-page="palavra-passe">
             <i class="bi bi-key" aria-hidden="true"></i> <span data-i18n="admin.passwordTitle">Palavra-passe</span>
           </button>
@@ -144,11 +147,20 @@
 
   <script src="config.js"></script>
   <script src="i18n.js"></script>
+  <script src="content.js"></script>
   <script src="utils.js"></script>
   <script src="data.js"></script>
   <script src="assets/vendor/supabase-2.120.1.js"></script>
   <script src="supabase-client.js"></script>
   <script src="admin.js"></script>
+  <script src="admin-content.js"></script>
   <script src="motion.js"></script>
+  <script>
+    if (window.SiteContent) {
+      window.SiteContent.load().then(function () {
+        if (typeof window.onLanguageChange === 'function') window.onLanguageChange();
+      });
+    }
+  </script>
 </body>
 </html>

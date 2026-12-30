@@ -39,6 +39,7 @@ const translations = {
       requests: 'Pedidos',
       visit: 'Visitar',
       protection: 'Proteção',
+      content: 'Conteúdo do site',
     },
     langNames: { pt: 'Português', fr: 'Français', kg: 'Kikongo', ln: 'Lingala' },
     theme: { toDark: 'Tema escuro', toLight: 'Tema claro' },
@@ -362,6 +363,7 @@ const translations = {
       requests: 'Demandes',
       visit: 'Visiter',
       protection: 'Protection',
+      content: 'Contenu du site',
     },
     langNames: { pt: 'Portugais', fr: 'Français', kg: 'Kikongo', ln: 'Lingala' },
     theme: { toDark: 'Thème sombre', toLight: 'Thème clair' },
@@ -688,6 +690,7 @@ const translations = {
       requests: 'Kulomba',
       visit: 'Kukwiza',
       protection: 'Lutaninu',
+      content: 'Mambu ya site',
     },
     langNames: { pt: 'Português', fr: 'Français', kg: 'Kikongo', ln: 'Lingala' },
     theme: { toDark: 'Mwtindu ya mpimpa', toLight: 'Mwtindu ya mwini' },
@@ -1014,6 +1017,7 @@ const translations = {
       requests: 'Mabondeli',
       visit: 'Koya',
       protection: 'Bobateli',
+      content: 'Makambo ya site',
     },
     langNames: { pt: 'Português', fr: 'Français', kg: 'Kikongo', ln: 'Lingala' },
     theme: { toDark: 'Lolenge ya molili', toLight: 'Lolenge ya pole' },
@@ -1348,6 +1352,9 @@ function resolveInitialLang(search, saved, allowed, defaultLang) {
 }
 
 function setLanguage(lang, options) {
+  if (typeof window !== 'undefined' && window.SITE_TEXT_OVERRIDES && window.SITE_TEXT_OVERRIDES[lang]) {
+    translations[lang] = Object.assign({}, translations[lang], window.SITE_TEXT_OVERRIDES[lang]);
+  }
   if (!translations[lang]) return;
   currentLang = lang;
   try {
@@ -1362,7 +1369,18 @@ function setLanguage(lang, options) {
   }
 }
 
+function parseOverride(value) {
+  if (typeof value === 'string' && (value.charAt(0) === '[' || value.charAt(0) === '{')) {
+    try { return JSON.parse(value); } catch (e) { return value; }
+  }
+  return value;
+}
+
 function t(key) {
+  var ov = (typeof window !== 'undefined' && window.SITE_TEXT_OVERRIDES) || null;
+  if (ov && ov[currentLang] && ov[currentLang][key] !== undefined && ov[currentLang][key] !== '') {
+    return parseOverride(ov[currentLang][key]);
+  }
   var parts = String(key).split('.');
   var chain = [translations[currentLang], translations.pt];
   for (var c = 0; c < chain.length; c++) {
@@ -1702,8 +1720,35 @@ if (typeof module !== 'undefined' && module.exports) {
     return 'pt';
   }
 
+  function legalOverride(lang, key, fallback) {
+    var ov = (typeof window !== 'undefined' && window.SITE_TEXT_OVERRIDES) || {};
+    var map = ov[lang] || {};
+    if (map['legal.' + key] === undefined) {
+      map = ov.pt || {};
+      if (map['legal.' + key] === undefined) return fallback;
+    }
+    try { return JSON.parse(map['legal.' + key]); } catch (e) { return map['legal.' + key]; }
+  }
+
   function render(lang) {
     var data = CONTENT[lang] || CONTENT.pt;
+    data = Object.assign({}, data, {
+      title: legalOverride(lang, 'title', data.title),
+      subtitle: legalOverride(lang, 'subtitle', data.subtitle),
+      updated: legalOverride(lang, 'updated', data.updated),
+      back: legalOverride(lang, 'back', data.back)
+    });
+    if (Array.isArray(data.sections)) {
+      data = Object.assign({}, data, {
+        sections: data.sections.map(function (sec, i) {
+          var secOv = legalOverride(lang, 'sections.' + i + '.h', sec.h);
+          var pOv = legalOverride(lang, 'sections.' + i + '.p', sec.p);
+          var ulOv = legalOverride(lang, 'sections.' + i + '.ul', sec.ul);
+          var noteOv = legalOverride(lang, 'sections.' + i + '.note', sec.note);
+          return { h: secOv, p: Array.isArray(pOv) ? pOv : sec.p, ul: Array.isArray(ulOv) ? ulOv : sec.ul, note: noteOv };
+        })
+      });
+    }
     var provisional = (lang === 'kg' || lang === 'ln');
     document.documentElement.lang = lang;
     document.title = data.title + ' — Templo Árvore da Vida';
@@ -1734,6 +1779,14 @@ if (typeof module !== 'undefined' && module.exports) {
       btn.setAttribute('aria-pressed', btn.getAttribute('data-legal-lang') === lang ? 'true' : 'false');
     });
     try { localStorage.setItem('preferredLanguage', lang); } catch (e) { /* ignore */ }
+  }
+
+  if (typeof window !== 'undefined') {
+    window.LEGAL_REFRESH = function () {
+      if (typeof document === 'undefined') return;
+      var lang = pickLang();
+      if (document.getElementById('legal-content')) render(lang);
+    };
   }
 
   if (typeof document !== 'undefined' && document.addEventListener) {

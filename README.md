@@ -78,6 +78,8 @@ par défaut**. Les autres langues sont des options activées par le visiteur (vo
 ├── motion.js               # Animations sobres (révélations, progression, retour en haut)
 ├── site.js                 # Logique de la vitrine
 ├── admin.js                # Logique de l'administration (auth, dashboard, CRUD)
+├── admin-content.js        # Onglet « Contenu do site » : textes, coordonnées, horaires, dons
+├── content.js              # Charge le contenu modifié dans Supabase et l'applique au site
 ├── assets/
 │   ├── img/
 │   │   ├── logo-templo-arvore-da-vida.png / .webp   # logotype officiel

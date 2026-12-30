@@ -313,3 +313,25 @@ Livré dans cette passe (P1 du CCTP) :
 Points **non inventés** (attente Direction, §15) : numéro WhatsApp officiel (ACC-03),
 liste des responsables (PUB-02), contenus des ministères (PUB-04), décisions dons/enseignements/lingala,
 validation juridique (loi Lei n.º 22/11).
+
+## 4.13 — v23 : « contenu du site » modifiable depuis l'administration
+
+But : **plus rien n'est bloqué dans le code**. L'administration dispose d'un onglet
+**« Conteúdo do site »** qui permet de modifier, ajouter ou corriger sans toucher au
+code : tous les textes par langue (accueil, à propos, activités, annonces, événements,
+groupes, visite, protection, demandes, dons, contact, pied de page, consentement,
+inscriptions, politique de confidentialité), les coordonnées (adresse, 4 téléphones,
+email, WhatsApp), l'identité (nom officiel, sigle, nom du temple, confession,leader,
+lema, versículo), le programme hebdomadaire, les moyens de dons et les listes
+(valeurs, identité, galerie, principes).
+
+- `supabase/migrations/004_contenu_site.sql` + migration appliquée en base :
+  `contenu_site (cle, langue, valeur)` et `reglages (cle, valeur jsonb)` avec RLS
+  (lecture publique, écriture pour les utilisateurs connectés).
+- `content.js` : au chargement, lit la base et applique les valeurs par-dessus celles
+  de `i18n.js` / `config.js` (le site s'affiche toujours même sans base).
+- `admin-content.js` + bouton `data-page="contenu"` dans `admin.html` : onglets par
+  langue (PT / FR / KG / LN), recherche texte, champs texte et listes, « Guardar ».
+- Le WhatsApp officiel, une fois renseigné dans l'onglet, s'affiche en lien
+  `wa.me` sur `visiter.html` et dans le pied de page.
+- Tests : 46 verts.

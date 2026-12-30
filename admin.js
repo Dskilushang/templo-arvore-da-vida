@@ -57,6 +57,7 @@
   function pageTitle(page) {
     var keys = {
       dashboard: 'admin.dashboardTitle',
+      contenu: 'nav.content',
       activites: 'nav.activities',
       membres: 'admin.membersTitle',
       rapports: 'admin.reportsTitle',
@@ -213,6 +214,7 @@
     var html;
     try {
       if (page === 'dashboard') html = await renderDashboard();
+      else if (page === 'contenu' && window.AdminContent) html = await window.AdminContent.render();
       else if (page === 'palavra-passe') html = renderPasswordPage();
       else if (page === 'inscriptions') html = await renderSubscriptions();
       else if (COLLECTIONS[page]) html = await renderCollection(page);
@@ -222,7 +224,8 @@
       html = '<div class="alert alert-error" role="alert">' + esc(t('admin.error')) + '</div>';
     }
     content.innerHTML = html;
-    if (page === 'palavra-passe') bindPasswordEvents();
+    if (page === 'contenu' && window.AdminContent) window.AdminContent.bind();
+    else if (page === 'palavra-passe') bindPasswordEvents();
     else if (page === 'inscriptions') bindSubscriptionsEvents();
     else if (COLLECTIONS[page]) bindCollectionEvents(page);
   }
