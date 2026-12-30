@@ -73,9 +73,9 @@ Quatre axes :
 
 - Faire valider les traductions kikongo et lingala par la communauté.
 - Renseigner les moyens de dons (IBAN, Multicaixa…) dans `config.js` → `donations.methods`.
-- Le projet Supabase `templo-arvore-da-vida` est **en pause (INACTIVE)** : le restaurer
-  depuis le tableau de bord Supabase (l'outil connecté reçoit un refus 403 sur ce projet),
-  puis exécuter `001_init.sql` et créer un compte admin.
+- Le nouveau projet Supabase actif `templo-arvore-da-vida-prod` (`zotmixjydzgksmnaxoet`)
+  a remplacé l'ancien projet en pause : schéma `001_init.sql` + RLS déjà appliqués
+  (7 départements, 6 activités). Reste à créer le compte administrateur.
 - Ajouter une vraie galerie photos (Supabase Storage).
 - Ajouter des tests E2E (Playwright) et une CI GitHub Actions.
 - Choisir une licence.

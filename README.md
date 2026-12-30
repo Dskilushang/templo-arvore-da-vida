@@ -136,9 +136,12 @@ window.APP_CONFIG = {
 
 ## Base de données Supabase
 
-Appliquez la migration `supabase/migrations/001_init.sql` (SQL Editor du tableau de bord
-Supabase, ou CLI `supabase db push`). Elle crée les tables, les index, les politiques RLS et
-des données de départ.
+**Projet actif :** `templo-arvore-da-vida-prod` — réf. `zotmixjydzgksmnaxoet`, région `eu-west-1`
+(`https://zotmixjydzgksmnaxoet.supabase.co`). La migration `supabase/migrations/001_init.sql`
+(tables, index, politiques RLS, données de départ) **y est déjà appliquée** : 7 départements
+et 6 activités sont en place. Le compte administrateur reste à créer (Authentication → Users).
+
+> L'ancien projet `fticplakkqyyyahnbqng` est en pause (inactif) et n'est plus utilisé.
 
 | Table | Colonnes | Lecture publique | Écriture |
 |---|---|---|---|
@@ -150,8 +153,8 @@ des données de départ.
 
 ### Créer un compte administrateur
 
-1. Dans Supabase : **Authentication → Users → Add user** (email + mot de passe, cochez
-   « Auto Confirm User »).
+1. Dans Supabase (projet `zotmixjydzgksmnaxoet`) : **Authentication → Users → Add user**
+   (email + mot de passe, cochez « Auto Confirm User »).
 2. Communiquez les identifiants à l'administrateur ; il se connecte via `admin.html`
    (aucun mot de passe n'est stocké dans le code).
 
