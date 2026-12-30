@@ -155,7 +155,7 @@ Page `privacidade.html` (PT/FR), liée depuis le pied de page et sous le formula
 |---|---|
 | Responsable | Communauté Templo Árvore da Vida (T.A.V.), Calemba 2, junto à PEP — Kilamba Kiaxi, Luanda |
 | Contact droits | temploarvoredavida@gmail.com · 931 089 204 · 921 227 093 · 948 226 809 · 945 125 149 |
-| Données formulaire | nom, email, message, langue — conservation **12 mois** |
+| Données formulaire | nom, email, message, langue — **évaluées sous 7 jours** : messages sans valeur durable supprimés, les autres conservés tant qu'ils restent utiles (suppression possible à tout moment à la demande de l'auteur) |
 | Membres | nom, département, email, téléphone — non publics, accès admin seulement ; supprimés quand la personne quitte la communauté |
 | Journaux techniques | IP, date/heure, navigateur (Vercel) |
 | Sous-traitants | Formspree (US), Google Gmail + Fonts (US), Supabase (UE/Irlande), Vercel (US) — transfert hors Angola signalé |

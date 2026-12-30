@@ -836,7 +836,7 @@ if (typeof module !== 'undefined' && module.exports) {
         {
           h: '4. Durante quanto tempo guardamos',
           ul: [
-            'Mensagens do formulário de contacto: até <strong>12 meses</strong>, sendo depois eliminadas.',
+            'Mensagens do formulário de contacto: cada mensagem é avaliada nos <strong>7 dias</strong> seguintes à receção. As que não têm valor duradouro para a comunidade são eliminadas; as restantes conservam-se apenas enquanto forem úteis e podem ser eliminadas a qualquer momento a pedido do seu autor.',
             'Dados de membros: enquanto a pessoa fizer parte da comunidade; são eliminados quando deixa de pertencer.',
             'Registos técnicos do alojador: segundo os prazos normais da Vercel (curto período).'
           ]
@@ -909,7 +909,7 @@ if (typeof module !== 'undefined' && module.exports) {
         {
           h: '4. Combien de temps sont-elles conservées',
           ul: [
-            'Messages du formulaire de contact : jusqu\u2019à <strong>12 mois</strong>, puis suppression.',
+            'Messages du formulaire de contact : chaque message est évalué dans les <strong>7 jours</strong> suivant sa réception. Ceux qui n\u2019ont pas de valeur durable pour la communauté sont supprimés ; les autres sont conservés seulement tant qu\u2019ils restent utiles et peuvent être supprimés à tout moment à la demande de leur auteur.',
             'Données des membres : tant que la personne fait partie de la communauté ; supprimées lorsqu\u2019elle la quitte.',
             'Journaux techniques de l\u2019hébergeur : selon les durées habituelles de Vercel (courte durée).'
           ]
