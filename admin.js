@@ -61,6 +61,9 @@
       membres: 'admin.membersTitle',
       rapports: 'admin.reportsTitle',
       annonces: 'admin.announcementsTitle',
+      evenements: 'nav.events',
+      groupes: 'nav.groups',
+      inscriptions: 'admin.subscriptionsTitle',
       'palavra-passe': 'admin.passwordTitle'
     };
     return t(keys[page] || 'admin.dashboardTitle');
@@ -159,8 +162,36 @@
         { name: 'contenu', label: { pt: 'Conteúdo', fr: 'Contenu', kg: 'Nsangu', ln: 'Nsango' }, type: 'textarea' }
       ],
       columns: ['titre']
+    },
+    evenements: {
+      titleKey: 'nav.events',
+      allowNew: true,
+      orderBy: 'date_event',
+      fields: [
+        { name: 'titre', label: { pt: 'Título', fr: 'Titre', kg: 'Ntu ya kisalu', ln: 'Ntu ya mosala' }, required: true },
+        { name: 'date_event', label: { pt: 'Data', fr: 'Date', kg: 'Lumbu', ln: 'Mokolo' }, type: 'date' },
+        { name: 'heure', label: { pt: 'Hora', fr: 'Heure', kg: 'Ngonga', ln: 'Ngonga' } },
+        { name: 'lieu', label: { pt: 'Local', fr: 'Lieu', kg: 'Kisika', ln: 'Esika' } },
+        { name: 'description', label: { pt: 'Descrição', fr: 'Description', kg: 'Mambu', ln: 'Makambo' }, type: 'textarea' }
+      ],
+      columns: ['titre', 'date_event', 'heure', 'lieu', 'description']
+    },
+    groupes: {
+      titleKey: 'nav.groups',
+      allowNew: true,
+      fields: [
+        { name: 'nom', label: { pt: 'Nome do grupo', fr: 'Nom du groupe', kg: 'Nkumbu ya kibundu', ln: 'Nkombo ya lingómbá' }, required: true },
+        { name: 'horaire', label: { pt: 'Encontro', fr: 'Rencontre', kg: 'Lukutakanu', ln: 'Likita' } },
+        { name: 'lieu', label: { pt: 'Local', fr: 'Lieu', kg: 'Kisika', ln: 'Esika' } },
+        { name: 'responsable', label: { pt: 'Responsável', fr: 'Responsable', kg: 'Ntwadisi', ln: 'Mokambi' } },
+        { name: 'description', label: { pt: 'Descrição', fr: 'Description', kg: 'Mambu', ln: 'Makambo' }, type: 'textarea' }
+      ],
+      columns: ['nom', 'horaire', 'lieu', 'responsable', 'description']
     }
   };
+
+  // Demandes d'inscription : lecture seule pour l'instant (déposées par les visiteurs).
+  var SUBSCRIPTIONS = 'inscriptions';
 
   /* ---------- Rendu ---------- */
   async function renderPage(page) {
@@ -183,6 +214,7 @@
     try {
       if (page === 'dashboard') html = await renderDashboard();
       else if (page === 'palavra-passe') html = renderPasswordPage();
+      else if (page === 'inscriptions') html = await renderSubscriptions();
       else if (COLLECTIONS[page]) html = await renderCollection(page);
       else html = '<p class="empty">' + esc(t('admin.empty')) + '</p>';
     } catch (error) {
@@ -191,7 +223,7 @@
     }
     content.innerHTML = html;
     if (page === 'palavra-passe') bindPasswordEvents();
-    else bindCollectionEvents(page);
+    else if (COLLECTIONS[page]) bindCollectionEvents(page);
   }
 
   /* ---------- Mot de passe (compte Supabase Auth) ---------- */
@@ -347,6 +379,9 @@
       var input;
       if (field.type === 'textarea') {
         input = '<textarea id="' + id + '" name="' + field.name + '" rows="3">' + esc(value) + '</textarea>';
+      } else if (field.type === 'date') {
+        var dateVal = item[field.name] ? String(item[field.name]).slice(0, 10) : '';
+        input = '<input id="' + id + '" name="' + field.name + '" type="date" value="' + esc(dateVal) + '">';
       } else if (field.type === 'select') {
         input = '<select id="' + id + '" name="' + field.name + '"' + (field.required ? ' required' : '') + '>' +
           field.options.map(function (opt) {
@@ -376,6 +411,7 @@
     var def = COLLECTIONS[collection];
     var opts = { orderBy: def.orderBy || 'nom' };
     if (collection === 'annonces') { opts = { orderBy: 'created_at', ascending: false }; }
+    if (collection === 'evenements') { opts = { orderBy: 'date_event' }; }
     var res = await DataService.select(collection, opts);
     if (res.error) throw res.error;
     var rows = res.data || [];
@@ -398,6 +434,7 @@
           var cells = def.fields.map(function (field) {
             var raw = Utils.safe(item[field.name]);
             var display = field.name === 'jour' ? Utils.dayLabel(raw) : raw;
+            if (field.type === 'date' && raw) display = Utils.formatDate(raw, currentLang) || raw;
             return '<span class="cell-' + field.name + '">' + esc(display) + '</span>';
           }).join(' ');
           return '<li class="row crud-row">' +
@@ -452,7 +489,10 @@
         var def = COLLECTIONS[collection];
         def.fields.forEach(function (field) {
           var input = form.querySelector('[name="' + field.name + '"]');
-          if (input) payload[field.name] = input.value.trim();
+          if (!input) return;
+          var val = input.value.trim();
+          if (field.type === 'date' && val === '') payload[field.name] = null;
+          else payload[field.name] = val;
         });
         var id = state.editing && state.editing.id;
         var result;
@@ -497,6 +537,39 @@
         }
       });
     }
+  }
+
+  /* ---------- Inscriptions (lecture seule) ---------- */
+  async function renderSubscriptions() {
+    var res = await DataService.select(SUBSCRIPTIONS, { orderBy: 'created_at', ascending: false });
+    if (res.error) throw res.error;
+    var rows = res.data || [];
+    var rowsHtml = rows.length
+      ? rows.map(function (item) {
+          var when = Utils.formatDate(item.created_at, currentLang);
+          var typeLabel = item.type === 'evenement' ? t('admin.typeEvent') : t('admin.typeGroup');
+          return '<li class="row crud-row">' +
+            '<span class="row-main">' +
+              '<span class="badge-soft">' + esc(typeLabel) + '</span> ' +
+              '<strong>' + esc(Utils.safe(item.nom)) + '</strong>' +
+              (item.cible_nom ? ' — ' + esc(Utils.safe(item.cible_nom)) : '') +
+              '<br><span class="cell-departement">' +
+                (item.email ? esc(item.email) : '') +
+                (item.telephone ? ' · ' + esc(item.telephone) : '') +
+                (when ? ' · ' + esc(when) : '') +
+              '</span>' +
+              (item.message ? '<br><span class="cell-departement">' + esc(item.message) + '</span>' : '') +
+            '</span>' +
+            '</li>';
+        }).join('')
+      : '<li class="empty">' + esc(t('admin.empty')) + '</li>';
+    return '' +
+      (res.fallback ? '<p class="demo-banner">' + esc(t('admin.demoMode')) + '</p>' : '') +
+      '<p class="inscriptions-note">' + esc(t('admin.subscriptionsNote')) + '</p>' +
+      '<section class="panel">' +
+        '<h2 class="panel-title">' + esc(t('admin.subscriptionsTitle')) + '</h2>' +
+        '<ul class="rows" id="subscriptions-rows">' + rowsHtml + '</ul>' +
+      '</section>';
   }
 
   /* ---------- Événements généraux ---------- */

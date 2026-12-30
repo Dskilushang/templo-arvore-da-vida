@@ -60,14 +60,19 @@ par défaut**. Les autres langues sont des options activées par le visiteur (vo
 
 ```
 .
-├── index.html              # Site vitrine public (bilingue)
+├── index.html              # Site vitrine public (4 langues)
+├── evenements.html         # Agenda des événements + formulaire d'inscription
+├── groupes.html            # Groupes de la communauté + formulaire d'inscription
 ├── admin.html              # Espace d'administration (login + dashboard)
+├── privacidade.html        # Politique de confidentialité (4 langues)
 ├── style.css               # Feuille de styles unique (palette vert / or / ivoire)
 ├── config.js               # Configuration centrale (église, sigle, dons, Supabase, Formspree)
 ├── i18n.js                 # Dictionnaire pt / fr / kikongo / lingala + t() + setLanguage()
 ├── utils.js                # escapeHtml(), dayLabel(), formatDate(), helpers DOM
 ├── data.js                 # Données de repli/démo (si Supabase indisponible)
 ├── supabase-client.js      # Client Supabase + DataService (select/count/insert/update/remove, repli local)
+├── theme.js                # Bascule thème clair / sombre (choix mémorisé)
+├── motion.js               # Animations sobres (révélations, progression, retour en haut)
 ├── site.js                 # Logique de la vitrine
 ├── admin.js                # Logique de l'administration (auth, dashboard, CRUD)
 ├── assets/
@@ -77,7 +82,8 @@ par défaut**. Les autres langues sont des options activées par le visiteur (vo
 │   │   └── favicon-128.png
 │   └── vendor/supabase-2.120.1.js
 ├── supabase/migrations/
-│   └── 001_init.sql        # Schéma des tables + politiques RLS + seed
+│   ├── 001_init.sql        # Schéma des tables + politiques RLS + seed
+│   └── 002_evenements_groupes.sql  # evenements, groupes, inscriptions + RLS
 ├── tests/                  # Tests unitaires et de fumée
 ├── scripts/check-links.mjs # Vérification des liens locaux
 ├── .env.example            # Modèle de configuration locale (config.local.js)

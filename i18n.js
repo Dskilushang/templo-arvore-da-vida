@@ -32,7 +32,10 @@ const translations = {
       settings: 'Configurações',
       logout: 'Sair',
       admin: 'Área reservada',
-      memberArea: 'Área do membro'
+      memberArea: 'Área do membro',
+      events: 'Eventos',
+      groups: 'Grupos',
+      subscriptions: 'Inscrições',
     },
     langNames: { pt: 'Português', fr: 'Français', kg: 'Kikongo', ln: 'Lingala' },
     theme: { toDark: 'Tema escuro', toLight: 'Tema claro' },
@@ -91,6 +94,47 @@ const translations = {
       empty: 'Nenhum anúncio publicado de momento.',
       showMore: 'Ver mais anúncios',
       showLess: 'Ver menos',
+    },
+    events: {
+      title: 'Agenda da comunidade',
+      lead: 'Próximos encontros, celebrações e actividades do Templo Árvore da Vida.',
+      empty: 'Nenhum evento publicado de momento.',
+      upcoming: 'Próximos eventos',
+      past: 'Eventos já realizados',
+      date: 'Data',
+      time: 'Hora',
+      place: 'Local',
+      dateTbd: 'Data a confirmar',
+      subscribe: 'Inscrever-me',
+      seeAll: 'Ver a agenda completa'
+    },
+    groups: {
+      title: 'Grupos da comunidade',
+      lead: 'Encontre o seu lugar: coral, jovens, mamãs, acção social e outros ministérios.',
+      empty: 'Nenhum grupo publicado de momento.',
+      meeting: 'Encontro',
+      place: 'Local',
+      leader: 'Responsável',
+      subscribe: 'Quero fazer parte',
+      seeAll: 'Ver os grupos'
+    },
+    inscription: {
+      formTitleEvent: 'Inscrição no evento',
+      formTitleGroup: 'Inscrição no grupo',
+      formLead: 'Preencha os seus dados. A secretaria entrará em contacto para confirmar.',
+      chooseEvent: 'Escolha o evento',
+      chooseGroup: 'Escolha o grupo',
+      name: 'O seu nome',
+      email: 'O seu email',
+      phone: 'Telefone',
+      message: 'Mensagem (opcional)',
+      send: 'Enviar inscrição',
+      sending: 'A enviar…',
+      success: 'A sua inscrição foi enviada com sucesso. Entraremos em contacto em breve.',
+      error: 'Ocorreu um erro ao enviar. Tente novamente.',
+      close: 'Fechar',
+      honeypot: 'Deixe este campo vazio',
+      privacyNote: 'Os seus dados servem apenas para responder à sua inscrição.'
     },
     departments: {
       title: 'Departamentos',
@@ -182,7 +226,11 @@ const translations = {
       passwordSame: 'A nova palavra-passe deve ser diferente da atual.',
       passwordWrong: 'Palavra-passe atual incorreta.',
       passwordUpdated: 'Palavra-passe alterada com sucesso.',
-      passwordNotAvailable: 'Disponível apenas com o Supabase ligado (modo real).'
+      passwordNotAvailable: 'Disponível apenas com o Supabase ligado (modo real).',
+      subscriptionsTitle: 'Inscrições',
+      subscriptionsNote: 'Pedidos enviados pelos formulários do site (eventos e grupos).',
+      typeEvent: 'Evento',
+      typeGroup: 'Grupo',
     }
   },
 
@@ -213,7 +261,10 @@ const translations = {
       settings: 'Paramètres',
       logout: 'Déconnexion',
       admin: 'Espace réservé',
-      memberArea: 'Espace membre'
+      memberArea: 'Espace membre',
+      events: 'Événements',
+      groups: 'Groupes',
+      subscriptions: 'Inscriptions',
     },
     langNames: { pt: 'Portugais', fr: 'Français', kg: 'Kikongo', ln: 'Lingala' },
     theme: { toDark: 'Thème sombre', toLight: 'Thème clair' },
@@ -272,6 +323,47 @@ const translations = {
       empty: 'Aucune annonce publiée pour le moment.',
       showMore: "Voir plus d'annonces",
       showLess: 'Voir moins',
+    },
+    events: {
+      title: "Agenda de la communauté",
+      lead: "Les prochaines rencontres, célébrations et activités du Templo Árvore da Vida.",
+      empty: "Aucun événement publié pour le moment.",
+      upcoming: "Événements à venir",
+      past: "Événements déjà passés",
+      date: "Date",
+      time: "Heure",
+      place: "Lieu",
+      dateTbd: "Date à confirmer",
+      subscribe: "M'inscrire",
+      seeAll: "Voir tout l'agenda"
+    },
+    groups: {
+      title: "Groupes de la communauté",
+      lead: "Trouvez votre place : chorale, jeunesse, mamans, action sociale et autres ministères.",
+      empty: "Aucun groupe publié pour le moment.",
+      meeting: "Rencontre",
+      place: "Lieu",
+      leader: "Responsable",
+      subscribe: "Je veux en faire partie",
+      seeAll: "Voir les groupes"
+    },
+    inscription: {
+      formTitleEvent: "Inscription à l'événement",
+      formTitleGroup: "Inscription au groupe",
+      formLead: "Remplissez vos informations. Le secrétariat vous contactera pour confirmer.",
+      chooseEvent: "Choisissez l'événement",
+      chooseGroup: "Choisissez le groupe",
+      name: "Votre nom",
+      email: "Votre e-mail",
+      phone: "Téléphone",
+      message: "Message (facultatif)",
+      send: "Envoyer l'inscription",
+      sending: "Envoi en cours…",
+      success: "Votre inscription a bien été envoyée. Nous vous contacterons bientôt.",
+      error: "Une erreur s'est produite. Réessayez.",
+      close: "Fermer",
+      honeypot: "Laissez ce champ vide",
+      privacyNote: "Vos données servent uniquement à répondre à votre inscription."
     },
     departments: {
       title: 'Départements',
@@ -363,7 +455,11 @@ const translations = {
       passwordSame: "Le nouveau mot de passe doit être différent de l'actuel.",
       passwordWrong: 'Mot de passe actuel incorrect.',
       passwordUpdated: 'Mot de passe modifié avec succès.',
-      passwordNotAvailable: 'Disponible uniquement avec Supabase connecté (mode réel).'
+      passwordNotAvailable: 'Disponible uniquement avec Supabase connecté (mode réel).',
+      subscriptionsTitle: 'Inscriptions',
+      subscriptionsNote: 'Demandes envoyées depuis les formulaires du site (événements et groupes).',
+      typeEvent: 'Événement',
+      typeGroup: 'Groupe',
     }
   },
 
@@ -397,7 +493,10 @@ const translations = {
       settings: 'Bibongisilu',
       logout: 'Basika',
       admin: 'Kizandu kia bakani',
-      memberArea: 'Kizandu kia bantu'
+      memberArea: 'Kizandu kia bantu',
+      events: 'Bisalu bia mvu',
+      groups: 'Bibundu',
+      subscriptions: 'Kusonama',
     },
     langNames: { pt: 'Português', fr: 'Français', kg: 'Kikongo', ln: 'Lingala' },
     theme: { toDark: 'Mwtindu ya mpimpa', toLight: 'Mwtindu ya mwini' },
@@ -456,6 +555,47 @@ const translations = {
       empty: 'Ata nsangu kimo kimona ve.',
       showMore: 'Tala nsangu ya nkaka',
       showLess: 'Tala muna nkufi',
+    },
+    events: {
+      title: 'Bisalu bia mvu ya nzo ya Nzambi',
+      lead: 'Bisalu mpi binkunga ya nzo ya Nzambi ya Templo Árvore da Vida.',
+      empty: 'Ata lukutakanu kimo kimona ve.',
+      upcoming: 'Bisalu ke kwiza',
+      past: 'Bisalu ke suka',
+      date: 'Lumbu',
+      time: 'Ngonga',
+      place: 'Kisika',
+      dateTbd: 'Lumbu ke ndandu',
+      subscribe: 'Kusonama',
+      seeAll: 'Tala bisalu yonso'
+    },
+    groups: {
+      title: 'Bibundu bia nzo ya Nzambi',
+      lead: 'Sosa kisika na nge: nkunga, toko, mama, kusadisa bantu mpi bibundu ya nkaka.',
+      empty: 'Ata kibundu kimo kimona ve.',
+      meeting: 'Lukutakanu',
+      place: 'Kisika',
+      leader: 'Ntwadisi',
+      subscribe: 'Mekwiza mu kibundu',
+      seeAll: 'Tala bibundu'
+    },
+    inscription: {
+      formTitleEvent: 'Kusonama mu lukutakanu',
+      formTitleGroup: 'Kusonama mu kibundu',
+      formLead: 'Koma mambu na nge. Sekretari azosolisana na nge.',
+      chooseEvent: 'Pona lukutakanu',
+      chooseGroup: 'Pona kibundu',
+      name: 'Nkumbu na nge',
+      email: 'Email na nge',
+      phone: 'Telefone',
+      message: 'Nsangu (kisika)',
+      send: 'Tinda kusonama',
+      sending: 'Ke natinda…',
+      success: 'Kusonama na nge kutumwa malamu. Tokosolisana na nge.',
+      error: 'Kuvwanda na ntinu. Mekula mpe kusala.',
+      close: 'Kanga',
+      honeypot: 'Bika kisika muna ve',
+      privacyNote: 'Mambu na nge osalelwaka kaka mu kuvutula.'
     },
     departments: {
       title: 'Bibundu',
@@ -547,7 +687,11 @@ const translations = {
       passwordSame: 'Mfindu kia mpa fwana kuvandila ka mfindu kia ntama ko.',
       passwordWrong: 'Mfindu kia nkutu kia ntama kele mbote ve.',
       passwordUpdated: 'Mfindu kia nkutu kiasoamana.',
-      passwordNotAvailable: 'Ke kizolwa ve kaka na Supabase (mode ya kieleka).'
+      passwordNotAvailable: 'Ke kizolwa ve kaka na Supabase (mode ya kieleka).',
+      subscriptionsTitle: 'Kusonama',
+      subscriptionsNote: 'Mambu ma kutumwa na ba formulaires ya site (makita mpi bibundu).',
+      typeEvent: 'Lukutakanu',
+      typeGroup: 'Kibundu',
     }
   },
 
@@ -581,7 +725,10 @@ const translations = {
       settings: 'Bibongiseli',
       logout: 'Kobima',
       admin: 'Esika ya bakambi',
-      memberArea: 'Esika ya bato'
+      memberArea: 'Esika ya bato',
+      events: 'Makambo ya tango',
+      groups: 'Bingómbá',
+      subscriptions: 'Bokomi nkombo',
     },
     langNames: { pt: 'Português', fr: 'Français', kg: 'Kikongo', ln: 'Lingala' },
     theme: { toDark: 'Lolenge ya molili', toLight: 'Lolenge ya pole' },
@@ -640,6 +787,47 @@ const translations = {
       empty: 'Nsango moko ezali te.',
       showMore: 'Tala nsango mosusu',
       showLess: 'Tala mokuse',
+    },
+    events: {
+      title: 'Makambo ya tango na ndako ya Nzambi',
+      lead: 'Makambo mpe bonganga ya ndako ya Nzambi ya Templo Árvore da Vida.',
+      empty: 'Likita moko ezali te.',
+      upcoming: 'Makambo oyo ekobima',
+      past: 'Makambo oyo eleki',
+      date: 'Mokolo',
+      time: 'Ngonga',
+      place: 'Esika',
+      dateTbd: 'Mokolo ekomami te',
+      subscribe: 'Kokomisa nkombo',
+      seeAll: 'Tala makambo nyonso'
+    },
+    groups: {
+      title: 'Bingómbá ya ndako ya Nzambi',
+      lead: 'Pona esika na yo: bônganga, bilenge, mamá, kosalisa bato mpe bingómbá mosusu.',
+      empty: 'Lingómbá moko ezali te.',
+      meeting: 'Likita',
+      place: 'Esika',
+      leader: 'Mokambi',
+      subscribe: 'Nalingi kozala na lingómbá',
+      seeAll: 'Tala bingómbá'
+    },
+    inscription: {
+      formTitleEvent: 'Kokomisa nkombo na likita',
+      formTitleGroup: 'Kokomisa nkombo na lingómbá',
+      formLead: 'Kokoma makambo na yo. Sekretari akobenga yo.',
+      chooseEvent: 'Pona likita',
+      chooseGroup: 'Pona lingómbá',
+      name: 'Nkombo na yo',
+      email: 'Email na yo',
+      phone: 'Telefone',
+      message: 'Nsango (soki olingi)',
+      send: 'Tinda nkombo',
+      sending: 'Ezali kotinda…',
+      success: 'Nkombo na yo etindami malamu. Tokobenga yo.',
+      error: 'Ezali na bosolo te. Kutu yo mayele.',
+      close: 'Kanga',
+      honeypot: 'Tika esika oyo pamba',
+      privacyNote: 'Makambo na yo esalelami kaka mpo ya kozongela yo.'
     },
     departments: {
       title: 'Misala',
@@ -731,7 +919,11 @@ const translations = {
       passwordSame: 'Motindo ya sika esengeli kozala nde ntango eza te.',
       passwordWrong: 'Motindo ya nkuku ya ntango eza ezali malamu te.',
       passwordUpdated: 'Motindo ya nkuku ebongisami.',
-      passwordNotAvailable: 'Ekoki kaka na Supabase (mode ya solo).'
+      passwordNotAvailable: 'Ekoki kaka na Supabase (mode ya solo).',
+      subscriptionsTitle: 'Bokomi nkombo',
+      subscriptionsNote: 'Mabondeli oyo etindami na ba formulaires ya site (makita mpi bingómbá).',
+      typeEvent: 'Likita',
+      typeGroup: 'Lingómbá',
     }
   }
 };
@@ -833,6 +1025,7 @@ if (typeof module !== 'undefined' && module.exports) {
           h: '2. Que dados recolhemos e porquê',
           ul: [
             '<strong>Formulário de contacto</strong> — nome, endereço de email, mensagem e a língua escolhida no site. Finalidade: responder ao seu pedido. Base: o seu consentimento, ao enviar o formulário.',
+            '<strong>Inscrições em eventos e grupos</strong> — nome, email, telefone e mensagem facultativa enviados pelos formulários das páginas « Eventos » e « Grupos ». Finalidade: organizar a actividade e entrar em contacto. Base: o seu consentimento, ao enviar o formulário. Visível apenas para a administração da comunidade.',
             '<strong>Área reservada (administração)</strong> — nome, departamento, email e telefone de membros da comunidade, bem como relatórios internos. Estes dados <strong>não são públicos</strong>: só os administradores autenticados lhes podem aceder. Finalidade: gestão da vida da igreja.',
             '<strong>Registos técnicos</strong> — o endereço IP, a data e hora e o tipo de navegador são registados automaticamente pelo alojador (Vercel) para segurança e funcionamento do site.',
             '<strong>Nenhum cookie</strong> de publicidade ou de estatística é usado. A escolha de língua fica guardada apenas no seu aparelho (memória local do navegador) e não é enviada para nós.'
@@ -852,6 +1045,7 @@ if (typeof module !== 'undefined' && module.exports) {
         {
           h: '4. Durante quanto tempo guardamos',
           ul: [
+            'Inscrições em eventos e grupos: conservadas apenas enquanto a actividade estiver a ser preparada e durante os <strong>30 dias</strong> seguintes; depois são eliminadas ou guardadas apenas com o seu acordo.',
             'Mensagens do formulário de contacto: cada mensagem é avaliada nos <strong>7 dias</strong> seguintes à receção. As que não têm valor duradouro para a comunidade são eliminadas; as restantes conservam-se apenas enquanto forem úteis e podem ser eliminadas a qualquer momento a pedido do seu autor.',
             'Dados de membros: enquanto a pessoa fizer parte da comunidade; são eliminados quando deixa de pertencer.',
             'Registos técnicos do alojador: segundo os prazos normais da Vercel (curto período).'
@@ -906,6 +1100,7 @@ if (typeof module !== 'undefined' && module.exports) {
           h: '2. Quelles données et pourquoi',
           ul: [
             '<strong>Formulaire de contact</strong> — nom, adresse email, message et langue choisie sur le site. Finalité : répondre à votre demande. Base : votre consentement, au moment de l\u2019envoi.',
+            '<strong>Inscriptions aux événements et aux groupes</strong> — nom, email, téléphone et message facultatif envoyés par les formulaires des pages « Événements » et « Groupes ». Finalité : organiser l\u2019activité et vous contacter. Base : votre consentement, au moment de l\u2019envoi. Visibles uniquement par l\u2019administration de la communauté.',
             '<strong>Espace réservé (administration)</strong> — nom, département, email et téléphone des membres de la communauté, ainsi que des rapports internes. Ces données <strong>ne sont pas publiques</strong> : seuls les administrateurs connectés y ont accès. Finalité : gestion de la vie de l\u2019église.',
             '<strong>Journaux techniques</strong> — l\u2019adresse IP, la date et l\u2019heure, le type de navigateur sont enregistrés automatiquement par l\u2019hébergeur (Vercel) pour la sécurité et le bon fonctionnement du site.',
             '<strong>Aucun cookie</strong> publicitaire ou statistique n\u2019est utilisé. Le choix de langue reste sur votre appareil (mémoire locale du navigateur) et ne nous est pas transmis.'
@@ -925,6 +1120,7 @@ if (typeof module !== 'undefined' && module.exports) {
         {
           h: '4. Combien de temps sont-elles conservées',
           ul: [
+            'Inscriptions aux événements et aux groupes : conservées le temps de préparer l\u2019activité et pendant les <strong>30 jours</strong> suivants, puis supprimées ou conservées uniquement avec votre accord.',
             'Messages du formulaire de contact : chaque message est évalué dans les <strong>7 jours</strong> suivant sa réception. Ceux qui n\u2019ont pas de valeur durable pour la communauté sont supprimés ; les autres sont conservés seulement tant qu\u2019ils restent utiles et peuvent être supprimés à tout moment à la demande de leur auteur.',
             'Données des membres : tant que la personne fait partie de la communauté ; supprimées lorsqu\u2019elle la quitte.',
             'Journaux techniques de l\u2019hébergeur : selon les durées habituelles de Vercel (courte durée).'
@@ -979,6 +1175,7 @@ if (typeof module !== 'undefined' && module.exports) {
           h: '2. Mambu beto ke bakaka mpi na nki',
           ul: [
             '<strong>Fomu ya kusolusana</strong> — nkumbu, adrese ya email, nsangu mpi ndínga ya site. Nzila: kuvutula nsangu na nge. Ntinu: lumveka na nge, na ntangu ya kutinda fomu.',
+            '<strong>Kusonama mu makita mpi bibundu</strong> — nkumbu, email, telefone mpi nsangu oyo kutumwa na ba fomu ya bakasa « Bisalu bia mvu » mpi « Bibundu ». Nzila: kubongisa kisalu mpi kosolusana na nge. Ntinu: lumveka na nge. Bakani kaka lenda mona.',
             '<strong>Kizandu kia bakani (lutwadisu)</strong> — nkumbu, kibundu, email mpi telefone ya bantu ba kimvuka, mpi mikanda ya kati. Mambu yayi <strong>ke monanaka ve na bantu yonso</strong>: kaka bakani ya ke kota na nkumbu mpi mfindu lenda mona. Nzila: kutwadisa luzingu lua nzo ya Nzambi.',
             '<strong>Mikanda ya tekiniki</strong> — adrese IP, datu mpi ngonga, mutindu ya navigateur ke sonamaka na nzila ya muntu ke vweka site (Vercel) sambu na lutaninu mpi kisalu ya mbote ya site.',
             '<strong>Cookies ve</strong> ya kusolisa bantu to ya kutanga bantu. Lukutikilu ya ndínga ke bikamaka kaka na kima na nge (memoire ya lokal ya navigateur) mpi ke tindamaka ve na beto.'
@@ -999,6 +1196,7 @@ if (typeof module !== 'undefined' && module.exports) {
           h: '4. Ngonga ikwa beto ke vweka',
           ul: [
             'Nsangu ya fomu ya kusolusana: nsangu yonso ke talamaka na kati ya <strong>bazu 7</strong> na nima ya kukaba. Oyo kele ve na ntina ya mvula na mvula sambu na kimvuka ke fwisamaka; oyo ke bikala ke vwekamaka kaka na ntangu yo ke sadisaka mpi lenda fwisama na ntangu yonso kana muntu yina tindaka yo me lomba.',
+            'Kusonama mu makita mpi bibundu: ke vwekamaka kaka na ntangu yina kisalu ke yidikilu, mpi <strong>bazu 30</strong> na nima; na nima ke fwisamaka to ke vwekamaka kaka na ndingisa na nge.',
             'Mambu ya bantu: na ntangu yina muntu kele na kimvuka; ke fwisamaka kana me basika.',
             'Mikanda ya tekiniki ya muntu ke vweka site: na kutadila ngonga ya Vercel (ntangu ya nkufi).'
           ]
@@ -1052,6 +1250,7 @@ if (typeof module !== 'undefined' && module.exports) {
           h: '2. Mikapo tokoko mpe mpo na nini',
           ul: [
             '<strong>Formulaire ya kobenga biso</strong> — nkombo, adrese ya email, nsango mpe monoko oyo oponi na site. Ntina: kozongela yo eyano. Ndandanda: bolingi na yo, tango otindi formulaire.',
+            '<strong>Kokomisa nkombo na makambo mpe bingómbá</strong> — nkombo, email, telefone mpe nsango oyo etindami na ba formulaire ya bakasa « Makambo ya tango » mpe « Bingómbá ». Ntina: kobongisa mosala mpe kobenga yo. Ndandaka: bolingi na yo. Bakambi kaka bakoki komona.',
             '<strong>Esika ya bakambi (bokambi)</strong> — nkombo, mosala, email mpe telefone ya bato ya lingomba, elongo na mikanda ya kati. Mikapo oyo <strong>ezali polele te</strong>: kaka bakambi oyo bakoti na nkombo mpe motindo nde bakoki kotala. Ntina: bokambi ya bomoi ya ndako ya Nzambi.',
             '<strong>Mikanda ya teknik</strong> — adrese IP, datu elongo na ngonga, lolenge ya navigateur, ekomamaka na nzela ya moto oyo azali kozwa site (Vercel) mpo na bokengi mpe mosala malamu ya site.',
             '<strong>Cookies te</strong> ya kobakisa bato to ya kotanga bato. Boponi ya monoko ebombamaka kaka na esaleli na yo (memoire ya lokal ya navigateur) mpe etindamaka te epai na biso.'
@@ -1072,6 +1271,7 @@ if (typeof module !== 'undefined' && module.exports) {
           h: '4. Boumeli boni tobombaka yango',
           ul: [
             'Nsango ya formulaire ya kobenga biso: nsango nyonso etalelamaka na boumeli ya <strong>mikolo 7</strong> nsima ya kozwama. Oyo ezali na ntina te ya libela mpo na lingomba ekolimwisama; oyo ekokomaka ebombamaka kaka tango ezali na ntina mpe ekoki kolimwisama tango nyonso soki moto oyo etindaki yo asengi.',
+            'Kokomisa nkombo na makambo mpe bingómbá: ebatelami tango mosala ezali kobongisama mpe mikolo <strong>30</strong> na nsima; na nsima elimwamaka to ebatelami kaka na ndingisa na yo.',
             'Mikapo ya bato: tango moto azali na lingomba; ekolimwisama tango akobima.',
             'Mikanda ya teknik ya mobombi: na boumeli ya momesano ya Vercel (tanga mokuse).'
           ]

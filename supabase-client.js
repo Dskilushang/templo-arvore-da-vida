@@ -117,6 +117,15 @@
     return { data: res.data, error: null, fallback: false };
   }
 
+  // Insertion « publique » : on n'exige pas que la ligne soit relue
+  // (tables où le visiteur peut écrire mais pas lire, ex. inscriptions).
+  async function insertPublic(collection, payload) {
+    if (!client) return insert(collection, payload);
+    var res = await client.from(collection).insert(payload);
+    if (res.error) return { data: null, error: res.error, fallback: false };
+    return { data: null, error: null, fallback: false };
+  }
+
   async function update(collection, id, payload) {
     if (!client) {
       var store = loadStore();
@@ -151,6 +160,7 @@
     select: select,
     count: count,
     insert: insert,
+    insertPublic: insertPublic,
     update: update,
     remove: remove,
     resetDemoData: function () {

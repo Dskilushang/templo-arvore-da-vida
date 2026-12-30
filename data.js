@@ -45,7 +45,37 @@ const FALLBACK_DATA = {
     { id: 1, titre: 'Réunion des sages le 15 mai', created_at: '2025-05-01T08:00:00Z' },
     { id: 2, titre: 'Collecte spéciale pour les orphelins', created_at: '2025-05-03T08:00:00Z' },
     { id: 3, titre: 'Retraite spirituelle du 20 au 22 juin', created_at: '2025-05-10T08:00:00Z' }
-  ]
+  ],
+  // Exemples uniquement : aucun événement officiel n'est inventé.
+  // Les vrais événements sont saisis dans l'administration (table `evenements`).
+  evenements: [
+    {
+      id: 1,
+      titre: 'Exemplo — Culto de Louvor e Adoração',
+      description: 'Exemplo de evento. Edite ou elimine este registo na área reservada.',
+      date_event: (function () {
+        var d = new Date();
+        d.setDate(d.getDate() + 14);
+        return d.toISOString().slice(0, 10);
+      })(),
+      heure: '09:00 – 14:00',
+      lieu: 'Templo Árvore da Vida — Calemba 2',
+      publie: true
+    }
+  ],
+  // Exemples uniquement : les vrais groupes sont saisis dans l'administration.
+  groupes: [
+    {
+      id: 1,
+      nom: 'Exemplo — Chorale',
+      description: 'Exemplo de grupo. Edite ou elimine este registo na área reservada.',
+      horaire: 'A definir',
+      lieu: 'Templo Árvore da Vida — Calemba 2',
+      responsable: 'A definir',
+      publie: true
+    }
+  ],
+  inscriptions: []
 };
 
 if (typeof module !== 'undefined' && module.exports) {

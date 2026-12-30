@@ -241,3 +241,29 @@ passe, jeux, carrousel automatique, carrousel d'avis, newsletter (le site a déj
 formulaire de contact et une politique de confidentialité sans cookie).
 Pistes possibles plus tard, sur demande : page « événements » (agenda), page « groupes »,
 « lecture du jour », recherche dans le site.
+
+### 4.10 Agenda des événements, groupes et inscriptions (30/12/2026)
+
+Deux nouvelles pages publiques, inspirées des annexes « Beata Anuarite » mais adaptées à la
+communauté (aucune boutique, aucun paiement, aucun compte membre) :
+
+- **`evenements.html`** — agenda de la communauté : événements à venir et déjà passés,
+  cartes avec date, heure et lieu, bouton « Inscrever-me », formulaire d'inscription en fenêtre.
+- **`groupes.html`** — présentation des groupes (chorale, jeunesse, mamans, action sociale…),
+  bouton « Quero fazer parte », formulaire d'inscription.
+- Les deux pages sont en **4 langues** (PT/FR/KG/LN), liées depuis l'accueil
+  (sections Activités, Départements et pied de page) et ajoutées au `sitemap.xml`.
+
+Côté données (Supabase, migration `supabase/migrations/002_evenements_groupes.sql`) :
+`evenements`, `groupes` (lecture publique si `publie = true`, écriture admin) et `inscriptions`
+(le visiteur peut déposer une demande, jamais la relire ; l'administration les consulte).
+
+Administration : deux nouvelles rubriques **Eventos** et **Grupos** (ajout / modification /
+suppression) et une rubrique **Inscrições** en lecture seule.
+
+Confidentialité : la politique (`privacidade.html`, 4 langues) mentionne les inscriptions
+(données : nom, email, téléphone, message ; finalité : organiser et répondre ; conservation :
+le temps de l'activité + 30 jours).
+
+Note : en mode démonstration (sans Supabase), un seul événement et un seul groupe d'exemple
+sont affichés, marqués « Exemplo » — rien d'officiel n'est inventé.
