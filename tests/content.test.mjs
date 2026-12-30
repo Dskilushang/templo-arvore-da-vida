@@ -203,3 +203,10 @@ test('page Politique de Privacidade présente, bilingue, liée depuis le site', 
   const idx = read('index.html');
   assert.match(idx, /href="privacidade\.html"/, 'lien vers la politique de confidentialité attendu');
 });
+
+test('nom du temple (pupitre) présent dans l\'identité, 4 langues', () => {
+  const i18n = read('i18n.js');
+  assert.match(i18n, /Templo Papa Simão Kimbangu Kiangani — Deus Espírito Santo de Angola/);
+  assert.equal((i18n.match(/Templo Papa Simão Kimbangu Kiangani — Deus Espírito Santo de Angola/g) || []).length, 4,
+    'le nom du temple doit figurer dans les 4 langues');
+});
