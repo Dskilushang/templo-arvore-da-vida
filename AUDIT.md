@@ -75,7 +75,9 @@ Quatre axes :
 - Renseigner les moyens de dons (IBAN, Multicaixa…) dans `config.js` → `donations.methods`.
 - Le nouveau projet Supabase actif `templo-arvore-da-vida-prod` (`zotmixjydzgksmnaxoet`)
   a remplacé l'ancien projet en pause : schéma `001_init.sql` + RLS déjà appliqués
-  (7 départements, 6 activités). Reste à créer le compte administrateur.
+  (7 départements, 6 activités). Compte administrateur `admin@temploarvoredavida.ao` créé
+  dans Supabase Auth (inscriptions publiques désactivées) ; mot de passe modifiable depuis
+  l'admin, onglet « Palavra-passe ».
 - Ajouter une vraie galerie photos (Supabase Storage).
 - Ajouter des tests E2E (Playwright) et une CI GitHub Actions.
 - Choisir une licence.
