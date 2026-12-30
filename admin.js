@@ -60,7 +60,8 @@
       activites: 'nav.activities',
       membres: 'admin.membersTitle',
       rapports: 'admin.reportsTitle',
-      annonces: 'admin.announcementsTitle'
+      annonces: 'admin.announcementsTitle',
+      'palavra-passe': 'admin.passwordTitle'
     };
     return t(keys[page] || 'admin.dashboardTitle');
   }
@@ -181,6 +182,7 @@
     var html;
     try {
       if (page === 'dashboard') html = await renderDashboard();
+      else if (page === 'palavra-passe') html = renderPasswordPage();
       else if (COLLECTIONS[page]) html = await renderCollection(page);
       else html = '<p class="empty">' + esc(t('admin.empty')) + '</p>';
     } catch (error) {
@@ -188,7 +190,93 @@
       html = '<div class="alert alert-error" role="alert">' + esc(t('admin.error')) + '</div>';
     }
     content.innerHTML = html;
-    bindCollectionEvents(page);
+    if (page === 'palavra-passe') bindPasswordEvents();
+    else bindCollectionEvents(page);
+  }
+
+  /* ---------- Mot de passe (compte Supabase Auth) ---------- */
+  function renderPasswordPage() {
+    if (!DataService.isConfigured()) {
+      return '<section class="panel">' +
+        '<h2 class="panel-title">' + esc(t('admin.passwordTitle')) + '</h2>' +
+        '<p class="empty">' + esc(t('admin.passwordNotAvailable')) + '</p>' +
+        '</section>';
+    }
+    return '<section class="panel">' +
+      '<h2 class="panel-title">' + esc(t('admin.passwordTitle')) + '</h2>' +
+      '<p>' + esc(t('admin.passwordIntro')) + '</p>' +
+      '<form class="crud-form card" id="password-form" novalidate>' +
+        '<div class="field">' +
+          '<label for="pw-current">' + esc(t('admin.currentPassword')) + '</label>' +
+          '<input id="pw-current" name="current" type="password" autocomplete="current-password" required>' +
+        '</div>' +
+        '<div class="field">' +
+          '<label for="pw-new">' + esc(t('admin.newPassword')) + '</label>' +
+          '<input id="pw-new" name="new" type="password" autocomplete="new-password" minlength="8" required>' +
+        '</div>' +
+        '<div class="field">' +
+          '<label for="pw-confirm">' + esc(t('admin.confirmPassword')) + '</label>' +
+          '<input id="pw-confirm" name="confirm" type="password" autocomplete="new-password" minlength="8" required>' +
+        '</div>' +
+        '<div class="crud-actions">' +
+          '<button type="submit" class="btn btn-primary btn-sm" id="pw-submit">' + esc(t('admin.passwordSave')) + '</button>' +
+        '</div>' +
+        '<p class="form-message" id="password-message" hidden></p>' +
+      '</form>' +
+      '</section>';
+  }
+
+  function bindPasswordEvents() {
+    var form = Utils.$('#password-form');
+    if (!form) return;
+
+    form.addEventListener('submit', async function (event) {
+      event.preventDefault();
+      var messageEl = Utils.$('#password-message');
+      var submitBtn = Utils.$('#pw-submit');
+      var current = Utils.$('#pw-current').value;
+      var next = Utils.$('#pw-new').value;
+      var confirm = Utils.$('#pw-confirm').value;
+
+      Utils.hideMessage(messageEl);
+
+      if (next.length < 8) {
+        Utils.showMessage(messageEl, t('admin.passwordTooShort'), 'error');
+        return;
+      }
+      if (next !== confirm) {
+        Utils.showMessage(messageEl, t('admin.passwordMismatch'), 'error');
+        return;
+      }
+      if (next === current) {
+        Utils.showMessage(messageEl, t('admin.passwordSame'), 'error');
+        return;
+      }
+      if (!window.supabaseClient) {
+        Utils.showMessage(messageEl, t('admin.error'), 'error');
+        return;
+      }
+
+      if (submitBtn) submitBtn.disabled = true;
+      try {
+        // Re-vérifie le mot de passe actuel avant de le remplacer.
+        var email = (state.user && state.user.email) || '';
+        var check = await window.supabaseClient.auth.signInWithPassword({ email: email, password: current });
+        if (check.error) {
+          Utils.showMessage(messageEl, t('admin.passwordWrong'), 'error');
+          return;
+        }
+        var updated = await window.supabaseClient.auth.updateUser({ password: next });
+        if (updated.error) throw updated.error;
+        form.reset();
+        Utils.showMessage(messageEl, t('admin.passwordUpdated'), 'success');
+      } catch (error) {
+        console.error(error);
+        Utils.showMessage(messageEl, t('admin.error'), 'error');
+      } finally {
+        if (submitBtn) submitBtn.disabled = false;
+      }
+    });
   }
 
   async function renderDashboard() {
