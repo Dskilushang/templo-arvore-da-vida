@@ -37,6 +37,8 @@ const translations = {
       groups: 'Grupos',
       subscriptions: 'Inscrições',
       requests: 'Pedidos',
+      visit: 'Visitar',
+      protection: 'Proteção',
     },
     langNames: { pt: 'Português', fr: 'Français', kg: 'Kikongo', ln: 'Lingala' },
     theme: { toDark: 'Tema escuro', toLight: 'Tema claro' },
@@ -163,6 +165,61 @@ const translations = {
       seePage: 'Enviar um pedido',
       contactIntro: 'Prefere escrever-nos diretamente? Use o formulário de contacto ou ligue-nos.'
     },
+    visit: {
+      title: 'Preparar a minha visita',
+      lead: 'Tudo o que precisa de saber antes de vir ao culto: onde, quando, como e o que esperar.',
+      cta: 'Preparar a minha visita',
+      addressTitle: 'Onde estamos',
+      address: 'Calemba 2, junto à PEP — Kilamba Kiaxi, Luanda, Angola',
+      mapTitle: 'Mapa e acesso',
+      mapLink: 'Abrir no mapa',
+      transport: 'Como chegar: táxi ou autocarro até Calemba 2 (junto à PEP).',
+      whenTitle: 'Horários dos cultos',
+      whenLead: 'Programa semanal oficial da comunidade.',
+      expectTitle: 'O que esperar',
+      expect: [
+        { title: 'Duração', text: 'Cerca de 1h30 a 2h, com cânticos, oração e a palavra.' },
+        { title: 'Línguas', text: 'Os cultos são em português, com interpretação em francês e lingala.' },
+        { title: 'Crianças', text: 'As crianças são bem-vindas e acompanhadas pelas mamãs.' },
+        { title: 'Tenue', text: 'Venha como está; no domingo, roupa discreta e digna.' }
+      ],
+      firstTitle: 'Primeira vez?',
+      firstText: 'Preencha o formulário abaixo e a equipa de acolhimento preparará a sua chegada.',
+      formName: 'O seu nome',
+      formEmail: 'O seu email ou telefone',
+      formDate: 'Data prevista',
+      formMsg: 'Mensagem (opcional)',
+      formSend: 'Enviar',
+      formSending: 'A enviar…',
+      formSuccess: 'Recebemos o seu aviso. A equipa de acolhimento vai estar à sua espera.',
+      formError: 'Não foi possível enviar. Tente novamente ou ligue-nos.',
+      formPrivacy: 'Os seus dados servem apenas para o acolher.',
+      contactsTitle: 'Contactos',
+      phone: 'Telefone',
+      email: 'Email',
+      whatsappSoon: 'WhatsApp: a confirmar pela Direção.',
+      backHome: 'Voltar ao início'
+    },
+    protection: {
+      title: 'Proteção das crianças e pessoas vulneráveis',
+      lead: 'A comunidade acolhe todas as pessoas com cuidado e responsabilidade.',
+      principlesTitle: 'Os nossos princípios',
+      principles: [
+        'Cada criança e cada pessoa vulnerável é acolhida com dignidade e respeito.',
+        'Nenhuma criança é fotografada, filmada ou citada sem autorização escrita de um pai ou tutor.',
+        'As informações partilhadas em confidência são guardadas em sigilo.',
+        'Qualquer situação de risco é encaminhada com prudência e discrição.'
+      ],
+      reportTitle: 'Como sinalizar',
+      reportText: 'Se viu ou viveu uma situação de risco, fale com um responsável da comunidade ou escreva-nos. A sua mensagem será tratada com confidencialidade.',
+      reportBtn: 'Falar com a comunidade',
+      reportEmail: 'Email de contacto',
+      reviewNote: 'Este texto será revisto pela Direção antes da publicação definitiva.'
+    },
+    consent: {
+      label: 'Autorizo o tratamento dos meus dados para responder ao meu pedido.',
+      required: 'É necessário dar o seu consentimento para enviar o formulário.'
+    },
     departments: {
       title: 'Departamentos',
       subtitle: 'Os ministérios que animam a vida da igreja.',
@@ -259,6 +316,15 @@ const translations = {
       typeEvent: 'Evento',
       typeGroup: 'Grupo',
       typeRequest: 'Pedido',
+      statusNew: 'Nouveau',
+      statusProgress: 'En cours',
+      statusDone: 'Traité',
+      statusArchived: 'Archivé',
+      statusLabel: 'Statut',
+      exportCsv: 'Exporter en CSV',
+      filterAll: 'Tous',
+      filterByStatus: 'Filtrer par statut',
+      priorityUrgent: 'Urgent',
     }
   },
 
@@ -294,6 +360,8 @@ const translations = {
       groups: 'Groupes',
       subscriptions: 'Inscriptions',
       requests: 'Demandes',
+      visit: 'Visiter',
+      protection: 'Protection',
     },
     langNames: { pt: 'Portugais', fr: 'Français', kg: 'Kikongo', ln: 'Lingala' },
     theme: { toDark: 'Thème sombre', toLight: 'Thème clair' },
@@ -420,6 +488,61 @@ const translations = {
       seePage: "Envoyer une demande",
       contactIntro: "Vous préférez nous écrire directement ? Utilisez le formulaire de contact ou appelez-nous."
     },
+    visit: {
+      title: "Préparer ma visite",
+      lead: "Tout ce qu'il faut savoir avant de venir au culte : où, quand, comment et à quoi s'attendre.",
+      cta: "Préparer ma visite",
+      addressTitle: "Où nous trouver",
+      address: "Calemba 2, près de la PEP — Kilamba Kiaxi, Luanda, Angola",
+      mapTitle: "Carte et accès",
+      mapLink: "Ouvrir sur la carte",
+      transport: "Pour venir : taxi ou bus jusqu'à Calemba 2 (près de la PEP).",
+      whenTitle: "Horaires des cultes",
+      whenLead: "Programme hebdomadaire officiel de la communauté.",
+      expectTitle: "À quoi s'attendre",
+      expect: [
+        { title: "Durée", text: "Environ 1h30 à 2h, avec chants, prière et la parole." },
+        { title: "Langues", text: "Les cultes sont en portugais, avec interprétation en français et en lingala." },
+        { title: "Enfants", text: "Les enfants sont bienvenus et accompagnés par les mamans." },
+        { title: "Tenue", text: "Venez comme vous êtes ; le dimanche, une tenue sobre et digne." }
+      ],
+      firstTitle: "Première fois ?",
+      firstText: "Remplissez le formulaire ci-dessous : l'équipe d'accueil préparera votre arrivée.",
+      formName: "Votre nom",
+      formEmail: "Votre e-mail ou téléphone",
+      formDate: "Date prévue",
+      formMsg: "Message (facultatif)",
+      formSend: "Envoyer",
+      formSending: "Envoi en cours…",
+      formSuccess: "Nous avons reçu votre message. L'équipe d'accueil vous attendra.",
+      formError: "L'envoi a échoué. Réessayez ou appelez-nous.",
+      formPrivacy: "Vos données servent uniquement à vous accueillir.",
+      contactsTitle: "Contacts",
+      phone: "Téléphone",
+      email: "E-mail",
+      whatsappSoon: "WhatsApp : à confirmer par la Direction.",
+      backHome: "Retour à l'accueil"
+    },
+    protection: {
+      title: "Protection des enfants et des personnes vulnérables",
+      lead: "La communauté accueille toute personne avec soin et responsabilité.",
+      principlesTitle: "Nos principes",
+      principles: [
+        "Chaque enfant et chaque personne vulnérable est accueillie avec dignité et respect.",
+        "Aucun enfant n'est photographié, filmé ou cité sans l'autorisation écrite d'un parent ou tuteur.",
+        "Les informations partagées en confiance sont gardées confidentielles.",
+        "Toute situation de risque est signalée avec prudence et discrétion."
+      ],
+      reportTitle: "Comment signaler",
+      reportText: "Si vous avez vu ou vécu une situation de risque, parlez à un responsable de la communauté ou écrivez-nous. Votre message sera traité confidentiellement.",
+      reportBtn: "Parler à la communauté",
+      reportEmail: "E-mail de contact",
+      reviewNote: "Ce texte sera revu par la Direction avant la publication définitive."
+    },
+    consent: {
+      label: "J'autorise le traitement de mes données pour répondre à ma demande.",
+      required: "Votre consentement est nécessaire pour envoyer le formulaire."
+    },
     departments: {
       title: 'Départements',
       subtitle: 'Les ministères qui animent la vie de l\'église.',
@@ -516,6 +639,15 @@ const translations = {
       typeEvent: 'Événement',
       typeGroup: 'Groupe',
       typeRequest: 'Demande',
+      statusNew: 'Nouveau',
+      statusProgress: 'En cours',
+      statusDone: 'Traité',
+      statusArchived: 'Archivé',
+      statusLabel: 'Statut',
+      exportCsv: 'Exporter en CSV',
+      filterAll: 'Tous',
+      filterByStatus: 'Filtrer par statut',
+      priorityUrgent: 'Urgent',
     }
   },
 
@@ -554,6 +686,8 @@ const translations = {
       groups: 'Bibundu',
       subscriptions: 'Kusonama',
       requests: 'Kulomba',
+      visit: 'Kukwiza',
+      protection: 'Lutaninu',
     },
     langNames: { pt: 'Português', fr: 'Français', kg: 'Kikongo', ln: 'Lingala' },
     theme: { toDark: 'Mwtindu ya mpimpa', toLight: 'Mwtindu ya mwini' },
@@ -680,6 +814,61 @@ const translations = {
       seePage: 'Tinda kulomba',
       contactIntro: 'Kana olingi kusonika beto, sadila fomu ya kusolusana to bunga telefone.'
     },
+    visit: {
+      title: 'Kuyidika lukutakanu na mono',
+      lead: 'Mambu yonso ya kuzaba ntete ya kukwiza na lukutakanu: kisika, tango, nzila mpi mambu ya kuvinza.',
+      cta: 'Kuyidika lukutakanu na mono',
+      addressTitle: 'Kisika kieto kele',
+      address: 'Calemba 2, pene na PEP — Kilamba Kiaxi, Luanda, Angola',
+      mapTitle: 'Karte mpi nzila',
+      mapLink: 'Kanga na karte',
+      transport: 'Nzila: taksi to biso tii Calemba 2 (pene na PEP).',
+      whenTitle: 'Bangonga ya mabundu',
+      whenLead: 'Programa ya mabundu ya nzo ya Nzambi.',
+      expectTitle: 'Mambu ya kuvinza',
+      expect: [
+        { title: 'Mboumeli', text: 'Bansungi 1h30 to 2h, na binkunga, nsambu mpi ngou.' },
+        { title: 'Ndínga', text: 'Mabundu kele na Kimbanguiste ya Portugal, na bafunzi ya Kifalanse mpi Lingala.' },
+        { title: 'Bana', text: 'Bana ke ndimamaka mpi ke lambamaka na bamama.' },
+        { title: 'Lutu', text: 'Kwiza mutindu nge kele; na lumbu ya Mfumu, lutu ya mbote.' }
+      ],
+      firstTitle: 'Mbala ya ntete?',
+      firstText: 'Koma fomu yayi mpi bantu ya kukaba bakuyidika kukwiza na nge.',
+      formName: 'Nkumbu na nge',
+      formEmail: 'Email to telefone na nge',
+      formDate: 'Lumbu yina nge ke kwiza',
+      formMsg: 'Nsangu (kana nge ke zola)',
+      formSend: 'Tinda',
+      formSending: 'Ke natinda…',
+      formSuccess: 'Beto me bakaka nsangu na nge. Bantu ya kukaba bakuvinza nge.',
+      formError: 'Kutinda ku vwandaka. Mekula to benga biso.',
+      formPrivacy: 'Mambu na nge ke salelwaka kaka mu kukaba nge.',
+      contactsTitle: 'Kusolusana',
+      phone: 'Telefone',
+      email: 'Email',
+      whatsappSoon: 'WhatsApp: ke ndandu na ntete.',
+      backHome: 'Vutuka ku ntete'
+    },
+    protection: {
+      title: 'Lutaninu ya bana mpi bantu ya mpasi',
+      lead: 'Nzo ya Nzambi ke kabaka bantu yonso na luzolo mpi na kiyeka.',
+      principlesTitle: 'Mibeko mieto',
+      principles: [
+        'Mwana mosi mosi mpi muntu mosi mosi ya mpasi ke kabamaka na buvele mpi lusakumunu.',
+        'Mwana mosi ve ke nwaninamaka ve, ke salwaka film ve, ke tubilwaka ve kana bibuti to muntu ya ke lambaka nge ke ndimisa ve na mukanda.',
+        'Mambu ya kusolulwa na ntwalansioni ke vwekamaka na bunkete.',
+        'Mambu yonso ya mpasi ke pesamaka na mayele mpi na nsi.'
+      ],
+      reportTitle: 'Mutindu ya kusolula',
+      reportText: 'Kana nge me mona to me vweka na mpasi, solula na muntu ya nzo ya Nzambi to sonika beto. Nsangu na nge ke salelwaka na ntwalansioni.',
+      reportBtn: 'Solula na nzo ya Nzambi',
+      reportEmail: 'Email ya kusolusana',
+      reviewNote: 'Mukanda yayi ke talamaka na bakani ntete ya kubasisa.'
+    },
+    consent: {
+      label: 'Mekwiza mambu na mono ke salelwaka mu kuvutula kulomba na mono.',
+      required: 'Kuvutula kulomba ke lombaka ndimi ya nge.'
+    },
     departments: {
       title: 'Bibundu',
       subtitle: 'Mabundu ke twadisa kisalu kia nzo ya Nzambi.',
@@ -776,6 +965,15 @@ const translations = {
       typeEvent: 'Lukutakanu',
       typeGroup: 'Kibundu',
       typeRequest: 'Kulomba',
+      statusNew: 'Ya mpa',
+      statusProgress: 'Ke salama',
+      statusDone: 'Me sala',
+      statusArchived: 'Me bumba',
+      statusLabel: 'Statut',
+      exportCsv: 'Kumisa na CSV',
+      filterAll: 'Yonso',
+      filterByStatus: 'Sola na statut',
+      priorityUrgent: 'Kisika ngolo',
     }
   },
 
@@ -814,6 +1012,8 @@ const translations = {
       groups: 'Bingómbá',
       subscriptions: 'Bokomi nkombo',
       requests: 'Mabondeli',
+      visit: 'Koya',
+      protection: 'Bobateli',
     },
     langNames: { pt: 'Português', fr: 'Français', kg: 'Kikongo', ln: 'Lingala' },
     theme: { toDark: 'Lolenge ya molili', toLight: 'Lolenge ya pole' },
@@ -940,6 +1140,61 @@ const translations = {
       seePage: 'Tinda libondeli',
       contactIntro: 'Soki olingi kokoma biso, sadela formulaire ya kobenga biso to benga biso kwa telefone.'
     },
+    visit: {
+      title: 'Kobongisa mobembo na ngai',
+      lead: 'Makambo nyonso ya koyeba liboso ya koya na likita: esika, tango, nzela mpe eloko ya kolikya.',
+      cta: 'Kobongisa mobembo na ngai',
+      addressTitle: 'Esika biso tózá',
+      address: 'Calemba 2, pene na PEP — Kilamba Kiaxi, Luanda, Angola',
+      mapTitle: 'Karte mpe nzela',
+      mapLink: 'Kofungola na karte',
+      transport: 'Nzela: taxi to biso tii Calemba 2 (pene na PEP).',
+      whenTitle: 'Bangonga ya mabongisi',
+      whenLead: 'Programme ya mabongisi ya ndako ya Nzambi.',
+      expectTitle: 'Eloko ya kolikya',
+      expect: [
+        { title: 'Boumeli', text: 'Bansungi 1h30 to 2h, na banzembo, losambo mpe liloba.' },
+        { title: 'Minoko', text: 'Mabongisi ezali na Kimbanguiste ya Portugal, na bafunzi ya Kifalanse mpe Lingala.' },
+        { title: 'Bana', text: 'Bana bazali na bosepeli mpe bazali kobatama na bamama.' },
+        { title: 'Bilamba', text: 'Yaka ndenge ozali; na eyenga, bilamba ya malamu.' }
+      ],
+      firstTitle: 'Mbala ya liboso?',
+      firstText: 'Kokoma formulaire oyo mpe bato ya koyamba bakobongisa koya na yo.',
+      formName: 'Nkombo na yo',
+      formEmail: 'Email to telefone na yo',
+      formDate: 'Mokolo oyo okoya',
+      formMsg: 'Nsango (soki olingi)',
+      formSend: 'Tinda',
+      formSending: 'Ezali kotinda…',
+      formSuccess: 'Biso tazoleka nsango na yo. Bato ya koyamba bakozela yo.',
+      formError: 'Kotinda elongaki te. Kutu to benga biso.',
+      formPrivacy: 'Makambo na yo esalelami kaka mpo ya koyamba yo.',
+      contactsTitle: 'Bokobenga',
+      phone: 'Telefone',
+      email: 'Email',
+      whatsappSoon: 'WhatsApp: ekoyebana na bokambi.',
+      backHome: 'Kozonga na ebandeli'
+    },
+    protection: {
+      title: 'Bobateli ya bana mpe bato ya mpasi',
+      lead: 'Ndako ya Nzambi eyambaka bato nyonso na bolingo mpe na bokumbami.',
+      principlesTitle: 'Mibeko na biso',
+      principles: [
+        'Mwana moko moko mpe moto moko moko ya mpasi bayambamaka na lokumu mpe na limemya.',
+        'Mwana moko te azalaka na foto, video to nkombo te soki baboti to mobateli apesaki ndingisa na mokanda te.',
+        'Makambo ya kopimela babatelamaka na nkuku.',
+        'Makambo nyonso ya mpasi bapesamaka na bwanya mpe na mayele.'
+      ],
+      reportTitle: 'Ndenge ya koyebisa',
+      reportText: 'Soki omoni to ozui likambo ya mpasi, tubela na mokambi ya ndako ya Nzambi to koma biso. Nsango na yo ekosalema na nkuku.',
+      reportBtn: 'Kosala na ndako ya Nzambi',
+      reportEmail: 'Email ya bokobenga',
+      reviewNote: 'Mokanda oyo ekotalelama na bokambi liboso ya kobotama.'
+    },
+    consent: {
+      label: 'Napesaka ndingisa mpo na kosalela makambo na ngai mpo na kozongela yo.',
+      required: 'Ndingisa na yo esengeli mpo na kotinda.'
+    },
     departments: {
       title: 'Misala',
       subtitle: 'Misala oyo ezali kotambwisa bomoyi ya ndako ya Nzambi.',
@@ -1036,6 +1291,15 @@ const translations = {
       typeEvent: 'Likita',
       typeGroup: 'Lingómbá',
       typeRequest: 'Libondeli',
+      statusNew: 'Ya sika',
+      statusProgress: 'Ezali kosalema',
+      statusDone: 'Esalemi',
+      statusArchived: 'Ebombami',
+      statusLabel: 'Statut',
+      exportCsv: 'Kobimisa na CSV',
+      filterAll: 'Nyonso',
+      filterByStatus: 'Pona na statut',
+      priorityUrgent: 'Libaku',
     }
   }
 };

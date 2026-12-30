@@ -287,3 +287,29 @@ sont affichés, marqués « Exemplo » — rien d'officiel n'est inventé.
 
 Pistes non retenues des annexes : sacrements (propres à l'Église catholique), boutique,
 paiement, compte membre, jeux, lecteur de leçons.
+
+## 4.12 — v22 : lecture du CCTP (cahier des charges) et mise en conformité
+
+Le CCTP fourni par la Direction (9 pages, 16 sections, 47 lignes de grille §14) a été lu en
+entier et comparé au site. La **grille de conformité remplie** (statut + commentaire + estimation
+en jours pour chaque exigence) est dans **`AUDIT-CCTP.md`**.
+
+Livré dans cette passe (P1 du CCTP) :
+- **`visiter.html`** (4 langues) — « Préparer ma visite » : adresse, carte, horaires depuis la
+  base, bloc « À quoi s'attendre » (durée, langues, enfants, tenue), formulaire de première visite
+  avec case de consentement + honeypot. Répond à ACC-02, ACC-04, PUB-03, FOR-02.
+- **`protection.html`** (4 langues) — « Protection des enfants et personnes vulnérables » :
+  principes + procédure de signalement. Texte **à valider par la Direction**. Répond à PUB-08.
+- **Accueil** : menu ramené à 7 entrées (ACC-01), bouton principal « Preparar a minha visita »
+  (ACC-02), section « Próximos eventos » alimentée par la base (ACC-05), pied de page complet
+  avec adresse, e-mail, 4 téléphones, protection et confidentialité (ACC-07),
+  **données structurées `application/ld+json` « Church »** (SEO-01).
+- **Consentement explicite** (case non pré-cochée, obligatoire) sur `pedidos.html`, `visiter.html`
+  et les fenêtres d'inscription événements/groupes. Répond à FOR-01/SEC-02.
+- **Administration des demandes** : statuts `nouveau / en_cours / traite / archive`, filtre par
+  statut, **export CSV**, suppression. Répond à ADM-04 (partiel : assignation à venir).
+- `sitemap.xml`, `scripts/check-links.mjs`, `README.md`, tests (45 au total) mis à jour.
+
+Points **non inventés** (attente Direction, §15) : numéro WhatsApp officiel (ACC-03),
+liste des responsables (PUB-02), contenus des ministères (PUB-04), décisions dons/enseignements/lingala,
+validation juridique (loi Lei n.º 22/11).

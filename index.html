@@ -26,6 +26,28 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Church",
+    "name": "Templo Árvore da Vida — 4ª Geração (T.A.V.)",
+    "alternateName": "T.A.V. — 4ª Geração",
+    "description": "Comunidade kimbanguista em Calemba 2, junto à PEP, Kilamba Kiaxi, Luanda, Angola.",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Calemba 2, junto à PEP",
+      "addressLocality": "Luanda",
+      "addressRegion": "Luanda",
+      "addressCountry": "AO"
+    },
+    "telephone": "+244 931 089 204",
+    "email": "temploarvoredavida@gmail.com",
+    "url": "https://templo-arvore-da-vida.vercel.app/",
+    "logo": "https://templo-arvore-da-vida.vercel.app/assets/img/logo-templo-arvore-da-vida.png",
+    "image": "https://templo-arvore-da-vida.vercel.app/assets/img/cartaz-oficial.jpg",
+    "sameAs": []
+  }
+  </script>
   <script src="theme.js"></script>
   <link rel="stylesheet" href="assets/vendor/bootstrap-icons/bootstrap-icons.min.css">
   <link rel="stylesheet" href="style.css">
@@ -74,12 +96,11 @@
         <ul>
           <li><a href="#home" data-i18n="nav.home">Início</a></li>
           <li><a href="#about" data-i18n="nav.about">Sobre nós</a></li>
-          <li><a href="#activities" data-i18n="nav.activities">Actividades</a></li>
-          <li><a href="#announcements" data-i18n="nav.announcements">Anúncios</a></li>
-          <li><a href="#departments" data-i18n="nav.departments">Departamentos</a></li>
-          <li><a href="#gallery" data-i18n="nav.gallery">Galeria</a></li>
-          <li><a href="#donations" data-i18n="nav.donations">Dons</a></li>
-          <li><a href="#contact" data-i18n="nav.contact">Contacto</a></li>
+          <li><a href="visiter.html" data-i18n="nav.visit">Visitar</a></li>
+          <li><a href="#departments" data-i18n="nav.departments">Ministérios</a></li>
+          <li><a href="evenements.html" data-i18n="nav.events">Eventos</a></li>
+          <li><a href="pedidos.html" data-i18n="nav.requests">Pedidos</a></li>
+          <li><a href="admin.html" data-i18n="nav.admin">Área reservada</a></li>
         </ul>
         <div class="header-actions">
           <span data-theme-mount></span>
@@ -89,7 +110,6 @@
             <button type="button" class="lang-btn" data-lang="kg" aria-pressed="false" title="Kikongo">KG</button>
             <button type="button" class="lang-btn" data-lang="ln" aria-pressed="false" title="Lingala">LN</button>
           </div>
-          <a class="btn btn-outline btn-sm" href="admin.html" data-i18n="nav.admin">Área reservada</a>
         </div>
       </nav>
     </div>
@@ -105,8 +125,8 @@
           <h1 data-i18n="hero.title">Um lugar de fé, partilha e crescimento espiritual</h1>
           <p class="lead" data-i18n="hero.subtitle"></p>
           <div class="hero-cta">
-            <a class="btn btn-primary" href="#about" data-i18n="hero.ctaPrimary">Descobrir a igreja</a>
-            <a class="btn btn-ghost" href="#activities" data-i18n="hero.ctaSecondary">Ver actividades</a>
+            <a class="btn btn-primary" href="visiter.html" data-i18n="visit.cta">Preparar a minha visita</a>
+            <a class="btn btn-ghost" href="#about" data-i18n="hero.ctaPrimary">Descobrir a igreja</a>
           </div>
           <dl class="hero-facts">
             <div>
@@ -163,6 +183,18 @@
         <figure class="poster">
           <img src="assets/img/cartaz-oficial.jpg" alt="Cartaz oficial do Templo Árvore da Vida — programa semanal de culto e contactos" loading="lazy" decoding="async" width="1800" height="450">
         </figure>
+        <p class="section-cta"><a class="btn btn-outline" href="evenements.html" data-i18n="events.seeAll">Ver a agenda completa</a></p>
+      </div>
+    </section>
+
+    <!-- PROXIMOS EVENTOS (ACC-05) -->
+    <section class="section" id="upcoming">
+      <div class="container">
+        <header class="section-head">
+          <h2 data-i18n="events.title">Agenda da comunidade</h2>
+          <p class="section-lead" data-i18n="events.lead"></p>
+        </header>
+        <div class="events-grid" id="home-events" aria-live="polite"></div>
         <p class="section-cta"><a class="btn btn-outline" href="evenements.html" data-i18n="events.seeAll">Ver a agenda completa</a></p>
       </div>
     </section>
@@ -278,9 +310,11 @@
         <p class="footer-tagline"><span data-i18n="brand.sigle">T.A.V. — 4ª Geração</span> · <span data-i18n="brand.tagline">Comunidade kimbanguista · Calemba 2, Luanda</span></p>
       </div>
       <div class="footer-meta">
+        <p id="footer-address">Calemba 2, junto à PEP — Kilamba Kiaxi, Luanda, Angola</p>
+        <p><a href="mailto:temploarvoredavida@gmail.com">temploarvoredavida@gmail.com</a> · <span id="footer-phones"></span></p>
+        <p><a href="evenements.html" data-i18n="nav.events">Eventos</a> · <a href="groupes.html" data-i18n="nav.groups">Grupos</a> · <a href="pedidos.html" data-i18n="nav.requests">Pedidos</a> · <a href="visiter.html" data-i18n="nav.visit">Visitar</a></p>
+        <p><a href="protection.html" data-i18n="nav.protection">Proteção</a> · <a href="privacidade.html" data-i18n="footer.privacy">Política de Privacidade</a> · <a href="admin.html" data-i18n="nav.admin">Área reservada</a></p>
         <p><span id="footer-year">2026</span> · Templo Árvore da Vida · <span data-i18n="footer.rights">Todos os direitos reservados.</span></p>
-        <p><a href="mailto:temploarvoredavida@gmail.com">temploarvoredavida@gmail.com</a> · <a href="#contact" data-i18n="nav.contact">Contacto</a></p>
-        <p><a href="evenements.html" data-i18n="nav.events">Eventos</a> · <a href="groupes.html" data-i18n="nav.groups">Grupos</a> · <a href="pedidos.html" data-i18n="nav.requests">Pedidos</a> · <a href="privacidade.html" data-i18n="footer.privacy">Política de Privacidade</a> · <a href="admin.html" data-i18n="nav.admin">Área reservada</a></p>
       </div>
     </div>
   </footer>
