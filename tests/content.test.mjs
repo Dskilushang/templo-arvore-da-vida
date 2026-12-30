@@ -190,3 +190,14 @@ test('contraste : les couleurs de texte respectent AA', () => {
     assert.ok(ratio(inkSoft, bg) >= 4.5, `--ink-soft ${inkSoft} sur ${bg} : contraste insuffisant`);
   }
 });
+
+test('page Politique de Privacidade présente, bilingue, liée depuis le site', () => {
+  const html = read('privacidade.html');
+  assert.match(html, /id="legal-title"/);
+  assert.match(html, /data-legal-lang="pt"/);
+  assert.match(html, /data-legal-lang="fr"/);
+  assert.match(html, /src="i18n.js"/);
+  assert.doesNotMatch(html, /admin123/);
+  const idx = read('index.html');
+  assert.match(idx, /href="privacidade\.html"/, 'lien vers la politique de confidentialité attendu');
+});

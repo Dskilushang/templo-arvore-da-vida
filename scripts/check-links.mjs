@@ -4,7 +4,7 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const pages = ['index.html', 'admin.html', '404.html'];
+const pages = ['index.html', 'admin.html', '404.html', 'privacidade.html'];
 let failed = false;
 
 for (const page of pages) {
