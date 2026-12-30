@@ -150,3 +150,43 @@ test('« Bolingo » n\'est jamais présenté comme un lieu : c\'est le slogan ki
   assert.match(i18n, /Mibéko — Mandamentos/);
   assert.match(i18n, /Misala — Obras/);
 });
+
+test('robots.txt et sitemap.xml sont présents et cohérents', () => {
+  const robots = read('robots.txt');
+  assert.match(robots, /Disallow: \/admin\.html/);
+  assert.match(robots, /Sitemap: https:\/\/templo-arvore-da-vida\.vercel\.app\/sitemap\.xml/);
+  const sitemap = read('sitemap.xml');
+  assert.match(sitemap, /<loc>https:\/\/templo-arvore-da-vida\.vercel\.app\/<\/loc>/);
+  assert.doesNotMatch(sitemap, /admin\.html/, 'le sitemap ne doit pas inclure la zone privée');
+});
+
+test('balises de partage Open Graph et Twitter absolues', () => {
+  const html = read('index.html');
+  assert.match(html, /property="og:image" content="https:\/\/templo-arvore-da-vida\.vercel\.app\/assets\/img\/cartaz-oficial\.jpg"/);
+  assert.match(html, /property="og:url" content="https:\/\/templo-arvore-da-vida\.vercel\.app\/"/);
+  assert.match(html, /name="twitter:card" content="summary_large_image"/);
+  assert.match(html, /rel="canonical"/);
+});
+
+test('page 404 personnalisée présente et liée au design', () => {
+  const html = read('404.html');
+  assert.match(html, /Página não encontrada/);
+  assert.match(html, /name="robots" content="noindex, follow"/);
+  assert.match(html, /href="\/"|href="\/#contact"/);
+  assert.match(html, /style\.css/);
+});
+
+test('contraste : les couleurs de texte respectent AA', () => {
+  // --muted (texte secondaire) doit rester >= 4.5:1 sur ivoire, sable et blanc.
+  const hex = (h) => { h = h.replace('#',''); return [0,2,4].map(i => parseInt(h.slice(i,i+2),16)/255); };
+  const lum = (h) => hex(h).map(c => c <= 0.03928 ? c/12.92 : Math.pow((c+0.055)/1.055, 2.4))
+    .reduce((s,c,i) => s + [0.2126,0.7152,0.0722][i]*c, 0);
+  const ratio = (a,b) => { const [hi,lo] = [lum(a),lum(b)].sort((x,y)=>y-x); return (hi+0.05)/(lo+0.05); };
+  const css = read('style.css');
+  const muted = /--muted:\s*(#[0-9a-fA-F]{6})/.exec(css)[1];
+  const inkSoft = /--ink-soft:\s*(#[0-9a-fA-F]{6})/.exec(css)[1];
+  for (const bg of ['#faf7f0', '#f1ece0', '#ffffff']) {
+    assert.ok(ratio(muted, bg) >= 4.5, `--muted ${muted} sur ${bg} : contraste insuffisant`);
+    assert.ok(ratio(inkSoft, bg) >= 4.5, `--ink-soft ${inkSoft} sur ${bg} : contraste insuffisant`);
+  }
+});

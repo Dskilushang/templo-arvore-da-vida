@@ -81,3 +81,68 @@ Quatre axes :
 - Ajouter une vraie galerie photos (Supabase Storage).
 - Ajouter des tests E2E (Playwright) et une CI GitHub Actions.
 - Choisir une licence.
+
+---
+
+## 4. Audit avant mise en ligne (guide « 20 prompts »)
+
+**Date :** 30/12/2026 · **Site audité :** <https://templo-arvore-da-vida.vercel.app> ·
+**Technologie :** site statique HTML/CSS/JS (aucun framework, aucun build) hébergé sur Vercel
+(plan Hobby) + Supabase (base PostgreSQL, Auth, RLS) + Formspree (formulaire de contact).
+
+Méthode : ce qui a pu être **vérifié** est indiqué comme tel ; ce qui exige un accès externe
+ou une décision juridique est marqué **à confirmer**.
+
+### 4.1 Synthèse des 20 vérifications
+
+| # | Vérification | État | Action |
+|---|---|---|---|
+| 01 | Politique de confidentialité | ❌ absente | **À créer** (voir point 21 ci-dessous) |
+| 02 | Conditions générales | ⚠️ non requises en l'état | Site vitrine sans vente ni compte public → pas de CGV. Mention d'éditeur à ajouter dans la page légale. |
+| 03 | Clés secrètes | ✅ | Seule la clé Supabase **publishable** est côté client (non secrète), RLS active sur les 5 tables. **Aucun secret dans le dépôt.** Un mot de passe provisoire a circulé dans la conversation → **à changer** (onglet Palavra-passe). |
+| 04 | HTTPS / TLS | ✅ | Vercel sert tout en HTTPS. Ajout de `Strict-Transport-Security` (max-age 1 an) dans `vercel.json`. |
+| 05 | Consentement cookies | ✅ aucun traceur | Aucun cookie ni analytics. Seul `localStorage.preferredLanguage` (préférence de langue, strictement fonctionnel). **Pas de bandeau requis** en l'état ; obligatoire si Google Analytics ou autre traceur est ajouté plus tard. |
+| 06 | Titres / méta-descriptions | ✅ | `title` et `description` uniques et descriptifs sur `index.html`, `admin.html`, `404.html`. `canonical` ajouté. |
+| 07 | Aperçu réseaux sociaux | ✅ corrigé | `og:image` était **relatif** (inutilisable par Facebook/WhatsApp) → passé en URL absolue + dimensions 1800×450 ; ajout `og:url`, `og:site_name`, `og:image:alt` et Twitter Card `summary_large_image`. |
+| 08 | Favicon | ✅ | `assets/img/favicon-128.png` déclaré avec `sizes="128x128"` sur les 3 pages. |
+| 09 | Sitemap / robots.txt | ✅ **créés** | `robots.txt` (indexation autorisée, `/admin.html` exclu, lien sitemap) et `sitemap.xml` (accueil + `?lang=fr`). ⚠️ `robots.txt` n'est **pas** une protection : l'admin reste protégé par Supabase Auth. |
+| 10 | Textes alternatifs | ✅ | Logo : alt descriptif ; cartaz : alt descriptif ; favicon et marques : `alt=""` (décoratifs). |
+| 11 | Images (poids / formats) | ⚠️ améliorable | Logo servi en **WebP** (49 Ko au lieu de 303 Ko) via `<picture>` ; `decoding="async"`, `loading="lazy"` sur le cartaz. **Reste :** `cartaz-oficial.jpg` = 181 Ko (raisonnable) ; le PNG de 303 Ko reste en repli. |
+| 12 | Vitesse de chargement | ⚠️ mesure non effectuée | Poids JS total ≈ 290 Ko dont 220 Ko de SDK Supabase (nécessaire aux données). SDK mis en cache un an (`immutable`). Polices Google Fonts (2 familles, `display=swap`). **Non mesuré ici** : lancer Lighthouse / PageSpeed sur l'URL de production. |
+| 13 | Contraste et lisibilité | ✅ corrigé | `--muted` (#6d7a73, 4,19:1 sur ivoire — sous le seuil AA) → **#5b6963** (5,38:1 sur ivoire, 4,89:1 sur sable, 5,76:1 sur blanc). Les autres couples sont conformes (voir tableau en 4.2). |
+| 14 | Responsive | ✅ (à confirmer visuellement) | `viewport` présent sur les 3 pages ; grilles et menu burger avec media queries ; cibles tactiles 44 px ; pas de débordement horizontal structurel. **À tester sur un vrai téléphone.** |
+| 15 | Page 404 | ✅ **créée** | `404.html` aux couleurs du site (design cohérent, liens de retour vers l'accueil et les sections, message bilingue pt/fr). Vercel sert automatiquement `404.html` avec un vrai **code HTTP 404**. |
+| 16 | Liens cassés | ✅ | `npm run check` : tous les liens locaux sont valides (y compris `404.html`). Liens externes : uniquement `mailto:`, `tel:` et Google Fonts. |
+| 17 | Formulaires / sécurité | ⚠️ partiel | Contact : champs requis, type `email`, honeypot anti-spam, envoi **Formspree** (validation côté serveur par le service). Admin : Supabase Auth, inscriptions publiques **désactivées**, RLS active. **Limite :** pas de limitation de fréquence côté site (Formspree en fournit une). **Limite :** validation `maxlength` absente sur les champs → à ajouter. |
+| 18 | Anti-spam | ✅ partiel | Honeypot + filtrage Formspree. Le honeypot est **côté client** (contournable par un bot sophistiqué) mais la protection réelle est côté Formspree (captcha/quotas configurables dans leur tableau de bord). |
+| 19 | Mesure d'audience | ✅ | Aucun outil d'analyse installé → aucune donnée collectée, aucun bandeau de consentement nécessaire. |
+| 20 | Appel à l'action principal | ✅ | Un CTA principal clair sur la page d'accueil (« Descobrir a igreja ») + secondaire (« Ver actividades »). Contact et dons accessibles depuis la navigation. |
+
+### 4.2 Contrastes mesurés (WCAG 2.1)
+
+| Couple | Ratio | Niveau |
+|---|---|---|
+| `--ink` sur ivoire | 14,84:1 | AAA |
+| `--ink-soft` sur ivoire | 6,80:1 | AA |
+| `--muted` (#5b6963) sur ivoire | 5,38:1 | AA |
+| `--muted` (#5b6963) sur sable | 4,89:1 | AA |
+| Blanc sur `--green-800` | 12,57:1 | AAA |
+| `--gold-500` sur `--green-800` | 6,52:1 | AA |
+| `--error` sur `--error-bg` | 5,72:1 | AA |
+| `--success` sur `--success-bg` | 5,77:1 | AA |
+
+### 4.3 Points à faire valider ou à traiter par le responsable
+
+- **Page légale (politique de confidentialité)** : à créer. Le site collecte le nom, l'email et
+  le message du formulaire de contact (traités par Formspree puis transmis à la boîte
+  `temploarvoredavida@gmail.com`), et utilise Supabase pour les données de l'église. Durée de
+  conservation non fixée → à décider (suggestion : 12 mois pour les messages de contact).
+  Aucun cookie, aucun traceur publicitaire.
+- **Mentions d'éditeur** : nom de l'association/église, adresse, contact (déjà présents dans le
+  pied de page et la section Contacto).
+- **Mot de passe admin** : le mot de passe provisoire a été écrit dans la conversation →
+  à changer depuis l'admin (« Palavra-passe »).
+- **Mesure de performance** : lancer PageSpeed Insights / Lighthouse sur l'URL de production.
+- **Test mobile réel** : vérifier l'affichage sur téléphone (Android, opérateurs angolais).
+- **Polices** : si la connexion à Google Fonts est coupée, le site bascule sur les polices
+  système (dégradation propre).

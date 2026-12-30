@@ -1,0 +1,9 @@
+# robots.txt — Templo Árvore da Vida (T.A.V.)
+# Autorise l'indexation de la vitrine publique et bloque l'espace d'administration.
+# Note : ceci n'est pas une protection d'accès (l'admin est protégé par Supabase Auth).
+
+User-agent: *
+Allow: /
+Disallow: /admin.html
+
+Sitemap: https://templo-arvore-da-vida.vercel.app/sitemap.xml

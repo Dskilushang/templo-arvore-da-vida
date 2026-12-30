@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt" data-lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Página não encontrada — Templo Árvore da Vida</title>
+  <meta name="robots" content="noindex, follow">
+  <meta name="description" content="A página pedida não existe. Volte ao Templo Árvore da Vida — Igreja Kimbanguista, Calemba 2, Luanda.">
+  <meta name="theme-color" content="#0e2a52">
+  <link rel="icon" type="image/png" sizes="128x128" href="assets/img/favicon-128.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="site-body">
+  <main class="not-found" id="main">
+    <div class="container not-found-inner">
+      <div class="not-found-brand">
+        <span class="brand-mark" aria-hidden="true">
+          <img src="assets/img/favicon-128.png" alt="" width="52" height="52">
+        </span>
+        <p class="not-found-sigle">T.A.V. — 4ª Geração</p>
+      </div>
+
+      <p class="not-found-code" aria-hidden="true">404</p>
+      <h1 id="nf-title">Página não encontrada</h1>
+      <p class="lead" id="nf-text">A página que procura não existe ou mudou de lugar. Pode voltar à página inicial ou consultar os contactos.</p>
+
+      <div class="not-found-actions">
+        <a class="btn btn-primary" href="/" id="nf-home">Voltar à página inicial</a>
+        <a class="btn btn-ghost" href="/#contact" id="nf-contact">Contactos</a>
+      </div>
+
+      <ul class="not-found-links">
+        <li><a href="/#about" data-nf="about">Sobre nós</a></li>
+        <li><a href="/#activities" data-nf="activities">Actividades</a></li>
+        <li><a href="/#announcements" data-nf="announcements">Anúncios</a></li>
+        <li><a href="/#departments" data-nf="departments">Departamentos</a></li>
+        <li><a href="/#donations" data-nf="donations">Dons</a></li>
+      </ul>
+
+      <p class="not-found-foot">Templo Árvore da Vida · Igreja Kimbanguista · Calemba 2, junto à PEP — Kilamba Kiaxi, Luanda</p>
+    </div>
+  </main>
+
+  <script src="i18n.js"></script>
+  <script>
+    // Page 404 statique : on réutilise les traductions existantes si la langue de
+    // l'utilisateur (mémorisée) est le français. Aucun autre script n'est chargé.
+    (function () {
+      'use strict';
+      try {
+        var saved = localStorage.getItem('preferredLanguage');
+        if (saved === 'fr' && typeof translations === 'object' && translations.fr) {
+          var fr = translations.fr;
+          document.documentElement.lang = 'fr';
+          document.getElementById('nf-title').textContent = 'Page introuvable';
+          document.getElementById('nf-text').textContent = "La page que vous cherchez n'existe pas ou a changé d'adresse. Vous pouvez revenir à l'accueil ou nous contacter.";
+          document.getElementById('nf-home').textContent = "Retour à l'accueil";
+          document.getElementById('nf-contact').textContent = 'Contact';
+          var map = { about: 'nav.about', activities: 'nav.activities', announcements: 'nav.announcements', departments: 'nav.departments', donations: 'nav.donations' };
+          Object.keys(map).forEach(function (key) {
+            var el = document.querySelector('[data-nf="' + key + '"]');
+            var parts = map[key].split('.');
+            var val = fr[parts[0]] && fr[parts[0]][parts[1]];
+            if (el && typeof val === 'string') el.textContent = val;
+          });
+        }
+      } catch (e) { /* langue par défaut : portugais */ }
+    })();
+  </script>
+</body>
+</html>
