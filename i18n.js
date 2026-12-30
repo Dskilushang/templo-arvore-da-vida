@@ -810,7 +810,7 @@ if (typeof module !== 'undefined' && module.exports) {
           h: '1. Quem somos',
           p: [
             'Este site é oficial da comunidade <strong>Templo Árvore da Vida — 4ª Geração (T.A.V.)</strong>, Igreja Kimbanguista, com sede em Calemba 2, junto à PEP — Kilamba Kiaxi, Luanda, Angola.',
-            'Responsável pelo tratamento dos dados: a comunidade Templo Árvore da Vida (T.A.V.). Contacto: <a href="mailto:temploarvoredavida@gmail.com">temploarvoredavida@gmail.com</a> · 931 089 204 · 921 227 093 · 948 226 809 · 945 125 149.'
+            'Responsável: a comunidade Templo Árvore da Vida (T.A.V.) — Igreja Kimbanguista em Angola, Calemba 2, junto à PEP, Kilamba Kiaxi, Luanda. Contacto: <a href="mailto:temploarvoredavida@gmail.com">temploarvoredavida@gmail.com</a> · 931 089 204 · 921 227 093 · 948 226 809 · 945 125 149.'
           ]
         },
         {
@@ -883,7 +883,7 @@ if (typeof module !== 'undefined' && module.exports) {
           h: '1. Qui nous sommes',
           p: [
             'Ce site est le site officiel de la communauté <strong>Templo Árvore da Vida — 4ª Geração (T.A.V.)</strong>, Église kimbanguiste, située à Calemba 2, junto à PEP — Kilamba Kiaxi, Luanda, Angola.',
-            'Responsable des données : la communauté Templo Árvore da Vida (T.A.V.). Contact : <a href="mailto:temploarvoredavida@gmail.com">temploarvoredavida@gmail.com</a> · 931 089 204 · 921 227 093 · 948 226 809 · 945 125 149.'
+            'Responsable : la communauté Templo Árvore da Vida (T.A.V.) — Église kimbanguiste en Angola, Calemba 2, junto à PEP, Kilamba Kiaxi, Luanda. Contact : <a href="mailto:temploarvoredavida@gmail.com">temploarvoredavida@gmail.com</a> · 931 089 204 · 921 227 093 · 948 226 809 · 945 125 149.'
           ]
         },
         {
@@ -956,7 +956,7 @@ if (typeof module !== 'undefined' && module.exports) {
           h: '1. Bantu beto',
           p: [
             'Site yayi kele site ya kimfumu ya kimvuka <strong>Templo Árvore da Vida — 4ª Geração (T.A.V.)</strong>, Nzo ya Nzambi Kimbanguiste, na Calemba 2, pene na PEP — Kilamba Kiaxi, Luanda, Angola.',
-            'Muntu ya ntete na kusunga mambu: kimvuka Templo Árvore da Vida (T.A.V.). Kusolusana: <a href="mailto:temploarvoredavida@gmail.com">temploarvoredavida@gmail.com</a> · 931 089 204 · 921 227 093 · 948 226 809 · 945 125 149.'
+            'Muntu ya ntete na kusunga mambu: kimvuka Templo Árvore da Vida (T.A.V.) — Nzo ya Nzambi Kimbanguiste na Angola, Calemba 2, pene na PEP, Kilamba Kiaxi, Luanda. Kusolusana: <a href="mailto:temploarvoredavida@gmail.com">temploarvoredavida@gmail.com</a> · 931 089 204 · 921 227 093 · 948 226 809 · 945 125 149.'
           ]
         },
         {
@@ -1029,7 +1029,7 @@ if (typeof module !== 'undefined' && module.exports) {
           h: '1. Biso nde banani',
           p: [
             'Site oyo ezali site ya leta ya lingomba <strong>Templo Árvore da Vida — 4ª Geração (T.A.V.)</strong>, Ndako ya Nzambi Kimbanguiste, na Calemba 2, pene na PEP — Kilamba Kiaxi, Luanda, Angola.',
-            'Moto ya bokambi na mikapo: lingomba Templo Árvore da Vida (T.A.V.). Kobenga biso: <a href="mailto:temploarvoredavida@gmail.com">temploarvoredavida@gmail.com</a> · 931 089 204 · 921 227 093 · 948 226 809 · 945 125 149.'
+            'Moto ya bokambi na mikapo: lingomba Templo Árvore da Vida (T.A.V.) — Ndako ya Nzambi Kimbanguiste na Angola, Calemba 2, pene na PEP, Kilamba Kiaxi, Luanda. Kobenga biso: <a href="mailto:temploarvoredavida@gmail.com">temploarvoredavida@gmail.com</a> · 931 089 204 · 921 227 093 · 948 226 809 · 945 125 149.'
           ]
         },
         {

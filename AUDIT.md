@@ -153,7 +153,7 @@ Page `privacidade.html` (PT/FR), liée depuis le pied de page et sous le formula
 
 | Élément | Valeur retenue |
 |---|---|
-| Responsable | Communauté Templo Árvore da Vida (T.A.V.), Calemba 2, junto à PEP — Kilamba Kiaxi, Luanda |
+| Responsable | Comunidade Templo Árvore da Vida (T.A.V.) — Igreja Kimbanguista em Angola, Calemba 2, junto à PEP — Kilamba Kiaxi, Luanda (communauté religieuse, pas une association civile → aucun numéro d'enregistrement à faire figurer) |
 | Contact droits | temploarvoredavida@gmail.com · 931 089 204 · 921 227 093 · 948 226 809 · 945 125 149 |
 | Données formulaire | nom, email, message, langue — **évaluées sous 7 jours** : messages sans valeur durable supprimés, les autres conservés tant qu'ils restent utiles (suppression possible à tout moment à la demande de l'auteur) |
 | Membres | nom, département, email, téléphone — non publics, accès admin seulement ; supprimés quand la personne quitte la communauté |
@@ -162,8 +162,9 @@ Page `privacidade.html` (PT/FR), liée depuis le pied de page et sous le formula
 | Cookies / analytics | aucun |
 | Droits | accès, rectification, suppression, retrait du consentement |
 
-Points à valider par un professionnel : qualification juridique du responsable (simple communauté ou
-association enregistrée) et durées de conservation.
+Statut du responsable : **communauté religieuse** (Igreja Kimbanguista) — il n'y a pas d'association civile
+donc pas de numéro d'enregistrement à indiquer. Les durées de conservation sont fixées par la communauté
+(7 jours d'évaluation pour les messages, appartenance pour les membres).
 
 ### 4.5 Programme des cultes — version officielle confirmée (30/12/2026)
 
