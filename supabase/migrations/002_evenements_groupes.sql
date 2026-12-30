@@ -25,7 +25,7 @@ create table if not exists public.groupes (
 
 create table if not exists public.inscriptions (
   id uuid primary key default gen_random_uuid(),
-  type text not null check (type in ('evenement', 'groupe')),
+  type text not null check (type in ('evenement', 'groupe', 'demande')),
   cible_id uuid,
   cible_nom text not null,
   nom text not null,

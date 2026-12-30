@@ -316,6 +316,45 @@ test('backend : migration 002 (evenements, groupes, inscriptions + RLS)', () => 
   assert.match(sql, /lecture_admin_inscriptions/);
 });
 
+test('icônes : Bootstrap Icons copié en local (woff2 + licence) et utilisé sans CDN', () => {
+  assert.ok(existsSync(resolve(root, 'assets/vendor/bootstrap-icons/bootstrap-icons.min.css')), 'CSS Bootstrap Icons');
+  assert.ok(existsSync(resolve(root, 'assets/vendor/bootstrap-icons/fonts/bootstrap-icons.woff2')), 'woff2');
+  assert.ok(existsSync(resolve(root, 'assets/vendor/bootstrap-icons/LICENSE')), 'licence MIT');
+  const css = read('assets/vendor/bootstrap-icons/bootstrap-icons.min.css');
+  assert.match(css, /font-family:bootstrap-icons/);
+  assert.match(css, /icons\.getbootstrap\.com/);
+  for (const page of ['index.html', 'admin.html', 'privacidade.html', '404.html', 'evenements.html', 'groupes.html', 'pedidos.html']) {
+    assert.match(read(page), /assets\/vendor\/bootstrap-icons\/bootstrap-icons\.min\.css/, `${page} charge les icônes`);
+  }
+  // aucun lien CDN vers les icônes
+  for (const page of ['index.html', 'admin.html', 'evenements.html', 'groupes.html', 'pedidos.html']) {
+    assert.doesNotMatch(read(page), /cdn\.jsdelivr\.net|unpkg\.com/, `${page} ne doit pas dépendre d'un CDN`);
+  }
+  assert.match(read('admin.html'), /class="bi bi-speedometer2"/);
+  assert.match(read('theme.js'), /bi-sun/);
+});
+
+test('page Pedidos : formulaire de demande (4 langues), reliée au site et à l\'administration', () => {
+  const html = read('pedidos.html');
+  assert.match(html, /id="requestForm"/);
+  assert.match(html, /id="request-type"/);
+  assert.match(html, /name="_gotcha"/);
+  assert.match(html, /data-i18n="requests.title"/);
+  assert.match(read('index.html'), /href="pedidos\.html"/);
+  assert.match(read('evenements.html'), /href="pedidos\.html"/);
+  assert.match(read('groupes.html'), /href="pedidos\.html"/);
+  assert.match(read('sitemap.xml'), /pedidos\.html/);
+  const i18n = read('i18n.js');
+  assert.equal((i18n.match(/seePage:/g) || []).length, 4, 'seePage dans les 4 langues');
+  const js = read('site.js');
+  assert.match(js, /renderRequestsPage/);
+  assert.match(js, /type: 'demande'/);
+  const adminJs = read('admin.js');
+  assert.match(adminJs, /admin\.typeRequest/);
+  assert.match(read('supabase/migrations/002_evenements_groupes.sql'), /'demande'/);
+  assert.ok(existsSync(resolve(root, 'supabase/migrations/003_inscriptions_demandes.sql')));
+});
+
 test('design de mouvement : motion.js + styles, respect de prefers-reduced-motion', () => {
   assert.ok(existsSync(resolve(root, 'motion.js')), 'motion.js présent');
   for (const page of ['index.html', 'admin.html', 'privacidade.html']) {

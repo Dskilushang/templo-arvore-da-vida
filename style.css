@@ -1372,3 +1372,32 @@ html[data-theme="dark"] .event-date { background: #16241d; border: 1px solid var
 
 /* Admin : note des inscriptions */
 .inscriptions-note { font-size: 14px; color: var(--muted); margin-bottom: 16px; }
+
+/* =========================================================
+   PAGE « PEDIDOS » (demandes : prière, visite, conseil…)
+   ========================================================= */
+.request-form { display: grid; gap: 16px; max-width: 720px; margin: 0 auto; }
+.request-form-title { font-size: 24px; }
+.request-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.request-form select {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  font-size: 15px;
+  font-family: inherit;
+  background: #fff;
+  color: var(--ink);
+}
+.form-actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.page-section .request-form + .page-actions { max-width: 720px; margin-left: auto; margin-right: auto; }
+
+html[data-theme="dark"] .request-form select { background: #101813; color: var(--ink); }
+
+/* Icônes Bootstrap Icons : alignement dans l'en-tête et l'admin */
+.theme-toggle .bi { font-size: 16px; line-height: 1; }
+.admin-nav-item .bi, .admin-side-link .bi { font-size: 17px; width: 20px; text-align: center; }
+
+@media (max-width: 780px) {
+  .request-grid { grid-template-columns: 1fr; }
+}

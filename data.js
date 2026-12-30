@@ -75,6 +75,7 @@ const FALLBACK_DATA = {
       publie: true
     }
   ],
+  // Demandes envoyées par la page « Pedidos » (prière, visite, conseil…).
   inscriptions: []
 };
 
