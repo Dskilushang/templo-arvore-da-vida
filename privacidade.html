@@ -65,6 +65,14 @@
   </footer>
 
   <script src="i18n.js"></script>
+  <script src="content.js"></script>
   <script src="motion.js"></script>
+  <script>
+    if (window.SiteContent) {
+      window.SiteContent.load().then(function () {
+        if (typeof window.onLanguageChange === 'function') window.onLanguageChange();
+      });
+    }
+  </script>
 </body>
 </html>

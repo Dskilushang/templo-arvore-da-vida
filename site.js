@@ -155,7 +155,13 @@
   function renderAbout() {
     var identity = Utils.$('#identity-list');
     if (identity) {
-      var rows = t('about.identity') || [];
+      var rows = (t('about.identity') || []).slice();
+      if (church.templeName) {
+        rows = rows.map(function (row) {
+          var isTemple = /templo|temple|tempelo/i.test(row.label || '');
+          return isTemple ? { label: row.label, value: church.templeName } : row;
+        });
+      }
       identity.innerHTML = rows.map(function (row) {
         return '<div class="identity-row"><dt>' + esc(row.label) + '</dt><dd>' + esc(row.value) + '</dd></div>';
       }).join('');
@@ -286,6 +292,16 @@
 
     var phones = Utils.$('#visit-phones');
     if (phones) phones.innerHTML = phoneLinks();
+
+    var wa = Utils.$('#visit-whatsapp');
+    if (wa) {
+      var number = church.whatsapp ? String(church.whatsapp).replace(/[^0-9+]/g, '') : '';
+      if (number) {
+        wa.innerHTML = '<a class="phone-link" href="https://wa.me/' + esc(number.replace(/^\+/, '')) + '" target="_blank" rel="noopener">' + esc(church.whatsapp) + '</a>';
+      } else {
+        wa.textContent = t('visit.whatsappSoon');
+      }
+    }
   }
 
   function phoneLinks() {
@@ -862,7 +878,17 @@
 
   function renderFooterContact() {
     var footerPhones = Utils.$('#footer-phones');
-    if (footerPhones) footerPhones.innerHTML = phoneLinks();
+    if (footerPhones) {
+      var extra = '';
+      if (church.whatsapp) {
+        var waNumber = String(church.whatsapp).replace(/[^0-9+]/g, '').replace(/^\+/, '');
+        if (waNumber) {
+          extra = '<span class="phone-sep" aria-hidden="true"> · </span>' +
+            '<a class="phone-link" href="https://wa.me/' + esc(waNumber) + '" target="_blank" rel="noopener">WhatsApp ' + esc(church.whatsapp) + '</a>';
+        }
+      }
+      footerPhones.innerHTML = phoneLinks() + extra;
+    }
     var footerAddress = Utils.$('#footer-address');
     if (footerAddress && church.address) footerAddress.textContent = church.address;
   }

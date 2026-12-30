@@ -1494,3 +1494,70 @@ html[data-theme="dark"] .consent-row { color: var(--ink); }
 .filters-row select { min-width: 180px; }
 .status-select { min-width: 110px; }
 .row-actions { display: flex; gap: 6px; flex-shrink: 0; align-items: center; }
+
+/* =========================================================
+   ADMIN — ONGLET « CONTEÚDO DO SITE »
+   ========================================================= */
+.cf-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+.cf-langs { display: inline-flex; gap: 6px; }
+.cf-lang {
+  padding: 7px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--white);
+  color: var(--ink-soft);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+}
+.cf-lang.active { background: var(--green-700); border-color: var(--green-700); color: #fff; }
+.cf-search {
+  flex: 1 1 220px;
+  min-width: 180px;
+  padding: 9px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  font-family: inherit;
+  font-size: 14px;
+  background: var(--white);
+  color: var(--ink);
+}
+.cf-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 18px; }
+.cf-tab {
+  padding: 7px 11px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--ink-soft);
+  font-size: 13px;
+  cursor: pointer;
+  font-family: inherit;
+}
+.cf-tab.active { background: var(--gold-100, #f6ecd4); border-color: var(--gold-500); color: var(--ink); font-weight: 600; }
+.cf-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+.cf-field { display: flex; flex-direction: column; gap: 5px; }
+.cf-field > label { font-size: 12px; font-weight: 700; color: var(--ink-soft); letter-spacing: 0.02em; word-break: break-word; }
+.cf-field input[type="text"], .cf-field textarea {
+  width: 100%;
+  padding: 9px 11px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  font-family: inherit;
+  font-size: 14px;
+  background: var(--white);
+  color: var(--ink);
+}
+.cf-list { display: flex; flex-direction: column; gap: 6px; }
+.cf-item { display: flex; gap: 6px; align-items: center; }
+.cf-item input { flex: 1; min-width: 0; }
+.cf-add { align-self: flex-start; }
+html[data-theme="dark"] .cf-lang, html[data-theme="dark"] .cf-tab { background: transparent; color: var(--ink-soft); }
+html[data-theme="dark"] .cf-tab.active { background: rgba(227,180,72,0.14); }
+html[data-theme="dark"] .cf-field input[type="text"], html[data-theme="dark"] .cf-field textarea, html[data-theme="dark"] .cf-search { background: rgba(255,255,255,0.04); }

@@ -29,6 +29,7 @@ window.APP_CONFIG = Object.assign(
       phones: ['931 089 204', '921 227 093', '948 226 809', '945 125 149'],
       email: 'temploarvoredavida@gmail.com',
       leader: 'Papa Simão Kimbangu Kiangani',
+      templeName: 'Templo Papa Simão Kimbangu Kiangani — Deus Espírito Santo de Angola',
       slogan: 'Bolingo · Mibéko · Misala',
       verse: 'Apocalipse 22:14',
       logo: 'assets/img/logo-templo-arvore-da-vida.png',

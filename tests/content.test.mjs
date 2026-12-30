@@ -423,3 +423,50 @@ test('CCTP v22 : pages Visitar et Proteção (4 langues), accueil et consentemen
   assert.match(read('sitemap.xml'), /protection\.html/);
   assert.match(read('AUDIT-CCTP.md'), /Grille de conformité/);
 });
+
+test('contenu du site modifiable depuis l\'administration (sans code)', () => {
+  const content = read('content.js');
+  const adminContent = read('admin-content.js');
+  const adminHtml = read('admin.html');
+  const adminJs = read('admin.js');
+  const i18n = read('i18n.js');
+  const site = read('site.js');
+
+  // Module de contenu : lecture Supabase + application par-dessus les valeurs par défaut
+  assert.match(content, /SiteContent/);
+  assert.match(content, /contenu_site/);
+  assert.match(content, /reglages/);
+  assert.match(content, /SITE_TEXT_OVERRIDES/);
+
+  // t() utilise les textes modifiés
+  assert.match(i18n, /SITE_TEXT_OVERRIDES/);
+
+  // Onglet d'administration
+  assert.match(adminHtml, /data-page="contenu"/);
+  assert.match(adminHtml, /admin-content\.js/);
+  assert.match(adminJs, /page === 'contenu'/);
+  assert.match(adminContent, /Conteúdo do site/);
+  assert.match(adminContent, /cf-save/);
+  assert.match(adminContent, /saveText/);
+  assert.match(adminContent, /settingField\('fullName'/);
+
+  // Identité et coordonnées modifiables (plus seulement dans config.js)
+  assert.match(adminContent, /settingField\('whatsapp'/);
+  assert.match(adminContent, /cf-schedule/);
+  assert.match(adminContent, /cf-donations/);
+  assert.match(adminContent, /cf-phones/);
+
+  // WhatsApp réel quand renseigné
+  assert.match(site, /wa\.me/);
+  assert.match(read('visiter.html'), /id="visit-whatsapp"/);
+
+  // Chaque page publique charge content.js et rafraîchit
+  for (const page of ['index.html', 'evenements.html', 'groupes.html', 'pedidos.html', 'visiter.html', 'protection.html', 'privacidade.html']) {
+    const html = read(page);
+    assert.match(html, /src="content\.js"/, 'content.js attendu sur ' + page);
+  }
+
+  // Migration 004 présente + tables créées
+  assert.match(read('supabase/migrations/004_contenu_site.sql'), /contenu_site/);
+  assert.match(read('supabase/migrations/004_contenu_site.sql'), /reglages/);
+});
