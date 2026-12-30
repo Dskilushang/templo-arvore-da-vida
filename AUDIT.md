@@ -164,3 +164,20 @@ Page `privacidade.html` (PT/FR), liée depuis le pied de page et sous le formula
 
 Points à valider par un professionnel : qualification juridique du responsable (simple communauté ou
 association enregistrée) et durées de conservation.
+
+### 4.5 Programme des cultes — version officielle confirmée (30/12/2026)
+
+L'affiche « programa semanal de culto » (bandeau bleu) est la **version actuelle et
+officielle** ; la feuille blanche antérieure (vendredi 14h–18h « culto de libertação ») est
+abandonnée. Le site (`config.js`), la table Supabase `activites` et l'affiche concordent :
+
+| Jour | Horaire | Intitulé |
+|---|---|---|
+| Terça | Noite toda | Noite da Intercessão |
+| Quarta | 09:00 – 12:00 | Dia das Mamã Muilu |
+| Quinta | 09:00 – 15:00 | Consulta Profética |
+| Sexta | 16:00 – 18:00 | Culto de Combate Espiritual |
+| Sábado | A definir | Ensaios, reunião, preparativos |
+| Domingo | 09:00 – 14:00 | Culto de Louvor e Adoração |
+
+Téléphones (4) et email `temploarvoredavida@gmail.com` de l'affiche : identiques à `config.js`.
