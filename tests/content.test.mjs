@@ -225,6 +225,35 @@ test('description officielle : communauté kimbanguiste (sans « Igreja Kimbangu
   assert.match(read('config.js'), /fullName: 'Templo Árvore da Vida — 4ª Geração \(T\.A\.V\.\)'/);
 });
 
+test('thème clair / sombre : bascule mémorisée, bouton accessible, sans flash', () => {
+  assert.ok(existsSync(resolve(root, 'theme.js')), 'theme.js présent');
+  const js = read('theme.js');
+  assert.match(js, /localStorage/);
+  assert.match(js, /data-theme/);
+  assert.match(js, /aria-pressed/);
+  for (const page of ['index.html', 'admin.html', 'privacidade.html', '404.html']) {
+    const html = read(page);
+    assert.match(html, /<script src="theme\.js"><\/script>/, `${page} charge theme.js`);
+    // chargé dans le head, avant la feuille de styles → pas de flash
+    assert.ok(html.indexOf('theme.js') < html.indexOf('style.css'), `${page} : theme.js avant style.css`);
+  }
+  assert.match(read('index.html'), /data-theme-mount/);
+  const css = read('style.css');
+  assert.match(css, /html\[data-theme="dark"\] \{/);
+  assert.match(css, /\.theme-toggle \{/);
+});
+
+test('annonces : texte affiché, replié à 3 avec bouton « voir plus »', () => {
+  const js = read('site.js');
+  assert.match(js, /ANNOUNCEMENT_LIMIT = 3/);
+  assert.match(js, /announcements-more/);
+  assert.match(js, /a\.contenu/);
+  const i18n = read('i18n.js');
+  assert.match(i18n, /showMore:/);
+  assert.match(i18n, /showLess:/);
+  assert.match(read('style.css'), /\.announcement-text \{/);
+});
+
 test('design de mouvement : motion.js + styles, respect de prefers-reduced-motion', () => {
   assert.ok(existsSync(resolve(root, 'motion.js')), 'motion.js présent');
   for (const page of ['index.html', 'admin.html', 'privacidade.html']) {

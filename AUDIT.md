@@ -219,3 +219,25 @@ Ajout d'un module **`motion.js`** + styles dédiés :
   absent ou `IntersectionObserver` indisponible, aucun état caché n'est appliqué
   (l'état initial n'existe que sous `html.js-motion`).
 - Script chargé sur `index.html`, `admin.html` et `privacidade.html` (dernier script, non bloquant).
+
+### 4.9 Ce qui a été repris des annexes « Beata Anuarite » (30/12/2026)
+
+Les 20 fichiers fournis décrivent un site de **paroisse catholique** (Beata Anuarite) avec
+boutique en ligne, panier, paiement, compte membre, jeu et prise de rendez-vous. Ce sont
+des idées d'interface utiles ; le **contenu catholique, la boutique, le paiement et les jeux
+n'ont pas été repris** (ils ne correspondent ni à la communauté ni au cadre du site).
+
+Repris, adapté à la charte vert/or et aux 4 langues :
+
+1. **Thème clair / sombre** mémorisé (`localStorage`) — `theme.js` chargé dans le `<head>` de
+   `index.html`, `admin.html`, `privacidade.html`, `404.html` pour éviter tout flash ; bouton
+   accessible (`aria-pressed`, libellé 4 langues) monté par `[data-theme-mount]` ; variables
+   de couleur surchargées sous `html[data-theme="dark"]`.
+2. **Annonces lisibles en entier** : le texte de chaque annonce est affiché (avant : titre
+   et date seulement), replié à 3 éléments avec un bouton « Voir plus / Voir moins » en 4 langues.
+
+Écarté volontairement : panier, boutique, encomandes, paiement, espace membre avec mot de
+passe, jeux, carrousel automatique, carrousel d'avis, newsletter (le site a déjà un
+formulaire de contact et une politique de confidentialité sans cookie).
+Pistes possibles plus tard, sur demande : page « événements » (agenda), page « groupes »,
+« lecture du jour », recherche dans le site.

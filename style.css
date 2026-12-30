@@ -1152,3 +1152,90 @@ html.js-motion .hero-card { animation: rise-in 1s var(--ease-out) 0.25s both; }
   .scroll-progress, .to-top { display: none; }
   .hero-logo, .hero-backdrop, .announcement-dot { animation: none !important; }
 }
+
+/* =========================================================
+   THÈME CLAIR / SOMBRE (repris des annexes : bascule mémorisée)
+   ========================================================= */
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --ivory: #101813;
+  --sand: #17211b;
+  --ink: #eef2ee;
+  --ink-soft: #b9c6be;
+  --muted: #93a39b;
+  --line: #2a3a32;
+  --white: #1a251f;
+  --green-100: #16241d;
+  --gold-100: #2b2416;
+  --error: #ffb4ab;
+  --error-bg: #3b1512;
+  --success: #7ddca6;
+  --success-bg: #12311f;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35), 0 4px 12px rgba(0, 0, 0, 0.25);
+  --shadow-md: 0 8px 30px rgba(0, 0, 0, 0.45);
+}
+
+html[data-theme="dark"] body { background: var(--ivory); color: var(--ink); }
+html[data-theme="dark"] .card-soft { background: linear-gradient(180deg, #1b2620 0%, #16201a 100%); }
+html[data-theme="dark"] .card,
+html[data-theme="dark"] .schedule-item,
+html[data-theme="dark"] .chip,
+html[data-theme="dark"] .announcement,
+html[data-theme="dark"] .stat-card,
+html[data-theme="dark"] .panel,
+html[data-theme="dark"] .gallery-card { background: var(--white); border-color: var(--line); }
+html[data-theme="dark"] .section { background: var(--ivory); }
+html[data-theme="dark"] .section-alt { background: var(--sand); }
+html[data-theme="dark"] .section-donations { background: linear-gradient(180deg, var(--ivory) 0%, #1d1a10 100%); }
+html[data-theme="dark"] .field input,
+html[data-theme="dark"] .field textarea { background: #101813; color: var(--ink); border-color: var(--line); }
+html[data-theme="dark"] .legal { background: var(--ivory); }
+html[data-theme="dark"] .not-found { background: radial-gradient(circle at 50% 0%, #16241d 0%, var(--ivory) 60%); }
+html[data-theme="dark"] .not-found-code { color: var(--gold-400); }
+html[data-theme="dark"] .admin-body { background: var(--sand); }
+html[data-theme="dark"] .login-card { background: var(--white); border-color: var(--line); }
+html[data-theme="dark"] .login-title, html[data-theme="dark"] .login-subtitle { color: var(--ink); }
+html[data-theme="dark"] .lang-switch-center { background: var(--sand); }
+html[data-theme="dark"] .lang-switch-center .lang-btn { color: var(--muted); }
+html[data-theme="dark"] .lang-switch-center .lang-btn:hover:not(.active) { background: #223029; }
+html[data-theme="dark"] .brand-center .brand-text,
+html[data-theme="dark"] .brand-center .brand-text strong { color: var(--ink); }
+html[data-theme="dark"] .lang-picker { background: var(--sand); color: var(--ink); }
+html[data-theme="dark"] .lang-picker-sub { color: var(--ink-soft); }
+html[data-theme="dark"] img.hero-logo { filter: drop-shadow(0 0 18px rgba(240, 200, 105, 0.18)); }
+
+/* Bouton de bascule */
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  cursor: pointer;
+  font-size: 16px;
+  line-height: 1;
+  transition: background 0.2s ease, transform 0.2s var(--ease-spring);
+}
+.theme-toggle:hover { background: rgba(255, 255, 255, 0.18); transform: rotate(-12deg) scale(1.06); }
+.theme-toggle:active { transform: scale(0.94); }
+.legal-lang .theme-toggle,
+.site-header .theme-toggle.light { border-color: var(--line); background: var(--white); color: var(--ink); }
+
+/* Annonces : texte repliable + bouton « voir plus » */
+.announcement-body { flex: 1; min-width: 0; }
+.announcement-text {
+  margin-top: 8px;
+  color: var(--ink-soft);
+  font-size: 15px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.announcements-more {
+  justify-self: center;
+  margin-top: 4px;
+  border-radius: 999px;
+}
