@@ -211,13 +211,15 @@ test('nom du temple (pupitre) présent dans l\'identité, 4 langues', () => {
     'le nom du temple doit figurer dans les 4 langues');
 });
 
-test('description officielle : « comunidade kimbanguista afiliada » (et non « Igreja Kimbanguista »)', () => {
-  assert.match(read('config.js'), /confession: 'Comunidade kimbanguista afiliada'/);
+test('description officielle : communauté kimbanguiste (sans « Igreja Kimbanguista » ni « afiliada »)', () => {
+  assert.match(read('config.js'), /confession: 'Comunidade kimbanguista'/);
   assert.doesNotMatch(read('config.js'), /Igreja Kimbanguista/);
-  assert.match(read('index.html'), /Comunidade Kimbanguista afiliada/);
+  assert.doesNotMatch(read('config.js'), /afiliada/);
+  assert.match(read('index.html'), /Comunidade Kimbanguista/);
   const i18n = read('i18n.js');
-  assert.match(i18n, /Comunidade kimbanguista afiliada/);
-  assert.match(i18n, /Communauté kimbanguiste affiliée/);
+  assert.match(i18n, /Comunidade kimbanguista/);
+  assert.match(i18n, /Communauté kimbanguiste/);
+  assert.doesNotMatch(i18n, /afiliada/);
   // le nom de la communauté reste inchangé
   assert.match(read('config.js'), /name: 'Templo Árvore da Vida'/);
   assert.match(read('config.js'), /fullName: 'Templo Árvore da Vida — 4ª Geração \(T\.A\.V\.\)'/);
