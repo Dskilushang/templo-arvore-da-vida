@@ -127,7 +127,8 @@ const translations = {
     },
     footer: {
       rights: 'Todos os direitos reservados.',
-      madeWith: 'Comunidade viva, ao serviço de Calemba 2.'
+      madeWith: 'Comunidade viva, ao serviço de Calemba 2.',
+      privacy: 'Política de Privacidade'
     },
     admin: {
       loginTitle: 'Área reservada',
@@ -303,7 +304,8 @@ const translations = {
     },
     footer: {
       rights: 'Tous droits réservés.',
-      madeWith: 'Une communauté vivante, au service de Calemba 2.'
+      madeWith: 'Une communauté vivante, au service de Calemba 2.',
+      privacy: 'Politique de confidentialité'
     },
     admin: {
       loginTitle: 'Espace réservé',
@@ -482,7 +484,8 @@ const translations = {
     },
     footer: {
       rights: 'Baluve yonso ya kukinga.',
-      madeWith: 'Nzo ya Nzambi ya moyo, mu kisalu kia Calemba 2.'
+      madeWith: 'Nzo ya Nzambi ya moyo, mu kisalu kia Calemba 2.',
+      privacy: 'Mambu ya Kuvweka'
     },
     admin: {
       loginTitle: 'Kizandu kia bakani',
@@ -661,7 +664,8 @@ const translations = {
     },
     footer: {
       rights: 'Makoki nyonso ebatelami.',
-      madeWith: 'Ndako ya Nzambi ya bomoyi, na mosala ya Calemba 2.'
+      madeWith: 'Ndako ya Nzambi ya bomoyi, na mosala ya Calemba 2.',
+      privacy: 'Mibeko ya Nkukunu'
     },
     admin: {
       loginTitle: 'Esika ya bakambi',
@@ -791,3 +795,209 @@ function t(key) {
 if (typeof module !== 'undefined' && module.exports) {
   module.exports = { translations, SUPPORTED_LANGS, t, setLanguage, getSavedLang, resolveInitialLang };
 }
+
+/* ---------- Page légale bilingue (pt / fr) ---------- */
+(function () {
+  'use strict';
+
+  var CONTENT = {
+    pt: {
+      title: 'Política de Privacidade',
+      subtitle: 'O que fazemos com os seus dados quando visita este site.',
+      updated: 'Última atualização: 30 de dezembro de 2026',
+      sections: [
+        {
+          h: '1. Quem somos',
+          p: [
+            'Este site é oficial da comunidade <strong>Templo Árvore da Vida — 4ª Geração (T.A.V.)</strong>, Igreja Kimbanguista, com sede em Calemba 2, junto à PEP — Kilamba Kiaxi, Luanda, Angola.',
+            'Responsável pelo tratamento dos dados: a comunidade Templo Árvore da Vida (T.A.V.). Contacto: <a href="mailto:temploarvoredavida@gmail.com">temploarvoredavida@gmail.com</a> · 931 089 204 · 921 227 093 · 948 226 809 · 945 125 149.'
+          ]
+        },
+        {
+          h: '2. Que dados recolhemos e porquê',
+          ul: [
+            '<strong>Formulário de contacto</strong> — nome, endereço de email, mensagem e a língua escolhida no site. Finalidade: responder ao seu pedido. Base: o seu consentimento, ao enviar o formulário.',
+            '<strong>Área reservada (administração)</strong> — nome, departamento, email e telefone de membros da comunidade, bem como relatórios internos. Estes dados <strong>não são públicos</strong>: só os administradores autenticados lhes podem aceder. Finalidade: gestão da vida da igreja.',
+            '<strong>Registos técnicos</strong> — o endereço IP, a data e hora e o tipo de navegador são registados automaticamente pelo alojador (Vercel) para segurança e funcionamento do site.',
+            '<strong>Nenhum cookie</strong> de publicidade ou de estatística é usado. A escolha de língua fica guardada apenas no seu aparelho (memória local do navegador) e não é enviada para nós.'
+          ]
+        },
+        {
+          h: '3. Com quem são partilhados',
+          p: ['Os dados nunca são vendidos nem cedidos para publicidade. São tratados apenas pelos serviços necessários ao funcionamento do site:'],
+          ul: [
+            '<strong>Formspree</strong> (Estados Unidos) — receção e encaminhamento das mensagens do formulário de contacto.',
+            '<strong>Google</strong> (Gmail e Google Fonts, Estados Unidos) — receção das mensagens na caixa temploarvoredavida@gmail.com e carregamento das letras usadas no site.',
+            '<strong>Supabase</strong> (União Europeia, Irlanda) — base de dados onde ficam guardados os dados da área reservada, com acesso protegido.',
+            '<strong>Vercel</strong> (Estados Unidos) — alojamento do site e registos técnicos.'
+          ],
+          note: 'Estes serviços podem estar fora de Angola: os seus dados podem ser transferidos e tratados noutros países, incluindo os Estados Unidos.'
+        },
+        {
+          h: '4. Durante quanto tempo guardamos',
+          ul: [
+            'Mensagens do formulário de contacto: até <strong>12 meses</strong>, sendo depois eliminadas.',
+            'Dados de membros: enquanto a pessoa fizer parte da comunidade; são eliminados quando deixa de pertencer.',
+            'Registos técnicos do alojador: segundo os prazos normais da Vercel (curto período).'
+          ]
+        },
+        {
+          h: '5. Os seus direitos',
+          p: [
+            'Pode pedir, a qualquer momento, o acesso aos seus dados, a sua correção ou a sua eliminação, e retirar o consentimento dado para o formulário de contacto. Basta escrever para <a href="mailto:temploarvoredavida@gmail.com">temploarvoredavida@gmail.com</a> ou telefonar a um dos números indicados. Responderemos num prazo razoável.'
+          ]
+        },
+        {
+          h: '6. Segurança',
+          p: [
+            'O site usa ligação encriptada (HTTPS). O acesso à área reservada é protegido por palavra-passe individual e os dados dos membros não são visíveis ao público. Ainda assim, nenhum sistema é infalível: nunca envie dados sensíveis pelo formulário de contacto.'
+          ]
+        },
+        {
+          h: '7. Cookies',
+          p: [
+            'Este site <strong>não usa cookies</strong> nem ferramentas de medição de audiência. Não há, por isso, nenhum banner de consentimento.'
+          ]
+        },
+        {
+          h: '8. Alterações',
+          p: [
+            'Esta política pode ser atualizada. A data da última alteração aparece sempre no topo desta página.'
+          ]
+        },
+        {
+          h: '9. Nota',
+          p: [
+            'Este texto é uma informação técnica e não substitui aconselhamento jurídico. Se tiver dúvidas sobre os seus direitos, consulte um profissional.'
+          ]
+        }
+      ],
+      back: 'Voltar ao site'
+    },
+    fr: {
+      title: 'Politique de confidentialité',
+      subtitle: 'Ce que nous faisons de vos données lorsque vous visitez ce site.',
+      updated: 'Dernière mise à jour : 30 décembre 2026',
+      sections: [
+        {
+          h: '1. Qui nous sommes',
+          p: [
+            'Ce site est le site officiel de la communauté <strong>Templo Árvore da Vida — 4ª Geração (T.A.V.)</strong>, Église kimbanguiste, située à Calemba 2, junto à PEP — Kilamba Kiaxi, Luanda, Angola.',
+            'Responsable des données : la communauté Templo Árvore da Vida (T.A.V.). Contact : <a href="mailto:temploarvoredavida@gmail.com">temploarvoredavida@gmail.com</a> · 931 089 204 · 921 227 093 · 948 226 809 · 945 125 149.'
+          ]
+        },
+        {
+          h: '2. Quelles données et pourquoi',
+          ul: [
+            '<strong>Formulaire de contact</strong> — nom, adresse email, message et langue choisie sur le site. Finalité : répondre à votre demande. Base : votre consentement, au moment de l\u2019envoi.',
+            '<strong>Espace réservé (administration)</strong> — nom, département, email et téléphone des membres de la communauté, ainsi que des rapports internes. Ces données <strong>ne sont pas publiques</strong> : seuls les administrateurs connectés y ont accès. Finalité : gestion de la vie de l\u2019église.',
+            '<strong>Journaux techniques</strong> — l\u2019adresse IP, la date et l\u2019heure, le type de navigateur sont enregistrés automatiquement par l\u2019hébergeur (Vercel) pour la sécurité et le bon fonctionnement du site.',
+            '<strong>Aucun cookie</strong> publicitaire ou statistique n\u2019est utilisé. Le choix de langue reste sur votre appareil (mémoire locale du navigateur) et ne nous est pas transmis.'
+          ]
+        },
+        {
+          h: '3. Avec qui elles sont partagées',
+          p: ['Les données ne sont jamais vendues ni cédées à des fins publicitaires. Elles sont traitées uniquement par les services nécessaires au fonctionnement du site :'],
+          ul: [
+            '<strong>Formspree</strong> (États-Unis) — réception et transmission des messages du formulaire de contact.',
+            '<strong>Google</strong> (Gmail et Google Fonts, États-Unis) — réception des messages dans la boîte temploarvoredavida@gmail.com et chargement des polices utilisées par le site.',
+            '<strong>Supabase</strong> (Union européenne, Irlande) — base de données contenant les informations de l\u2019espace réservé, à accès protégé.',
+            '<strong>Vercel</strong> (États-Unis) — hébergement du site et journaux techniques.'
+          ],
+          note: 'Ces services peuvent se trouver hors d\u2019Angola : vos données peuvent être transférées et traitées dans d\u2019autres pays, notamment aux États-Unis.'
+        },
+        {
+          h: '4. Combien de temps sont-elles conservées',
+          ul: [
+            'Messages du formulaire de contact : jusqu\u2019à <strong>12 mois</strong>, puis suppression.',
+            'Données des membres : tant que la personne fait partie de la communauté ; supprimées lorsqu\u2019elle la quitte.',
+            'Journaux techniques de l\u2019hébergeur : selon les durées habituelles de Vercel (courte durée).'
+          ]
+        },
+        {
+          h: '5. Vos droits',
+          p: [
+            'Vous pouvez demander, à tout moment, l\u2019accès à vos données, leur correction ou leur suppression, et retirer le consentement donné pour le formulaire de contact. Il suffit d\u2019écrire à <a href="mailto:temploarvoredavida@gmail.com">temploarvoredavida@gmail.com</a> ou d\u2019appeler l\u2019un des numéros indiqués. Nous répondrons dans un délai raisonnable.'
+          ]
+        },
+        {
+          h: '6. Sécurité',
+          p: [
+            'Le site utilise une connexion chiffrée (HTTPS). L\u2019accès à l\u2019espace réservé est protégé par mot de passe individuel et les données des membres ne sont pas visibles du public. Aucun système n\u2019est pourtant infaillible : n\u2019envoyez jamais de données sensibles par le formulaire de contact.'
+          ]
+        },
+        {
+          h: '7. Cookies',
+          p: [
+            'Ce site <strong>n\u2019utilise aucun cookie</strong> ni outil de mesure d\u2019audience. Il n\u2019y a donc aucun bandeau de consentement.'
+          ]
+        },
+        {
+          h: '8. Modifications',
+          p: [
+            'Cette politique peut être mise à jour. La date de la dernière modification figure toujours en haut de cette page.'
+          ]
+        },
+        {
+          h: '9. Remarque',
+          p: [
+            'Ce texte est une information technique et ne remplace pas un avis juridique. Pour toute question sur vos droits, consultez un professionnel.'
+          ]
+        }
+      ],
+      back: 'Retour au site'
+    }
+  };
+
+  function pickLang() {
+    try {
+      var params = new URLSearchParams((typeof window !== 'undefined' && window.location && window.location.search) || '');
+      var q = params.get('lang');
+      if (q && CONTENT[q]) return q;
+      var saved = localStorage.getItem('preferredLanguage');
+      if (saved && CONTENT[saved]) return saved;
+    } catch (e) { /* ignore */ }
+    return 'pt';
+  }
+
+  function render(lang) {
+    var data = CONTENT[lang] || CONTENT.pt;
+    document.documentElement.lang = lang;
+    document.title = data.title + ' — Templo Árvore da Vida';
+    var h1 = document.getElementById('legal-title');
+    if (h1) h1.textContent = data.title;
+    var sub = document.getElementById('legal-subtitle');
+    if (sub) sub.textContent = data.subtitle;
+    var upd = document.getElementById('legal-updated');
+    if (upd) upd.textContent = data.updated;
+    var back = document.getElementById('legal-back');
+    if (back) back.textContent = data.back;
+    var mount = document.getElementById('legal-content');
+    if (mount) {
+      mount.innerHTML = data.sections.map(function (sec) {
+        var body = '';
+        if (sec.p) body += sec.p.map(function (p) { return '<p>' + p + '</p>'; }).join('');
+        if (sec.ul) body += '<ul>' + sec.ul.map(function (li) { return '<li>' + li + '</li>'; }).join('') + '</ul>';
+        if (sec.note) body += '<p class="legal-note">' + sec.note + '</p>';
+        return '<section class="legal-section"><h2>' + sec.h + '</h2>' + body + '</section>';
+      }).join('');
+    }
+    document.querySelectorAll('[data-legal-lang]').forEach(function (btn) {
+      btn.classList.toggle('active', btn.getAttribute('data-legal-lang') === lang);
+      btn.setAttribute('aria-pressed', btn.getAttribute('data-legal-lang') === lang ? 'true' : 'false');
+    });
+    try { localStorage.setItem('preferredLanguage', lang); } catch (e) { /* ignore */ }
+  }
+
+  if (typeof document !== 'undefined' && document.addEventListener) {
+    document.addEventListener('DOMContentLoaded', function () {
+      var lang = pickLang();
+      render(lang);
+      document.querySelectorAll('[data-legal-lang]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          render(btn.getAttribute('data-legal-lang'));
+        });
+      });
+    });
+  }
+})();

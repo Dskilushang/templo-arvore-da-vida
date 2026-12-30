@@ -97,7 +97,7 @@ ou une décision juridique est marqué **à confirmer**.
 
 | # | Vérification | État | Action |
 |---|---|---|---|
-| 01 | Politique de confidentialité | ❌ absente | **À créer** (voir point 21 ci-dessous) |
+| 01 | Politique de confidentialité | ✅ **créée** | `privacidade.html` (bilingue pt/fr), reliée depuis le pied de page et le formulaire de contact. Voir §4.4 |
 | 02 | Conditions générales | ⚠️ non requises en l'état | Site vitrine sans vente ni compte public → pas de CGV. Mention d'éditeur à ajouter dans la page légale. |
 | 03 | Clés secrètes | ✅ | Seule la clé Supabase **publishable** est côté client (non secrète), RLS active sur les 5 tables. **Aucun secret dans le dépôt.** Un mot de passe provisoire a circulé dans la conversation → **à changer** (onglet Palavra-passe). |
 | 04 | HTTPS / TLS | ✅ | Vercel sert tout en HTTPS. Ajout de `Strict-Transport-Security` (max-age 1 an) dans `vercel.json`. |
@@ -146,3 +146,21 @@ ou une décision juridique est marqué **à confirmer**.
 - **Test mobile réel** : vérifier l'affichage sur téléphone (Android, opérateurs angolais).
 - **Polices** : si la connexion à Google Fonts est coupée, le site bascule sur les polices
   système (dégradation propre).
+
+### 4.4 Politique de confidentialité — contenu retenu (30/12/2026)
+
+Page `privacidade.html` (PT/FR), liée depuis le pied de page et sous le formulaire de contact.
+
+| Élément | Valeur retenue |
+|---|---|
+| Responsable | Communauté Templo Árvore da Vida (T.A.V.), Calemba 2, junto à PEP — Kilamba Kiaxi, Luanda |
+| Contact droits | temploarvoredavida@gmail.com · 931 089 204 · 921 227 093 · 948 226 809 · 945 125 149 |
+| Données formulaire | nom, email, message, langue — conservation **12 mois** |
+| Membres | nom, département, email, téléphone — non publics, accès admin seulement ; supprimés quand la personne quitte la communauté |
+| Journaux techniques | IP, date/heure, navigateur (Vercel) |
+| Sous-traitants | Formspree (US), Google Gmail + Fonts (US), Supabase (UE/Irlande), Vercel (US) — transfert hors Angola signalé |
+| Cookies / analytics | aucun |
+| Droits | accès, rectification, suppression, retrait du consentement |
+
+Points à valider par un professionnel : qualification juridique du responsable (simple communauté ou
+association enregistrée) et durées de conservation.
