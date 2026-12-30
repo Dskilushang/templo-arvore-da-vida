@@ -210,3 +210,15 @@ test('nom du temple (pupitre) présent dans l\'identité, 4 langues', () => {
   assert.equal((i18n.match(/Templo Papa Simão Kimbangu Kiangani — Deus Espírito Santo de Angola/g) || []).length, 4,
     'le nom du temple doit figurer dans les 4 langues');
 });
+
+test('description officielle : « comunidade kimbanguista afiliada » (et non « Igreja Kimbanguista »)', () => {
+  assert.match(read('config.js'), /confession: 'Comunidade kimbanguista afiliada'/);
+  assert.doesNotMatch(read('config.js'), /Igreja Kimbanguista/);
+  assert.match(read('index.html'), /Comunidade Kimbanguista afiliada/);
+  const i18n = read('i18n.js');
+  assert.match(i18n, /Comunidade kimbanguista afiliada/);
+  assert.match(i18n, /Communauté kimbanguiste affiliée/);
+  // le nom de la communauté reste inchangé
+  assert.match(read('config.js'), /name: 'Templo Árvore da Vida'/);
+  assert.match(read('config.js'), /fullName: 'Templo Árvore da Vida — 4ª Geração \(T\.A\.V\.\)'/);
+});
