@@ -36,7 +36,7 @@ test('le verset Apocalipse 22:14 et le logo officiel sont intégrés', () => {
 
 test('les coordonnées officielles sont renseignées', () => {
   const cfg = read('config.js');
-  assert.match(cfg, /temploarvordavida@gmail\.com/);
+  assert.match(cfg, /temploarvoredavida@gmail\.com/);
   assert.match(cfg, /931 089 204/);
   assert.match(cfg, /921 227 093/);
   assert.match(cfg, /948 226 809/);

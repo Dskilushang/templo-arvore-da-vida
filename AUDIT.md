@@ -7,7 +7,7 @@
 Site officiel de la communauté **Templo Árvore da Vida — 4ª Geração (T.A.V.)**,
 Igreja Kimbanguista, située à **Calemba 2, junto à PEP, Kilamba Kiaxi, Luanda (Angola)**,
 sous la direction spirituelle du **Papa Simão Kimbangu Kiangani**. Verset : Apocalipse 22:14.
-Contacts officiels : 931 089 204 · 921 227 093 · 948 226 809 · 945 125 149 · temploarvordavida@gmail.com.
+Contacts officiels : 931 089 204 · 921 227 093 · 948 226 809 · 945 125 149 · temploarvoredavida@gmail.com.
 Lema : **Bolingo · Mibéko · Misala** (amour, commandements, œuvres).
 
 Quatre axes :
@@ -75,7 +75,7 @@ Quatre axes :
 - Renseigner les moyens de dons (IBAN, Multicaixa…) dans `config.js` → `donations.methods`.
 - Le nouveau projet Supabase actif `templo-arvore-da-vida-prod` (`zotmixjydzgksmnaxoet`)
   a remplacé l'ancien projet en pause : schéma `001_init.sql` + RLS déjà appliqués
-  (7 départements, 6 activités). Compte administrateur `admin@temploarvoredavida.ao` créé
+  (7 départements, 6 activités). Compte administrateur `temploarvoredavida@gmail.com` créé
   dans Supabase Auth (inscriptions publiques désactivées) ; mot de passe modifiable depuis
   l'admin, onglet « Palavra-passe ».
 - Ajouter une vraie galerie photos (Supabase Storage).
