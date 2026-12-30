@@ -35,6 +35,7 @@ const translations = {
       memberArea: 'Área do membro'
     },
     langNames: { pt: 'Português', fr: 'Français', kg: 'Kikongo', ln: 'Lingala' },
+    theme: { toDark: 'Tema escuro', toLight: 'Tema claro' },
     picker: {
       title: 'Escolha a sua língua',
       subtitle: 'O site está em português por defeito. Escolha a língua que prefere para continuar.',
@@ -87,7 +88,9 @@ const translations = {
     announcements: {
       title: 'Anúncios',
       subtitle: 'As últimas novidades da comunidade.',
-      empty: 'Nenhum anúncio publicado de momento.'
+      empty: 'Nenhum anúncio publicado de momento.',
+      showMore: 'Ver mais anúncios',
+      showLess: 'Ver menos',
     },
     departments: {
       title: 'Departamentos',
@@ -213,6 +216,7 @@ const translations = {
       memberArea: 'Espace membre'
     },
     langNames: { pt: 'Portugais', fr: 'Français', kg: 'Kikongo', ln: 'Lingala' },
+    theme: { toDark: 'Thème sombre', toLight: 'Thème clair' },
     picker: {
       title: 'Choisissez votre langue',
       subtitle: 'Le site est en portugais par défaut. Choisissez la langue que vous préférez pour continuer.',
@@ -265,7 +269,9 @@ const translations = {
     announcements: {
       title: 'Annonces',
       subtitle: 'Les dernières nouvelles de la communauté.',
-      empty: 'Aucune annonce publiée pour le moment.'
+      empty: 'Aucune annonce publiée pour le moment.',
+      showMore: "Voir plus d'annonces",
+      showLess: 'Voir moins',
     },
     departments: {
       title: 'Départements',
@@ -394,6 +400,7 @@ const translations = {
       memberArea: 'Kizandu kia bantu'
     },
     langNames: { pt: 'Português', fr: 'Français', kg: 'Kikongo', ln: 'Lingala' },
+    theme: { toDark: 'Mwtindu ya mpimpa', toLight: 'Mwtindu ya mwini' },
     picker: {
       title: 'Songa ndínga aku',
       subtitle: 'Site kele na português. Songa ndínga oyo nge zolaka.',
@@ -446,7 +453,9 @@ const translations = {
     announcements: {
       title: 'Nsangu',
       subtitle: 'Nsangu ya mpa ya nzo ya Nzambi.',
-      empty: 'Ata nsangu kimo kimona ve.'
+      empty: 'Ata nsangu kimo kimona ve.',
+      showMore: 'Tala nsangu ya nkaka',
+      showLess: 'Tala muna nkufi',
     },
     departments: {
       title: 'Bibundu',
@@ -575,6 +584,7 @@ const translations = {
       memberArea: 'Esika ya bato'
     },
     langNames: { pt: 'Português', fr: 'Français', kg: 'Kikongo', ln: 'Lingala' },
+    theme: { toDark: 'Lolenge ya molili', toLight: 'Lolenge ya pole' },
     picker: {
       title: 'Pona monoko na yo',
       subtitle: 'Site ezali na portugais. Pona monoko oyo olingi.',
@@ -627,7 +637,9 @@ const translations = {
     announcements: {
       title: 'Nsango',
       subtitle: 'Nsango ya sika ya ndako ya Nzambi.',
-      empty: 'Nsango moko ezali te.'
+      empty: 'Nsango moko ezali te.',
+      showMore: 'Tala nsango mosusu',
+      showLess: 'Tala mokuse',
     },
     departments: {
       title: 'Misala',

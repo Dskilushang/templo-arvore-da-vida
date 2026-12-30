@@ -41,6 +41,7 @@
     renderGallery();
     renderDonations();
     renderLangPicker();
+    if (typeof window.refreshTheme === 'function') window.refreshTheme();
   }
 
   /* ---------- Bandeau de choix de langue (première visite) ---------- */
@@ -195,6 +196,21 @@
   }
 
   /* ---------- Annonces ---------- */
+  var ANNOUNCEMENT_LIMIT = 3;
+  var announcementsExpanded = false;
+
+  function announcementCard(a) {
+    var date = Utils.formatDate(a.created_at, currentLang);
+    var body = (a.contenu || '').toString().trim();
+    return '<article class="announcement card">' +
+      '<span class="announcement-dot" aria-hidden="true"></span>' +
+      '<div class="announcement-body">' +
+        '<h4>' + esc(Utils.safe(a.titre)) + '</h4>' +
+        (date ? '<time datetime="' + esc(a.created_at) + '">' + esc(date) + '</time>' : '') +
+        (body ? '<p class="announcement-text">' + esc(body).replace(/\n/g, '<br>') + '</p>' : '') +
+      '</div></article>';
+  }
+
   async function renderAnnouncements() {
     var mount = Utils.$('#announcements-list');
     if (!mount) return;
@@ -204,14 +220,23 @@
       mount.innerHTML = '<p class="empty">' + esc(t('announcements.empty')) + '</p>';
       return;
     }
-    mount.innerHTML = rows.map(function (a) {
-      var date = Utils.formatDate(a.created_at, currentLang);
-      return '<article class="announcement card">' +
-        '<span class="announcement-dot" aria-hidden="true"></span>' +
-        '<div><h4>' + esc(Utils.safe(a.titre)) + '</h4>' +
-        (date ? '<time datetime="' + esc(a.created_at) + '">' + esc(date) + '</time>' : '') +
-        '</div></article>';
-    }).join('');
+    var visible = announcementsExpanded ? rows : rows.slice(0, ANNOUNCEMENT_LIMIT);
+    var html = visible.map(announcementCard).join('');
+    if (rows.length > ANNOUNCEMENT_LIMIT) {
+      html += '<button type="button" class="btn btn-ghost-dark btn-sm announcements-more" id="announcements-more">' +
+        esc(t(announcementsExpanded ? 'announcements.showLess' : 'announcements.showMore')) + '</button>';
+    }
+    mount.innerHTML = html;
+    var more = Utils.$('#announcements-more');
+    if (more) {
+      more.addEventListener('click', function () {
+        announcementsExpanded = !announcementsExpanded;
+        renderAnnouncements();
+      });
+    }
+    if (typeof window.Motion === 'object' && window.Motion && window.Motion.enabled) {
+      window.Motion.reveal(mount);
+    }
   }
 
   /* ---------- Départements ---------- */
