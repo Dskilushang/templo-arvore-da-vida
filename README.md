@@ -1,13 +1,13 @@
 # Templo Árvore da Vida
 
 **Templo Árvore da Vida — 4ª Geração (T.A.V.)**
-**Comunidade kimbanguista afiliada — Calemba 2, junto à PEP · Kilamba Kiaxi · Luanda · Angola**
+**Comunidade kimbanguista — Calemba 2, junto à PEP · Kilamba Kiaxi · Luanda · Angola**
 *Lema : Bolingo · Mibéko · Misala · Versículo : Apocalipse 22:14*
 
 **Contactos :** 931 089 204 · 921 227 093 · 948 226 809 · 945 125 149 · temploarvoredavida@gmail.com
 
 Site officiel (vitrine publique) et espace d'administration du Templo Árvore da Vida,
-communauté kimbanguiste affiliée en Angola, sous la direction spirituelle du
+communauté kimbanguiste en Angola, sous la direction spirituelle du
 Papa Simão Kimbangu Kiangani.
 
 Site en ligne : <https://templo-arvore-da-vida.vercel.app> *(domaine recommandé, sans accent)*
