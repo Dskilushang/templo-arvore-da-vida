@@ -58,8 +58,9 @@ window.APP_CONFIG = Object.assign(
     },
 
     supabase: {
-      url: 'https://fticplakkqyyyahnbqng.supabase.co',
-      anonKey: 'sb_publishable_Ncg05nIR1EqosVpq_BHmAg_BeHA5avS'
+      // Nouveau projet Supabase actif : templo-arvore-da-vida-prod (eu-west-1)
+      url: 'https://zotmixjydzgksmnaxoet.supabase.co',
+      anonKey: 'sb_publishable_iuNERRvXTCiUKoKBuhYfcg_arDdgAfs'
     },
 
     contactForm: {
