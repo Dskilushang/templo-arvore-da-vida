@@ -27,7 +27,7 @@ window.APP_CONFIG = Object.assign(
       address: 'Calemba 2, junto à PEP — Kilamba Kiaxi, Luanda, Angola',
       phone: '931 089 204',
       phones: ['931 089 204', '921 227 093', '948 226 809', '945 125 149'],
-      email: 'temploarvordavida@gmail.com',
+      email: 'temploarvoredavida@gmail.com',
       leader: 'Papa Simão Kimbangu Kiangani',
       slogan: 'Bolingo · Mibéko · Misala',
       verse: 'Apocalipse 22:14',

@@ -4,7 +4,7 @@
 **Igreja Kimbanguista — Calemba 2, junto à PEP · Kilamba Kiaxi · Luanda · Angola**
 *Lema : Bolingo · Mibéko · Misala · Versículo : Apocalipse 22:14*
 
-**Contactos :** 931 089 204 · 921 227 093 · 948 226 809 · 945 125 149 · temploarvordavida@gmail.com
+**Contactos :** 931 089 204 · 921 227 093 · 948 226 809 · 945 125 149 · temploarvoredavida@gmail.com
 
 Site officiel (vitrine publique) et espace d'administration du Templo Árvore da Vida,
 communauté de l'Église kimbanguiste en Angola, sous la direction spirituelle du
@@ -104,7 +104,7 @@ Si Supabase n'est pas configuré ou n'est pas joignable, le site bascule automat
 sur les **données de repli** de `data.js`. La vitrine reste présentable et l'espace admin
 s'ouvre avec un compte de démonstration local :
 
-- **Email :** `admin@temploarvoredavida.ao`
+- **Email :** `temploarvoredavida@gmail.com`
 - **Mot de passe :** `demo1234`
 
 Un bandeau « Modo demonstração » indique clairement ce fonctionnement. Ce mode est destiné
@@ -122,7 +122,7 @@ inspiré de `.env.example` :
 window.APP_CONFIG = {
   church: {
     phone: '+244 9XX XXX XXX',
-    email: 'contacto@temploarvoredavida.ao'
+    email: 'temploarvoredavida@gmail.com'
   },
   supabase: { url: 'https://VOTRE-PROJET.supabase.co', anonKey: 'sb_publishable_...' },
   contactForm: { endpoint: 'https://formspree.io/f/VOTRE-ID' }
@@ -139,7 +139,7 @@ window.APP_CONFIG = {
 **Projet actif :** `templo-arvore-da-vida-prod` — réf. `zotmixjydzgksmnaxoet`, région `eu-west-1`
 (`https://zotmixjydzgksmnaxoet.supabase.co`). La migration `supabase/migrations/001_init.sql`
 (tables, index, politiques RLS, données de départ) **y est déjà appliquée** : 7 départements
-et 6 activités sont en place. Le compte administrateur `admin@temploarvoredavida.ao` existe
+et 6 activités sont en place. Le compte administrateur `temploarvoredavida@gmail.com` existe
 (inscriptions publiques désactivées) ; son mot de passe temporaire est communiqué séparément et
 se change directement dans l'admin, onglet **Palavra-passe**.
 
@@ -155,7 +155,7 @@ se change directement dans l'admin, onglet **Palavra-passe**.
 
 ### Compte administrateur
 
-- **Email :** `admin@temploarvoredavida.ao` (utilisateur créé dans Supabase Auth ; aucune
+- **Email :** `temploarvoredavida@gmail.com` (utilisateur créé dans Supabase Auth ; aucune
   inscription publique — `disable_signup = true`).
 - **Mot de passe :** temporaire, communiqué hors du dépôt. Pour le changer : se connecter à
   `admin.html` puis **Palavra-passe** (le mot de passe actuel est redemandé).
