@@ -182,3 +182,11 @@ abandonnée. Le site (`config.js`), la table Supabase `activites` et l'affiche c
 | Domingo | 09:00 – 14:00 | Culto de Louvor e Adoração |
 
 Téléphones (4) et email `temploarvoredavida@gmail.com` de l'affiche : identiques à `config.js`.
+
+### 4.6 Nom du temple (pupitre) — ajouté à l'identité (30/12/2026)
+
+Le pupitre de l'église et la banderole portent : **« Templo Papa Simão Kimbangu Kiangani —
+Deus Espírito Santo de Angola · 4ª Geração »**. Ce nom n'apparaissait nulle part sur le site
+(seuls « T.A.V. — 4ª Geração » et le nom du leader étaient présents). Ajouté dans
+**Sobre nós → A nossa identidade** sous « Nome do templo / Nom du temple », dans les 4 langues,
+sans changer le nom de la communauté (Templo Árvore da Vida — 4ª Geração).

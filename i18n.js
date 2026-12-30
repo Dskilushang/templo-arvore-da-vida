@@ -67,6 +67,7 @@ const translations = {
       identityTitle: 'A nossa identidade',
       identity: [
         { label: 'Nome', value: 'Templo Árvore da Vida — 4ª Geração (T.A.V.)' },
+        { label: 'Nome do templo', value: 'Templo Papa Simão Kimbangu Kiangani — Deus Espírito Santo de Angola' },
         { label: 'Confissão', value: 'Igreja Kimbanguista' },
         { label: 'Direcção espiritual', value: 'Papa Simão Kimbangu Kiangani' },
         { label: 'Localização', value: 'Calemba 2, junto à PEP — Kilamba Kiaxi, Luanda' },
@@ -244,6 +245,7 @@ const translations = {
       identityTitle: 'Notre identité',
       identity: [
         { label: 'Nom', value: 'Templo Árvore da Vida — 4ª Génération (T.A.V.)' },
+        { label: 'Nom du temple', value: 'Templo Papa Simão Kimbangu Kiangani — Deus Espírito Santo de Angola' },
         { label: 'Confession', value: 'Église kimbanguiste' },
         { label: 'Direction spirituelle', value: 'Papa Simão Kimbangu Kiangani' },
         { label: 'Localisation', value: 'Calemba 2, près de la PEP — Kilamba Kiaxi, Luanda' },
@@ -424,6 +426,7 @@ const translations = {
       identityTitle: 'Kizina kieto',
       identity: [
         { label: 'Nkumbu', value: 'Templo Árvore da Vida — 4ª Geração (T.A.V.)' },
+        { label: 'Nkumbu ya tempelo', value: 'Templo Papa Simão Kimbangu Kiangani — Deus Espírito Santo de Angola' },
         { label: 'Lukwikilu', value: 'Nzo ya Nzambi Kimbanguiste' },
         { label: 'Lutwadisu lua moyo', value: 'Papa Simão Kimbangu Kiangani' },
         { label: 'Kisika', value: 'Calemba 2, pene na PEP — Kilamba Kiaxi, Luanda' },
@@ -604,6 +607,7 @@ const translations = {
       identityTitle: 'Nkombo na biso',
       identity: [
         { label: 'Nkombo', value: 'Templo Árvore da Vida — 4ª Geração (T.A.V.)' },
+        { label: 'Nkombo ya tempelo', value: 'Templo Papa Simão Kimbangu Kiangani — Deus Espírito Santo de Angola' },
         { label: 'Bondimi', value: 'Ndako ya Nzambi Kimbanguiste' },
         { label: 'Bokambi ya molimo', value: 'Papa Simão Kimbangu Kiangani' },
         { label: 'Esika', value: 'Calemba 2, pene na PEP — Kilamba Kiaxi, Luanda' },
