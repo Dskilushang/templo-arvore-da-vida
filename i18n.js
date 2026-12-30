@@ -121,6 +121,7 @@ const translations = {
       address: 'Endereço',
       phone: 'Telefone',
       emailLabel: 'Email',
+      honeypot: 'Deixe este campo vazio',
       success: 'A sua mensagem foi enviada com sucesso. Responderemos em breve.',
       error: 'Ocorreu um erro ao enviar. Tente novamente.'
     },
@@ -296,6 +297,7 @@ const translations = {
       address: 'Adresse',
       phone: 'Téléphone',
       emailLabel: 'Email',
+      honeypot: 'Laissez ce champ vide',
       success: 'Votre message a été envoyé avec succès. Nous vous répondrons bientôt.',
       error: 'Une erreur est survenue lors de l\'envoi. Veuillez réessayer.'
     },
@@ -474,6 +476,7 @@ const translations = {
       address: 'Kisika',
       phone: 'Telefone',
       emailLabel: 'Email',
+      honeypot: 'Bikila kima ve mu kima yayi',
       success: 'Nsangu aku yantikisi kutumwa mbote. Tokusolula na nge na ntama.',
       error: 'Kuvanga mbi mu kutuma. Mekula mbala mosi.'
     },
@@ -652,6 +655,7 @@ const translations = {
       address: 'Esika',
       phone: 'Telefone',
       emailLabel: 'Email',
+      honeypot: 'Tika esika oyo pamba',
       success: 'Nsango na yo etindami malamu. Tokozongisa yo nsima ya moke.',
       error: 'Ezali na likambo na kotinda. Meká lisusu.'
     },
