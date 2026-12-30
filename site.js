@@ -254,6 +254,121 @@
     }).join('');
   }
 
+  /* ---------- Page « Visitar » (préparer ma visite) et « Proteção » ---------- */
+  async function renderVisitPage() {
+    var scheduleMount = Utils.$('#visit-schedule');
+    if (scheduleMount) {
+      scheduleMount.innerHTML = '<p class="empty">' + esc(t('admin.loading')) + '</p>';
+      var resS = await DataService.select('activites');
+      var rowsS = (resS.fallback && Array.isArray(cfg.schedule)) ? cfg.schedule : (resS.data || []);
+      scheduleMount.innerHTML = rowsS.length
+        ? rowsS.map(function (a) {
+            return '<article class="schedule-item">' +
+              '<span class="schedule-day">' + esc(Utils.dayLabel(a.jour)) + '</span>' +
+              '<span class="schedule-time">' + esc(Utils.safe(a.heure)) + '</span>' +
+              '<span class="schedule-title">' + esc(Utils.safe(a.titre)) + '</span>' +
+              '</article>';
+          }).join('')
+        : '<p class="empty">' + esc(t('activities.empty')) + '</p>';
+    }
+
+    var expectMount = Utils.$('#visit-expect');
+    if (expectMount) {
+      var items = t('visit.expect') || [];
+      expectMount.innerHTML = (Array.isArray(items) ? items : []).map(function (item, i) {
+        return '<article class="card value-card">' +
+          '<span class="value-index" aria-hidden="true">0' + (i + 1) + '</span>' +
+          '<h3>' + esc(item.title) + '</h3>' +
+          '<p>' + esc(item.text) + '</p>' +
+          '</article>';
+      }).join('');
+    }
+
+    var phones = Utils.$('#visit-phones');
+    if (phones) phones.innerHTML = phoneLinks();
+  }
+
+  function phoneLinks() {
+    var list = Array.isArray(church.phones) && church.phones.length
+      ? church.phones
+      : (church.phone ? [church.phone] : []);
+    return list.map(function (phone) {
+      var digits = String(phone).replace(/\s+/g, '');
+      return '<a class="phone-link" href="tel:' + esc(digits) + '">' + esc(phone) + '</a>';
+    }).join('<span class="phone-sep" aria-hidden="true"> · </span>');
+  }
+
+  function renderProtectionPage() {
+    var mount = Utils.$('#protection-list');
+    if (mount) {
+      var items = t('protection.principles') || [];
+      mount.innerHTML = (Array.isArray(items) ? items : []).map(function (text) {
+        return '<li>' + esc(text) + '</li>';
+      }).join('');
+    }
+    var phones = Utils.$('#protection-phones');
+    if (phones) phones.innerHTML = phoneLinks();
+  }
+
+  function bindVisitForm() {
+    var form = Utils.$('#visitForm');
+    if (!form) return;
+    form.addEventListener('submit', async function (ev) {
+      ev.preventDefault();
+      var messageEl = Utils.$('#visit-message');
+      Utils.hideMessage(messageEl);
+
+      var honeypot = form.querySelector('[name="_gotcha"]');
+      if (honeypot && honeypot.value.trim() !== '') {
+        Utils.showMessage(messageEl, t('visit.formSuccess'), 'success');
+        form.reset();
+        return;
+      }
+      var consent = form.querySelector('[name="consent"]');
+      if (consent && !consent.checked) {
+        Utils.showMessage(messageEl, t('consent.required'), 'error');
+        consent.focus();
+        return;
+      }
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+      }
+      var payload = {
+        type: 'demande',
+        cible_id: null,
+        cible_nom: t('visit.firstTitle'),
+        nom: (form.querySelector('[name="nom"]').value || '').trim(),
+        email: (form.querySelector('[name="contact"]').value || '').trim(),
+        telephone: '',
+        message: (function () {
+          var parts = [];
+          var text = (form.querySelector('[name="message"]').value || '').trim();
+          var day = form.querySelector('[name="date"]').value;
+          if (text) parts.push(text);
+          if (day) parts.push(t('visit.formDate') + ': ' + day);
+          return parts.join(' · ');
+        })(),
+        statut: 'nouveau'
+      };
+      var submitBtn = Utils.$('#visit-submit');
+      var original = submitBtn ? submitBtn.textContent : '';
+      if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = t('visit.formSending'); }
+      try {
+        var ins = DataService.insertPublic || DataService.insert;
+        var res = await ins('inscriptions', payload);
+        if (res.error) throw res.error;
+        Utils.showMessage(messageEl, t('visit.formSuccess'), 'success');
+        form.reset();
+      } catch (err) {
+        console.error(err);
+        Utils.showMessage(messageEl, t('visit.formError'), 'error');
+      } finally {
+        if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = original || t('visit.formSend'); }
+      }
+    });
+  }
+
   /* ---------- Page « Pedidos » (prière, visite, conseil, action sociale…) ---------- */
   async function renderRequestsPage() {
     var form = Utils.$('#requestForm');
@@ -288,6 +403,12 @@
       if (honeypot && honeypot.value.trim() !== '') {
         Utils.showMessage(messageEl, t('requests.success'), 'success');
         form.reset();
+        return;
+      }
+      var consent = form.querySelector('[name="consent"]');
+      if (consent && !consent.checked) {
+        Utils.showMessage(messageEl, t('consent.required'), 'error');
+        consent.focus();
         return;
       }
       if (!form.checkValidity()) {
@@ -556,6 +677,12 @@
         els.form.reset();
         return;
       }
+      var consent = els.form.querySelector('[name="consent"]');
+      if (consent && !consent.checked) {
+        Utils.showMessage(messageEl, t('consent.required'), 'error');
+        consent.focus();
+        return;
+      }
       if (!els.form.checkValidity()) {
         els.form.reportValidity();
         return;
@@ -718,7 +845,31 @@
     refreshSecondaryPages();
   };
 
+  async function renderHomeEvents() {
+    var mount = Utils.$('#home-events');
+    if (!mount) return;
+    var res = await DataService.select('evenements', { orderBy: 'date_event' });
+    var rows = (res.data || []).filter(function (r) { return r.publie !== false; });
+    var parts = splitEvents(rows);
+    var upcoming = parts.upcoming.slice(0, 3);
+    if (!upcoming.length) {
+      mount.innerHTML = '<p class="empty">' + esc(t('events.empty')) + '</p>';
+      return;
+    }
+    mount.innerHTML = upcoming.map(function (r) { return eventCard(r, false); }).join('');
+    if (window.Motion && window.Motion.enabled) window.Motion.reveal(mount);
+  }
+
+  function renderFooterContact() {
+    var footerPhones = Utils.$('#footer-phones');
+    if (footerPhones) footerPhones.innerHTML = phoneLinks();
+    var footerAddress = Utils.$('#footer-address');
+    if (footerAddress && church.address) footerAddress.textContent = church.address;
+  }
+
   function refreshSecondaryPages() {
+    if (Utils.$('#home-events')) renderHomeEvents();
+    renderFooterContact();
     var isEvents = !!Utils.$('#events-list');
     var isGroups = !!Utils.$('#groups-list');
     if (isEvents) {
@@ -746,6 +897,14 @@
       document.title = t('requests.title') + ' — Templo Árvore da Vida';
       renderRequestsPage();
     }
+    if (Utils.$('#visit-schedule')) {
+      document.title = t('visit.title') + ' — Templo Árvore da Vida';
+      renderVisitPage();
+    }
+    if (Utils.$('#protection-list')) {
+      document.title = t('protection.title') + ' — Templo Árvore da Vida';
+      renderProtectionPage();
+    }
   }
 
   document.addEventListener('DOMContentLoaded', function () {
@@ -758,9 +917,12 @@
     bindContactForm();
     bindInscription();
     bindRequestForm();
+    bindVisitForm();
     renderActivities();
     renderAnnouncements();
     renderDepartments();
     refreshSecondaryPages();
+    renderHomeEvents();
+    renderFooterContact();
   });
 })();

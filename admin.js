@@ -223,6 +223,7 @@
     }
     content.innerHTML = html;
     if (page === 'palavra-passe') bindPasswordEvents();
+    else if (page === 'inscriptions') bindSubscriptionsEvents();
     else if (COLLECTIONS[page]) bindCollectionEvents(page);
   }
 
@@ -539,18 +540,76 @@
     }
   }
 
-  /* ---------- Inscriptions (lecture seule) ---------- */
+  /* ---------- Demandes / inscriptions (statuts + export CSV, ADM-04) ---------- */
+  var subscriptionFilter = 'all';
+
+  function statusLabel(status) {
+    if (status === 'en_cours') return t('admin.statusProgress');
+    if (status === 'traite') return t('admin.statusDone');
+    if (status === 'archive') return t('admin.statusArchived');
+    return t('admin.statusNew');
+  }
+
+  function csvCell(value) {
+    var v = String(value === null || value === undefined ? '' : value).replace(/"/g, '""');
+    return '"' + v + '"';
+  }
+
+  function exportSubscriptionsCsv(rows) {
+    var header = ['type', 'sujet', 'nom', 'email', 'telephone', 'message', 'statut', 'date'];
+    var lines = [header.join(',')];
+    rows.forEach(function (item) {
+      lines.push([
+        csvCell(item.type), csvCell(item.cible_nom), csvCell(item.nom),
+        csvCell(item.email), csvCell(item.telephone), csvCell(item.message),
+        csvCell(item.statut), csvCell(item.created_at)
+      ].join(','));
+    });
+    var blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = 'demandes-' + new Date().toISOString().slice(0, 10) + '.csv';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  }
+
   async function renderSubscriptions() {
     var res = await DataService.select(SUBSCRIPTIONS, { orderBy: 'created_at', ascending: false });
     if (res.error) throw res.error;
-    var rows = res.data || [];
+    var allRows = res.data || [];
+    var rows = subscriptionFilter === 'all'
+      ? allRows
+      : allRows.filter(function (r) { return (r.statut || 'nouveau') === subscriptionFilter; });
+
+    var statuses = [
+      { value: 'nouveau', label: statusLabel('nouveau') },
+      { value: 'en_cours', label: statusLabel('en_cours') },
+      { value: 'traite', label: statusLabel('traite') },
+      { value: 'archive', label: statusLabel('archive') }
+    ];
+
+    var filterHtml = '<div class="filters-row">' +
+      '<label for="subs-filter">' + esc(t('admin.filterByStatus')) + '</label>' +
+      '<select id="subs-filter">' +
+        '<option value="all"' + (subscriptionFilter === 'all' ? ' selected' : '') + '>' + esc(t('admin.filterAll')) + '</option>' +
+        statuses.map(function (st) {
+          return '<option value="' + st.value + '"' + (subscriptionFilter === st.value ? ' selected' : '') + '>' + esc(st.label) + '</option>';
+        }).join('') +
+      '</select>' +
+      '<button type="button" class="btn btn-ghost-dark btn-sm" id="subs-export">' + esc(t('admin.exportCsv')) + '</button>' +
+      '</div>';
+
     var rowsHtml = rows.length
       ? rows.map(function (item) {
           var when = Utils.formatDate(item.created_at, currentLang);
           var typeLabel = item.type === 'evenement' ? t('admin.typeEvent')
             : item.type === 'demande' ? t('admin.typeRequest')
             : t('admin.typeGroup');
-          return '<li class="row crud-row">' +
+          var statut = item.statut || 'nouveau';
+          return '<li class="row crud-row" data-id="' + esc(item.id) + '">' +
             '<span class="row-main">' +
               '<span class="badge-soft">' + esc(typeLabel) + '</span> ' +
               '<strong>' + esc(Utils.safe(item.nom)) + '</strong>' +
@@ -562,16 +621,69 @@
               '</span>' +
               (item.message ? '<br><span class="cell-departement">' + esc(item.message) + '</span>' : '') +
             '</span>' +
+            '<span class="row-actions">' +
+              '<select class="status-select" data-id="' + esc(item.id) + '" aria-label="' + esc(t('admin.statusLabel')) + '">' +
+                statuses.map(function (st) {
+                  return '<option value="' + st.value + '"' + (statut === st.value ? ' selected' : '') + '>' + esc(st.label) + '</option>';
+                }).join('') +
+              '</select>' +
+              '<button type="button" class="btn-mini btn-mini-danger" data-action="delete-sub" data-id="' + esc(item.id) + '">' +
+                esc(t('admin.deleteLabel')) + '</button>' +
+            '</span>' +
             '</li>';
         }).join('')
       : '<li class="empty">' + esc(t('admin.empty')) + '</li>';
+
     return '' +
       (res.fallback ? '<p class="demo-banner">' + esc(t('admin.demoMode')) + '</p>' : '') +
       '<p class="inscriptions-note">' + esc(t('admin.subscriptionsNote')) + '</p>' +
       '<section class="panel">' +
         '<h2 class="panel-title">' + esc(t('admin.subscriptionsTitle')) + '</h2>' +
+        filterHtml +
         '<ul class="rows" id="subscriptions-rows">' + rowsHtml + '</ul>' +
       '</section>';
+  }
+
+  function bindSubscriptionsEvents() {
+    var filter = Utils.$('#subs-filter');
+    if (filter) {
+      filter.addEventListener('change', function () {
+        subscriptionFilter = filter.value;
+        renderPage('inscriptions');
+      });
+    }
+    var exportBtn = Utils.$('#subs-export');
+    if (exportBtn) {
+      exportBtn.addEventListener('click', async function () {
+        var res = await DataService.select(SUBSCRIPTIONS, { orderBy: 'created_at', ascending: false });
+        var rows = res.data || [];
+        if (subscriptionFilter !== 'all') {
+          rows = rows.filter(function (r) { return (r.statut || 'nouveau') === subscriptionFilter; });
+        }
+        exportSubscriptionsCsv(rows);
+      });
+    }
+    Utils.$$('.status-select').forEach(function (sel) {
+      sel.addEventListener('change', async function () {
+        var id = sel.getAttribute('data-id');
+        try {
+          var r = await DataService.update(SUBSCRIPTIONS, id, { statut: sel.value });
+          if (r.error) throw r.error;
+        } catch (err) {
+          console.error(err);
+        }
+      });
+    });
+    Utils.$$('[data-action="delete-sub"]').forEach(function (btn) {
+      btn.addEventListener('click', async function () {
+        if (!window.confirm(t('admin.confirmDelete'))) return;
+        try {
+          var res = await DataService.remove(SUBSCRIPTIONS, btn.getAttribute('data-id'));
+          if (res.error) throw res.error;
+          renderPage('inscriptions');
+        } catch (err) { console.error(err); }
+      });
+    });
   }
 
   /* ---------- Événements généraux ---------- */

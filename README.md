@@ -64,6 +64,8 @@ par défaut**. Les autres langues sont des options activées par le visiteur (vo
 ├── evenements.html         # Agenda des événements + formulaire d'inscription
 ├── groupes.html            # Groupes de la communauté + formulaire d'inscription
 ├── pedidos.html            # Demandes (prière, visite, conseil, action sociale)
+├── visiter.html            # Préparer ma visite (horaires, carte, à quoi s'attendre, 1ʳᵉ visite)
+├── protection.html         # Protection des enfants et personnes vulnérables
 ├── admin.html              # Espace d'administration (login + dashboard)
 ├── privacidade.html        # Politique de confidentialité (4 langues)
 ├── style.css               # Feuille de styles unique (palette vert / or / ivoire)
@@ -89,6 +91,7 @@ par défaut**. Les autres langues sont des options activées par le visiteur (vo
 │   ├── 002_evenements_groupes.sql  # evenements, groupes, inscriptions + RLS
 │   └── 003_inscriptions_demandes.sql  # type 'demande' pour les demandes
 ├── tests/                  # Tests unitaires et de fumée
+├── AUDIT-CCTP.md           # Grille de conformité au cahier des charges (statuts + estimations)
 ├── scripts/check-links.mjs # Vérification des liens locaux
 ├── .env.example            # Modèle de configuration locale (config.local.js)
 └── package.json

@@ -370,3 +370,56 @@ test('design de mouvement : motion.js + styles, respect de prefers-reduced-motio
   // l'état caché n'est appliqué que sous html.js-motion (dégradation sans JS)
   assert.doesNotMatch(css, /^\.reveal\s*\{/m);
 });
+
+test('CCTP v22 : pages Visitar et Proteção (4 langues), accueil et consentement', () => {
+  const visit = read('visiter.html');
+  const prot = read('protection.html');
+  const idx = read('index.html');
+  const i18n = read('i18n.js');
+
+  // Pages présentes et reliées
+  assert.match(visit, /id="visit-schedule"/);
+  assert.match(visit, /id="visitForm"/);
+  assert.match(visit, /id="visit-expect"/);
+  assert.match(visit, /name="consent"/);
+  assert.match(prot, /id="protection-list"/);
+  assert.match(prot, /data-i18n="protection\.title"/);
+  assert.match(visit, /href="protection\.html"/);
+
+  // Accueil : menu court (7 entrées), bouton visite, événements, pied complet
+  const nav = idx.slice(idx.indexOf('<ul>'), idx.indexOf('</ul>'));
+  const links = nav.match(/<li><a /g) || [];
+  assert.ok(links.length <= 7, 'menu principal : 7 entrées maximum, trouvé ' + links.length);
+  assert.match(idx, /href="visiter\.html" data-i18n="visit\.cta"/);
+  assert.match(idx, /id="home-events"/);
+  assert.match(idx, /id="footer-phones"/);
+  assert.match(idx, /type="application\/ld\+json"/);
+  assert.match(idx, /"@type": "Church"/);
+
+  // 4 langues pour les nouveaux blocs
+  for (const lang of ['pt', 'fr', 'kg', 'ln']) {
+    assert.ok(i18n.includes(lang + ": {"), 'bloc langue manquant : ' + lang);
+  }
+  assert.match(i18n, /protection:\s*\{/);
+  assert.match(i18n, /consent:\s*\{/);
+  assert.ok((i18n.match(/formSend:/g) || []).length === 4, 'visit.* dans les 4 langues');
+
+  // Consentement obligatoire dans les formulaires
+  assert.match(read('pedidos.html'), /name="consent"/);
+  assert.match(read('evenements.html'), /name="consent"/);
+  assert.match(read('groupes.html'), /name="consent"/);
+  assert.match(read('site.js'), /consent\.required/);
+
+  // Admin : statuts + export CSV
+  const admin = read('admin.js');
+  assert.match(admin, /status-select/);
+  assert.match(admin, /exportSubscriptionsCsv/);
+  assert.match(admin, /'en_cours'/);
+  assert.match(admin, /'traite'/);
+  assert.match(admin, /'archive'/);
+
+  // Sitemap + audit
+  assert.match(read('sitemap.xml'), /visiter\.html/);
+  assert.match(read('sitemap.xml'), /protection\.html/);
+  assert.match(read('AUDIT-CCTP.md'), /Grille de conformité/);
+});

@@ -112,6 +112,10 @@
             <label for="req-gotcha" data-i18n="requests.honeypot">Deixe este campo vazio</label>
             <input id="req-gotcha" name="_gotcha" type="text" tabindex="-1" autocomplete="off">
           </div>
+          <label class="consent-row">
+            <input type="checkbox" name="consent" id="request-consent" required>
+            <span data-i18n="consent.label"></span>
+          </label>
           <p class="modal-note" id="request-note" data-i18n="requests.privacyNote"></p>
           <button class="btn btn-primary" type="submit" id="request-submit" data-i18n="requests.send">Enviar pedido</button>
           <p class="form-message" id="request-message" hidden></p>
@@ -133,9 +137,11 @@
         <p class="footer-tagline"><span data-i18n="brand.sigle">T.A.V. — 4ª Geração</span> · <span data-i18n="brand.tagline">Comunidade kimbanguista · Calemba 2, Luanda</span></p>
       </div>
       <div class="footer-meta">
+        <p id="footer-address">Calemba 2, junto à PEP — Kilamba Kiaxi, Luanda, Angola</p>
+        <p><a href="mailto:temploarvoredavida@gmail.com">temploarvoredavida@gmail.com</a> · <span id="footer-phones"></span></p>
+        <p><a href="evenements.html" data-i18n="nav.events">Eventos</a> · <a href="groupes.html" data-i18n="nav.groups">Grupos</a> · <a href="pedidos.html" data-i18n="nav.requests">Pedidos</a> · <a href="visiter.html" data-i18n="nav.visit">Visitar</a></p>
+        <p><a href="protection.html" data-i18n="nav.protection">Proteção</a> · <a href="privacidade.html" data-i18n="footer.privacy">Política de Privacidade</a> · <a href="admin.html" data-i18n="nav.admin">Área reservada</a></p>
         <p><span id="footer-year">2026</span> · Templo Árvore da Vida · <span data-i18n="footer.rights">Todos os direitos reservados.</span></p>
-        <p><a href="mailto:temploarvoredavida@gmail.com">temploarvoredavida@gmail.com</a> · <a href="index.html#contact" data-i18n="nav.contact">Contacto</a></p>
-        <p><a href="index.html" data-i18n="nav.home">Início</a> · <a href="privacidade.html" data-i18n="footer.privacy">Política de Privacidade</a> · <a href="admin.html" data-i18n="nav.admin">Área reservada</a></p>
       </div>
     </div>
   </footer>
