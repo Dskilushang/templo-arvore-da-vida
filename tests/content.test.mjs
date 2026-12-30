@@ -254,6 +254,68 @@ test('annonces : texte affiché, replié à 3 avec bouton « voir plus »', () =
   assert.match(read('style.css'), /\.announcement-text \{/);
 });
 
+test('pages Événements et Groupes : 4 langues, scripts, liens, inscription', () => {
+  for (const page of ['evenements.html', 'groupes.html']) {
+    const html = read(page);
+    assert.match(html, /<html lang="pt" data-lang="pt">/);
+    assert.match(html, /name="description"/);
+    assert.match(html, /<script src="theme\.js"><\/script>/);
+    for (const lang of ['pt', 'fr', 'kg', 'ln']) {
+      assert.match(html, new RegExp(`data-lang="${lang}"`), `${page}: bouton ${lang} manquant`);
+    }
+    for (const script of ['config.js', 'i18n.js', 'utils.js', 'data.js', 'supabase-client.js', 'site.js', 'motion.js']) {
+      assert.match(html, new RegExp(`<script src="${script.replace('.', '\\.')}"><\/script>`), `${page}: ${script}`);
+    }
+    assert.match(html, /id="inscription-overlay"/);
+    assert.match(html, /id="inscriptionForm"/);
+    assert.match(html, /name="_gotcha"/, 'honeypot anti-spam');
+  }
+  assert.match(read('evenements.html'), /id="events-list"/);
+  assert.match(read('groupes.html'), /id="groups-list"/);
+  // liens depuis l'accueil et le sitemap
+  const idx = read('index.html');
+  assert.match(idx, /href="evenements\.html"/);
+  assert.match(idx, /href="groupes\.html"/);
+  assert.match(read('sitemap.xml'), /evenements\.html/);
+  assert.match(read('sitemap.xml'), /groupes\.html/);
+});
+
+test('navigation et i18n : événements, groupes, inscriptions dans les 4 langues', () => {
+  const i18n = read('i18n.js');
+  for (const key of ['events: {', 'groups: {', 'inscription: {', 'subscriptionsTitle:']) {
+    assert.ok(i18n.includes(key), `clé manquante: ${key}`);
+  }
+  assert.ok((i18n.match(/formTitleEvent:/g) || []).length === 4, 'formTitleEvent dans 4 langues');
+  // le 4 langues ont chacune leur bloc events/groups/inscription
+  for (const lang of ['pt', 'fr', 'kg', 'ln']) {
+    assert.ok(i18n.includes(lang + ': {'), `bloc langue ${lang}`);
+  }
+});
+
+test('admin : rubriques événements, groupes et inscriptions', () => {
+  const adminHtml = read('admin.html');
+  for (const page of ['evenements', 'groupes', 'inscriptions']) {
+    assert.match(adminHtml, new RegExp(`data-page="${page}"`), `onglet ${page}`);
+  }
+  const adminJs = read('admin.js');
+  assert.match(adminJs, /evenements: \{/);
+  assert.match(adminJs, /groupes: \{/);
+  assert.match(adminJs, /renderSubscriptions/);
+  assert.match(read('supabase-client.js'), /insertPublic/);
+  assert.match(read('site.js'), /insertPublic/);
+  assert.match(adminJs, /SUBSCRIPTIONS/);
+});
+
+test('backend : migration 002 (evenements, groupes, inscriptions + RLS)', () => {
+  const sql = read('supabase/migrations/002_evenements_groupes.sql');
+  for (const t of ['evenements', 'groupes', 'inscriptions']) {
+    assert.match(sql, new RegExp(`create table if not exists public\\.${t}`), `table ${t}`);
+    assert.match(sql, new RegExp(`alter table public\\.${t} enable row level security`), `rls ${t}`);
+  }
+  assert.match(sql, /insertion_publique_inscriptions/);
+  assert.match(sql, /lecture_admin_inscriptions/);
+});
+
 test('design de mouvement : motion.js + styles, respect de prefers-reduced-motion', () => {
   assert.ok(existsSync(resolve(root, 'motion.js')), 'motion.js présent');
   for (const page of ['index.html', 'admin.html', 'privacidade.html']) {

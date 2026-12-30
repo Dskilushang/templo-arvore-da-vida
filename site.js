@@ -254,6 +254,276 @@
     }).join('');
   }
 
+  /* ---------- Pages Événements et Groupes ---------- */
+  var EVENTS_PAGE_LIMIT = 6;
+
+  function parseEventDate(row) {
+    if (!row || !row.date_event) return null;
+    var d = new Date(row.date_event + 'T00:00:00');
+    return isNaN(d.getTime()) ? null : d;
+  }
+
+  function todayStart() {
+    var n = new Date();
+    return new Date(n.getFullYear(), n.getMonth(), n.getDate());
+  }
+
+  function monthShort(d) {
+    try {
+      return d.toLocaleDateString(currentLang === 'fr' ? 'fr-FR' : 'pt-PT', { month: 'short' })
+        .replace(/\./g, '').toUpperCase();
+    } catch (e) {
+      return String(d.getMonth() + 1);
+    }
+  }
+
+  function eventCard(row, isPast) {
+    var d = parseEventDate(row);
+    var dateLabel = d ? Utils.formatDate(row.date_event, currentLang) : t('events.dateTbd');
+    var desc = (row.description || '').toString().trim();
+    var meta = [];
+    if (row.heure) meta.push('<li><span class="meta-label">' + esc(t('events.time')) + '</span> ' + esc(row.heure) + '</li>');
+    if (row.lieu) meta.push('<li><span class="meta-label">' + esc(t('events.place')) + '</span> ' + esc(row.lieu) + '</li>');
+    return '<article class="event-card card' + (isPast ? ' event-past' : '') + '">' +
+      '<div class="event-date">' +
+        '<span class="event-day">' + esc(d ? String(d.getDate()).padStart(2, '0') : '—') + '</span>' +
+        '<span class="event-month">' + esc(d ? monthShort(d) : '') + '</span>' +
+        '<span class="event-year">' + esc(d ? d.getFullYear() : dateLabel) + '</span>' +
+      '</div>' +
+      '<div class="event-body">' +
+        '<h3>' + esc(Utils.safe(row.titre)) + '</h3>' +
+        (desc ? '<p>' + esc(desc).replace(/\n/g, '<br>') + '</p>' : '') +
+        (meta.length ? '<ul class="event-meta">' + meta.join('') + '</ul>' : '') +
+        (!isPast && row.id ? '<button type="button" class="btn btn-primary btn-sm event-subscribe" data-event-id="' + esc(row.id) + '" data-event-title="' + esc(Utils.safe(row.titre)) + '">' + esc(t('events.subscribe')) + '</button>' : '') +
+      '</div>' +
+      '</article>';
+  }
+
+  function splitEvents(rows) {
+    var today = todayStart();
+    var upcoming = [], past = [];
+    rows.forEach(function (row) {
+      var d = parseEventDate(row);
+      if (d && d < today) past.push(row);
+      else upcoming.push(row);
+    });
+    upcoming.sort(function (a, b) {
+      var da = parseEventDate(a), db = parseEventDate(b);
+      if (!da && !db) return 0;
+      if (!da) return 1;
+      if (!db) return -1;
+      return da - db;
+    });
+    past.sort(function (a, b) { return parseEventDate(b) - parseEventDate(a); });
+    return { upcoming: upcoming, past: past };
+  }
+
+  async function renderEventsPage() {
+    var mount = Utils.$('#events-list');
+    if (!mount) return;
+    var res = await DataService.select('evenements', { orderBy: 'date_event' });
+    var rows = (res.data || []).filter(function (r) { return r.publie !== false; });
+    if (!rows.length) {
+      mount.innerHTML = '<p class="empty">' + esc(t('events.empty')) + '</p>';
+      return;
+    }
+    var parts = splitEvents(rows);
+    var html = '';
+    if (parts.upcoming.length) {
+      html += '<h2 class="subhead">' + esc(t('events.upcoming')) + '</h2><div class="events-grid">' +
+        parts.upcoming.map(function (r) { return eventCard(r, false); }).join('') + '</div>';
+    }
+    if (parts.past.length) {
+      html += '<h2 class="subhead">' + esc(t('events.past')) + '</h2><div class="events-grid">' +
+        parts.past.map(function (r) { return eventCard(r, true); }).join('') + '</div>';
+    }
+    mount.innerHTML = html;
+    bindSubscribeButtons(mount, 'evenement');
+    if (window.Motion && window.Motion.enabled) window.Motion.reveal(mount);
+  }
+
+  function groupCard(row) {
+    var desc = (row.description || '').toString().trim();
+    var meta = [];
+    if (row.horaire) meta.push('<li><span class="meta-label">' + esc(t('groups.meeting')) + '</span> ' + esc(row.horaire) + '</li>');
+    if (row.lieu) meta.push('<li><span class="meta-label">' + esc(t('groups.place')) + '</span> ' + esc(row.lieu) + '</li>');
+    if (row.responsable) meta.push('<li><span class="meta-label">' + esc(t('groups.leader')) + '</span> ' + esc(row.responsable) + '</li>');
+    return '<article class="group-card card">' +
+      '<h3>' + esc(Utils.safe(row.nom)) + '</h3>' +
+      (desc ? '<p>' + esc(desc).replace(/\n/g, '<br>') + '</p>' : '') +
+      (meta.length ? '<ul class="event-meta">' + meta.join('') + '</ul>' : '') +
+      (row.id ? '<button type="button" class="btn btn-primary btn-sm group-subscribe" data-group-id="' + esc(row.id) + '" data-group-name="' + esc(Utils.safe(row.nom)) + '">' + esc(t('groups.subscribe')) + '</button>' : '') +
+      '</article>';
+  }
+
+  async function renderGroupsPage() {
+    var mount = Utils.$('#groups-list');
+    if (!mount) return;
+    var res = await DataService.select('groupes', { orderBy: 'nom' });
+    var rows = (res.data || []).filter(function (r) { return r.publie !== false; });
+    if (!rows.length) {
+      mount.innerHTML = '<p class="empty">' + esc(t('groups.empty')) + '</p>';
+      return;
+    }
+    mount.innerHTML = '<div class="groups-grid">' + rows.map(groupCard).join('') + '</div>';
+    bindSubscribeButtons(mount, 'groupe');
+    if (window.Motion && window.Motion.enabled) window.Motion.reveal(mount);
+  }
+
+  function bindSubscribeButtons(root, type) {
+    var selector = type === 'evenement' ? '.event-subscribe' : '.group-subscribe';
+    var titleKey = type === 'evenement' ? 'inscription.formTitleEvent' : 'inscription.formTitleGroup';
+    Utils.$$(selector, root).forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var id = btn.getAttribute(type === 'evenement' ? 'data-event-id' : 'data-group-id');
+        var label = btn.getAttribute(type === 'evenement' ? 'data-event-title' : 'data-group-name');
+        openInscription({ title: t(titleKey), type: type, cibleId: id, cibleNom: label });
+      });
+    });
+  }
+
+  /* Fenêtre d'inscription (événements et groupes) */
+  function inscriptionEls() {
+    return {
+      overlay: Utils.$('#inscription-overlay'),
+      panel: Utils.$('#inscription-panel'),
+      form: Utils.$('#inscriptionForm'),
+      title: Utils.$('#inscription-title'),
+      lead: Utils.$('#inscription-lead'),
+      message: Utils.$('#inscription-message'),
+      cibleId: Utils.$('#inscription-cible-id'),
+      cibleNom: Utils.$('#inscription-cible-nom')
+    };
+  }
+
+  function applyInscriptionLabels() {
+    var els = inscriptionEls();
+    if (!els.form) return;
+    Utils.$$('[data-insc]', els.form).forEach(function (el) {
+      var val = t(el.getAttribute('data-insc'));
+      if (typeof val === 'string') el.textContent = val;
+    });
+    var lead = Utils.$('#inscription-lead');
+    if (lead) lead.textContent = t('inscription.formLead');
+    if (els.form) {
+      var sendBtn = Utils.$('#inscription-submit');
+      if (sendBtn) sendBtn.textContent = t('inscription.send');
+      var closeBtn = Utils.$('#inscription-close');
+      if (closeBtn) closeBtn.textContent = t('inscription.close');
+    }
+  }
+
+  function openInscription(opts) {
+    var els = inscriptionEls();
+    if (!els.form || !els.overlay) return;
+    els.title.textContent = opts.title;
+    els.cibleId.value = opts.cibleId || '';
+    els.cibleNom.value = opts.cibleNom || '';
+    var form = els.form;
+    form.querySelector('[name="type"]').value = opts.type;
+    // remplit la liste déroulante si présente (page agenda / groupes)
+    var select = Utils.$('#inscription-target');
+    if (select) {
+      var current = select.querySelector('option[value="' + String(opts.cibleId) + '"]');
+      if (current) select.value = opts.cibleId;
+      var label = Utils.$('#inscription-target-label');
+      if (label) label.textContent = opts.type === 'evenement' ? t('inscription.chooseEvent') : t('inscription.chooseGroup');
+    }
+    applyInscriptionLabels();
+    Utils.hideMessage(els.message);
+    els.overlay.hidden = false;
+    document.body.classList.add('modal-open');
+    var first = form.querySelector('input[name="nom"]');
+    if (first) first.focus();
+  }
+
+  function closeInscription() {
+    var els = inscriptionEls();
+    if (!els.overlay) return;
+    els.overlay.hidden = true;
+    document.body.classList.remove('modal-open');
+  }
+
+  function bindInscription() {
+    var els = inscriptionEls();
+    if (!els.form || !els.overlay) return;
+
+    Utils.$$('[data-inscription-open]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var type = btn.getAttribute('data-type');
+        openInscription({ title: t(type === 'evenement' ? 'inscription.formTitleEvent' : 'inscription.formTitleGroup'), type: type, cibleId: '', cibleNom: '' });
+      });
+    });
+
+    Utils.$$('.inscription-close').forEach(function (btn) {
+      btn.addEventListener('click', closeInscription);
+    });
+
+    els.overlay.addEventListener('click', function (ev) {
+      if (ev.target === els.overlay) closeInscription();
+    });
+    document.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Escape' && !els.overlay.hidden) closeInscription();
+    });
+
+    els.form.addEventListener('submit', async function (ev) {
+      ev.preventDefault();
+      var messageEl = els.message;
+      Utils.hideMessage(messageEl);
+
+      var honeypot = els.form.querySelector('[name="_gotcha"]');
+      if (honeypot && honeypot.value.trim() !== '') {
+        Utils.showMessage(messageEl, t('inscription.success'), 'success');
+        els.form.reset();
+        return;
+      }
+      if (!els.form.checkValidity()) {
+        els.form.reportValidity();
+        return;
+      }
+
+      var select = Utils.$('#inscription-target');
+      var type = els.form.querySelector('[name="type"]').value || 'groupe';
+      var payload = {
+        type: type,
+        cible_id: null,
+        cible_nom: (select && select.value ? ((select.options[select.selectedIndex] || {}).text || '') : '') || els.cibleNom.value || '',
+        nom: (els.form.querySelector('[name="nom"]').value || '').trim(),
+        email: (els.form.querySelector('[name="email"]').value || '').trim(),
+        telephone: (els.form.querySelector('[name="telephone"]').value || '').trim(),
+        message: (els.form.querySelector('[name="message"]').value || '').trim(),
+        statut: 'nouveau'
+      };
+      if (select && select.value) payload.cible_id = select.value;
+      else if (els.cibleId.value) payload.cible_id = els.cibleId.value;
+
+      var sendBtn = Utils.$('#inscription-submit');
+      var original = sendBtn ? sendBtn.textContent : '';
+      if (sendBtn) { sendBtn.disabled = true; sendBtn.textContent = t('inscription.sending'); }
+      try {
+        var ins = DataService.insertPublic || DataService.insert;
+        var res = await ins('inscriptions', payload);
+        if (res.error) throw res.error;
+        Utils.showMessage(messageEl, t('inscription.success'), 'success');
+        els.form.reset();
+        if (select) select.selectedIndex = 0;
+      } catch (err) {
+        console.error(err);
+        Utils.showMessage(messageEl, t('inscription.error'), 'error');
+      } finally {
+        if (sendBtn) { sendBtn.disabled = false; sendBtn.textContent = original || t('inscription.send'); }
+      }
+    });
+  }
+
+  async function fillInscriptionSelect(collection, select, labelFn) {
+    if (!select) return;
+    var res = await DataService.select(collection, { orderBy: collection === 'evenements' ? 'date_event' : 'nom' });
+    var rows = (res.data || []).filter(function (r) { return r.publie !== false; });
+    select.innerHTML = '<option value="">' + esc(t('inscription.chooseEvent')) + '</option>' +
+      rows.map(function (r) { return '<option value="' + esc(r.id) + '">' + esc(labelFn(r)) + '</option>'; }).join('');
+  }
+
   /* ---------- Galerie ---------- */
   function renderGallery() {
     var mount = Utils.$('#gallery-grid');
@@ -366,7 +636,34 @@
     renderAnnouncements();
     renderDepartments();
     renderDonations();
+    refreshSecondaryPages();
   };
+
+  function refreshSecondaryPages() {
+    var isEvents = !!Utils.$('#events-list');
+    var isGroups = !!Utils.$('#groups-list');
+    if (isEvents) {
+      document.title = t('events.title') + ' — Templo Árvore da Vida';
+      renderEventsPage();
+    }
+    if (isGroups) {
+      document.title = t('groups.title') + ' — Templo Árvore da Vida';
+      renderGroupsPage();
+    }
+    var target = Utils.$('#inscription-target');
+    if (target) {
+      var type = (target.getAttribute('data-type') || 'groupe');
+      if (type === 'evenement') {
+        fillInscriptionSelect('evenements', target, function (r) {
+          var d = parseEventDate(r);
+          return (d ? Utils.formatDate(r.date_event, currentLang) + ' — ' : '') + Utils.safe(r.titre);
+        });
+      } else {
+        fillInscriptionSelect('groupes', target, function (r) { return Utils.safe(r.nom); });
+      }
+    }
+    if (Utils.$('#inscriptionForm')) applyInscriptionLabels();
+  }
 
   document.addEventListener('DOMContentLoaded', function () {
     currentLang = initialLang();
@@ -376,8 +673,10 @@
     bindNav();
     bindYear();
     bindContactForm();
+    bindInscription();
     renderActivities();
     renderAnnouncements();
     renderDepartments();
+    refreshSecondaryPages();
   });
 })();
