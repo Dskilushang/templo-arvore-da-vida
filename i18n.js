@@ -8,13 +8,13 @@ const translations = {
   pt: {
     meta: {
       description:
-        'Templo Árvore da Vida — Igreja Kimbanguista em Calemba 2, junto à PEP, Kilamba Kiaxi, Luanda, Angola. Fé, partilha e crescimento espiritual.'
+        'Templo Árvore da Vida — comunidade kimbanguista afiliada, em Calemba 2, junto à PEP, Kilamba Kiaxi, Luanda, Angola. Fé, partilha e crescimento espiritual.'
     },
     brand: {
       name: 'Templo',
       highlight: 'Árvore',
       suffix: 'da Vida',
-      tagline: 'Igreja Kimbanguista · Calemba 2, Luanda',
+      tagline: 'Comunidade kimbanguista afiliada · Calemba 2, Luanda',
       sigle: 'T.A.V. — 4ª Geração'
     },
     nav: {
@@ -42,7 +42,7 @@ const translations = {
       change: 'Mudar de língua'
     },
     hero: {
-      badge: 'Igreja Kimbanguista em Angola',
+      badge: 'Comunidade kimbanguista afiliada',
       title: 'Um lugar de fé, partilha e crescimento espiritual',
       subtitle:
         'Bem-vindo ao Templo Árvore da Vida, em Calemba 2, junto à PEP — uma comunidade viva que caminha sob a direção do Papa Simão Kimbangu Kiangani.',
@@ -54,10 +54,10 @@ const translations = {
     about: {
       title: 'Sobre nós',
       lead:
-        'O Templo Árvore da Vida é uma comunidade da Igreja Kimbanguista em Angola, reunida em Calemba 2, junto à PEP, no município do Kilamba Kiaxi, em Luanda.',
+        'O Templo Árvore da Vida é uma comunidade kimbanguista afiliada, reunida em Calemba 2, junto à PEP, no município do Kilamba Kiaxi, em Luanda.',
       historyTitle: 'A nossa história',
       history:
-        'A Igreja Kimbanguista nasceu do ministério do profeta Simão Kimbangu, em Nkamba, e está presente em Angola há décadas. O Templo Árvore da Vida é uma das comunidades que vivem esta fé em Luanda, em comunhão com a Igreja e sob a direção espiritual do Papa Simão Kimbangu Kiangani.',
+        'O kimbanguismo nasceu do ministério do profeta Simão Kimbangu, em Nkamba, e está presente em Angola há décadas. O Templo Árvore da Vida é uma comunidade kimbanguista afiliada em Luanda: partilha a fé doutrinal do kimbanguismo e vive sob a direção espiritual do Papa Simão Kimbangu Kiangani. Não é uma célula oficial da Igreja Kimbanguista.',
       valuesTitle: 'Os nossos valores',
       values: [
         { title: 'Bolingo — Amor', text: 'Acolher cada pessoa com o cuidado e a ternura do Evangelho.' },
@@ -68,7 +68,7 @@ const translations = {
       identity: [
         { label: 'Nome', value: 'Templo Árvore da Vida — 4ª Geração (T.A.V.)' },
         { label: 'Nome do templo', value: 'Templo Papa Simão Kimbangu Kiangani — Deus Espírito Santo de Angola' },
-        { label: 'Confissão', value: 'Igreja Kimbanguista' },
+        { label: 'Confissão', value: 'Comunidade kimbanguista afiliada (não é célula oficial)' },
         { label: 'Direcção espiritual', value: 'Papa Simão Kimbangu Kiangani' },
         { label: 'Localização', value: 'Calemba 2, junto à PEP — Kilamba Kiaxi, Luanda' },
         { label: 'País', value: 'Angola' },
@@ -186,13 +186,13 @@ const translations = {
   fr: {
     meta: {
       description:
-        'Templo Árvore da Vida — Église kimbanguiste à Calemba 2, près de la PEP, Kilamba Kiaxi, Luanda, Angola. Foi, partage et croissance spirituelle.'
+        'Templo Árvore da Vida — communauté kimbanguiste affiliée, à Calemba 2, près de la PEP, Kilamba Kiaxi, Luanda, Angola. Foi, partage et croissance spirituelle.'
     },
     brand: {
       name: 'Templo',
       highlight: 'Árvore',
       suffix: 'de la Vie',
-      tagline: 'Église kimbanguiste · Calemba 2, Luanda',
+      tagline: 'Communauté kimbanguiste affiliée · Calemba 2, Luanda',
       sigle: 'T.A.V. — 4ª Geração'
     },
     nav: {
@@ -220,7 +220,7 @@ const translations = {
       change: 'Changer de langue'
     },
     hero: {
-      badge: 'Église kimbanguiste en Angola',
+      badge: 'Communauté kimbanguiste affiliée',
       title: 'Un lieu de foi, de partage et de croissance spirituelle',
       subtitle:
         'Bienvenue au Templo Árvore da Vida, à Calemba 2, près de la PEP — une communauté vivante qui marche sous la direction du Papa Simão Kimbangu Kiangani.',
@@ -232,10 +232,10 @@ const translations = {
     about: {
       title: 'À propos',
       lead:
-        'Le Templo Árvore da Vida est une communauté de l\'Église kimbanguiste en Angola, réunie à Calemba 2, près de la PEP, dans la municipalité de Kilamba Kiaxi, à Luanda.',
+        'Le Templo Árvore da Vida est une communauté kimbanguiste affiliée, réunie à Calemba 2, près de la PEP, dans la municipalité de Kilamba Kiaxi, à Luanda.',
       historyTitle: 'Notre histoire',
       history:
-        'L\'Église kimbanguiste est née du ministère du prophète Simão Kimbangu, à Nkamba, et est présente en Angola depuis des décennies. Le Templo Árvore da Vida est l\'une des communautés qui vivent cette foi à Luanda, en communion avec l\'Église et sous la direction spirituelle du Papa Simão Kimbangu Kiangani.',
+        'Le kimbanguisme est né du ministère du prophète Simão Kimbangu, à Nkamba, et est présent en Angola depuis des décennies. Le Templo Árvore da Vida est une communauté kimbanguiste affiliée à Luanda : elle partage la foi doctrinale du kimbanguisme et vit sous la direction spirituelle du Papa Simão Kimbangu Kiangani. Ce n\'est pas une cellule officielle de l\'Église kimbanguiste.',
       valuesTitle: 'Nos valeurs',
       values: [
         { title: 'Bolingo — Amour', text: 'Accueillir chaque personne avec la sollicitude et la tendresse de l\'Évangile.' },
@@ -246,7 +246,7 @@ const translations = {
       identity: [
         { label: 'Nom', value: 'Templo Árvore da Vida — 4ª Génération (T.A.V.)' },
         { label: 'Nom du temple', value: 'Templo Papa Simão Kimbangu Kiangani — Deus Espírito Santo de Angola' },
-        { label: 'Confession', value: 'Église kimbanguiste' },
+        { label: 'Confession', value: 'Communauté kimbanguiste affiliée (pas une cellule officielle)' },
         { label: 'Direction spirituelle', value: 'Papa Simão Kimbangu Kiangani' },
         { label: 'Localisation', value: 'Calemba 2, près de la PEP — Kilamba Kiaxi, Luanda' },
         { label: 'Pays', value: 'Angola' },
@@ -367,13 +367,13 @@ const translations = {
   kg: {
     meta: {
       description:
-        'Templo Árvore da Vida — Nzo ya Nzambi Kimbanguiste, Calemba 2, pene na PEP, Kilamba Kiaxi, Luanda, Angola.'
+        'Templo Árvore da Vida — kimvuka kia Kimbanguiste kele na boyokani, Calemba 2, pene na PEP, Kilamba Kiaxi, Luanda, Angola.'
     },
     brand: {
       name: 'Templo',
       highlight: 'Árvore',
       suffix: 'da Vida',
-      tagline: 'Nzo ya Nzambi · Calemba 2, Luanda',
+      tagline: 'Kimbanguiste · Calemba 2, Luanda',
       sigle: 'T.A.V. — 4ª Geração'
     },
     nav: {
@@ -401,7 +401,7 @@ const translations = {
       change: 'Soa ndínga'
     },
     hero: {
-      badge: 'Nzo ya Nzambi Kimbanguiste — Angola',
+      badge: 'Kimvuka kia Kimbanguiste kele na boyokani',
       title: 'Kisika kia lukwikilu, kia kukabana mpi kia kulunda moyo',
       subtitle:
         'Mbote! Wiza mbote na Templo Árvore da Vida, ku Calemba 2, pene na PEP — nzo ya Nzambi kia bantu ya moyo, ke kwenda na lutwadisu lua Papa Simão Kimbangu Kiangani.',
@@ -413,10 +413,10 @@ const translations = {
     about: {
       title: 'Mambu ma beto',
       lead:
-        'Templo Árvore da Vida ke nzo ya Nzambi Kimbanguiste na Angola, ke vukana ku Calemba 2, pene na PEP, mu Kilamba Kiaxi, Luanda.',
+        'Templo Árvore da Vida ke kimvuka kia Kimbanguiste kele na boyokani, ke vukana ku Calemba 2, pene na PEP, mu Kilamba Kiaxi, Luanda.',
       historyTitle: 'Mambu ma ntama',
       history:
-        'Nzo ya Nzambi Kimbanguiste kubutukidi mu kisalu kia profeta Simão Kimbangu, ku Nkamba, mpi kele na Angola bamvula mingi. Templo Árvore da Vida ke nzo ya Nzambi mosi ya bantu ke zingila lukwikilu lua mu Luanda, mu kimvuka kia Nzo ya Nzambi mpi na lutwadisu lua Papa Simão Kimbangu Kiangani.',
+        'Kimbanguisme kubutukidi mu kisalu kia profeta Simão Kimbangu, ku Nkamba, mpi kele na Angola bamvula mingi. Templo Árvore da Vida ke kimvuka kia Kimbanguiste kele na boyokani mu Luanda: ke kabana lukwikilu lua kimbanguisme mpi ke zingila na lutwadisu lua Papa Simão Kimbangu Kiangani. Kele ve cellule officielle ya Nzo ya Nzambi Kimbanguiste.',
       valuesTitle: 'Mpila zeto',
       values: [
         { title: 'Bolingo — Zola', text: 'Kubaka bantu yonso na zola mpi na mbotama ya Evanzelo.' },
@@ -427,7 +427,7 @@ const translations = {
       identity: [
         { label: 'Nkumbu', value: 'Templo Árvore da Vida — 4ª Geração (T.A.V.)' },
         { label: 'Nkumbu ya tempelo', value: 'Templo Papa Simão Kimbangu Kiangani — Deus Espírito Santo de Angola' },
-        { label: 'Lukwikilu', value: 'Nzo ya Nzambi Kimbanguiste' },
+        { label: 'Lukwikilu', value: 'Kimvuka kia Kimbanguiste kele na boyokani (kele ve cellule officielle)' },
         { label: 'Lutwadisu lua moyo', value: 'Papa Simão Kimbangu Kiangani' },
         { label: 'Kisika', value: 'Calemba 2, pene na PEP — Kilamba Kiaxi, Luanda' },
         { label: 'Nsi', value: 'Angola' },
@@ -548,13 +548,13 @@ const translations = {
   ln: {
     meta: {
       description:
-        'Templo Árvore da Vida — Ndako ya Nzambi Kimbanguiste, Calemba 2, pene na PEP, Kilamba Kiaxi, Luanda, Angola.'
+        'Templo Árvore da Vida — lingomba ya Kimbanguiste oyo ekangami, Calemba 2, pene na PEP, Kilamba Kiaxi, Luanda, Angola.'
     },
     brand: {
       name: 'Templo',
       highlight: 'Árvore',
       suffix: 'da Vida',
-      tagline: 'Ndako ya Nzambi · Calemba 2, Luanda',
+      tagline: 'Kimbanguiste · Calemba 2, Luanda',
       sigle: 'T.A.V. — 4ª Geração'
     },
     nav: {
@@ -582,7 +582,7 @@ const translations = {
       change: 'Babola monoko'
     },
     hero: {
-      badge: 'Ndako ya Nzambi Kimbanguiste — Angola',
+      badge: 'Lingomba ya Kimbanguiste oyo ekangami',
       title: 'Esika ya bondimi, ya kokabola mpe ya kokola na molimo',
       subtitle:
         'Boyei malamu na Templo Árvore da Vida, na Calemba 2, pene na PEP — ndako ya Nzambi ya bato ya bomoyi, oyo ezali kokenda na bokambi ya Papa Simão Kimbangu Kiangani.',
@@ -594,10 +594,10 @@ const translations = {
     about: {
       title: 'Na biso',
       lead:
-        'Templo Árvore da Vida ezali ndako ya Nzambi Kimbanguiste na Angola, esangani na Calemba 2, pene na PEP, na Kilamba Kiaxi, Luanda.',
+        'Templo Árvore da Vida ezali lingomba ya Kimbanguiste oyo ekangami, esangani na Calemba 2, pene na PEP, na Kilamba Kiaxi, Luanda.',
       historyTitle: 'Lisolo na biso',
       history:
-        'Ndako ya Nzambi Kimbanguiste ebotamaki na mosala ya profeta Simão Kimbangu, na Nkamba, mpe ezali na Angola bambula mingi. Templo Árvore da Vida ezali ndako ya Nzambi moko ya bato oyo bazali kozinga bondimi na Luanda, na boyokani ya Ndako ya Nzambi mpe na bokambi ya molimo ya Papa Simão Kimbangu Kiangani.',
+        'Kimbanguisme ebotamaki na mosala ya profeta Simão Kimbangu, na Nkamba, mpe ezali na Angola bambula mingi. Templo Árvore da Vida ezali lingomba ya Kimbanguiste oyo ekangami na Luanda: ekabolaka bondimi ya kimbanguisme mpe ezali kozinga na bokambi ya Papa Simão Kimbangu Kiangani. Ezali cellule officielle ya Ndako ya Nzambi Kimbanguiste te.',
       valuesTitle: 'Mikano na biso',
       values: [
         { title: 'Bolingo — Bolingo', text: 'Koyamba bato nyonso na bolingo mpe na boboto ya Evanzelo.' },
@@ -608,7 +608,7 @@ const translations = {
       identity: [
         { label: 'Nkombo', value: 'Templo Árvore da Vida — 4ª Geração (T.A.V.)' },
         { label: 'Nkombo ya tempelo', value: 'Templo Papa Simão Kimbangu Kiangani — Deus Espírito Santo de Angola' },
-        { label: 'Bondimi', value: 'Ndako ya Nzambi Kimbanguiste' },
+        { label: 'Bondimi', value: 'Lingomba ya Kimbanguiste oyo ekangami (ezali cellule officielle te)' },
         { label: 'Bokambi ya molimo', value: 'Papa Simão Kimbangu Kiangani' },
         { label: 'Esika', value: 'Calemba 2, pene na PEP — Kilamba Kiaxi, Luanda' },
         { label: 'Mboka', value: 'Angola' },
@@ -813,8 +813,8 @@ if (typeof module !== 'undefined' && module.exports) {
         {
           h: '1. Quem somos',
           p: [
-            'Este site é oficial da comunidade <strong>Templo Árvore da Vida — 4ª Geração (T.A.V.)</strong>, Igreja Kimbanguista, com sede em Calemba 2, junto à PEP — Kilamba Kiaxi, Luanda, Angola.',
-            'Responsável: a comunidade Templo Árvore da Vida (T.A.V.) — Igreja Kimbanguista em Angola, Calemba 2, junto à PEP, Kilamba Kiaxi, Luanda. Contacto: <a href="mailto:temploarvoredavida@gmail.com">temploarvoredavida@gmail.com</a> · 931 089 204 · 921 227 093 · 948 226 809 · 945 125 149.'
+            'Este site é oficial da comunidade <strong>Templo Árvore da Vida — 4ª Geração (T.A.V.)</strong>, comunidade kimbanguista afiliada, com sede em Calemba 2, junto à PEP — Kilamba Kiaxi, Luanda, Angola.',
+            'Responsável: a comunidade Templo Árvore da Vida (T.A.V.) — comunidade kimbanguista afiliada, Calemba 2, junto à PEP, Kilamba Kiaxi, Luanda. Contacto: <a href="mailto:temploarvoredavida@gmail.com">temploarvoredavida@gmail.com</a> · 931 089 204 · 921 227 093 · 948 226 809 · 945 125 149.'
           ]
         },
         {
@@ -886,8 +886,8 @@ if (typeof module !== 'undefined' && module.exports) {
         {
           h: '1. Qui nous sommes',
           p: [
-            'Ce site est le site officiel de la communauté <strong>Templo Árvore da Vida — 4ª Geração (T.A.V.)</strong>, Église kimbanguiste, située à Calemba 2, junto à PEP — Kilamba Kiaxi, Luanda, Angola.',
-            'Responsable : la communauté Templo Árvore da Vida (T.A.V.) — Église kimbanguiste en Angola, Calemba 2, junto à PEP, Kilamba Kiaxi, Luanda. Contact : <a href="mailto:temploarvoredavida@gmail.com">temploarvoredavida@gmail.com</a> · 931 089 204 · 921 227 093 · 948 226 809 · 945 125 149.'
+            'Ce site est le site officiel de la communauté <strong>Templo Árvore da Vida — 4ª Geração (T.A.V.)</strong>, communauté kimbanguiste affiliée, située à Calemba 2, junto à PEP — Kilamba Kiaxi, Luanda, Angola.',
+            'Responsable : la communauté Templo Árvore da Vida (T.A.V.) — communauté kimbanguiste affiliée, Calemba 2, junto à PEP, Kilamba Kiaxi, Luanda. Contact : <a href="mailto:temploarvoredavida@gmail.com">temploarvoredavida@gmail.com</a> · 931 089 204 · 921 227 093 · 948 226 809 · 945 125 149.'
           ]
         },
         {
@@ -959,8 +959,8 @@ if (typeof module !== 'undefined' && module.exports) {
         {
           h: '1. Bantu beto',
           p: [
-            'Site yayi kele site ya kimfumu ya kimvuka <strong>Templo Árvore da Vida — 4ª Geração (T.A.V.)</strong>, Nzo ya Nzambi Kimbanguiste, na Calemba 2, pene na PEP — Kilamba Kiaxi, Luanda, Angola.',
-            'Muntu ya ntete na kusunga mambu: kimvuka Templo Árvore da Vida (T.A.V.) — Nzo ya Nzambi Kimbanguiste na Angola, Calemba 2, pene na PEP, Kilamba Kiaxi, Luanda. Kusolusana: <a href="mailto:temploarvoredavida@gmail.com">temploarvoredavida@gmail.com</a> · 931 089 204 · 921 227 093 · 948 226 809 · 945 125 149.'
+            'Site yayi kele site ya kimfumu ya kimvuka <strong>Templo Árvore da Vida — 4ª Geração (T.A.V.)</strong>, kimvuka kia Kimbanguiste kele na boyokani, na Calemba 2, pene na PEP — Kilamba Kiaxi, Luanda, Angola.',
+            'Muntu ya ntete na kusunga mambu: kimvuka Templo Árvore da Vida (T.A.V.) — kimvuka kia Kimbanguiste kele na boyokani, Calemba 2, pene na PEP, Kilamba Kiaxi, Luanda. Kusolusana: <a href="mailto:temploarvoredavida@gmail.com">temploarvoredavida@gmail.com</a> · 931 089 204 · 921 227 093 · 948 226 809 · 945 125 149.'
           ]
         },
         {
@@ -1032,8 +1032,8 @@ if (typeof module !== 'undefined' && module.exports) {
         {
           h: '1. Biso nde banani',
           p: [
-            'Site oyo ezali site ya leta ya lingomba <strong>Templo Árvore da Vida — 4ª Geração (T.A.V.)</strong>, Ndako ya Nzambi Kimbanguiste, na Calemba 2, pene na PEP — Kilamba Kiaxi, Luanda, Angola.',
-            'Moto ya bokambi na mikapo: lingomba Templo Árvore da Vida (T.A.V.) — Ndako ya Nzambi Kimbanguiste na Angola, Calemba 2, pene na PEP, Kilamba Kiaxi, Luanda. Kobenga biso: <a href="mailto:temploarvoredavida@gmail.com">temploarvoredavida@gmail.com</a> · 931 089 204 · 921 227 093 · 948 226 809 · 945 125 149.'
+            'Site oyo ezali site ya leta ya lingomba <strong>Templo Árvore da Vida — 4ª Geração (T.A.V.)</strong>, lingomba ya Kimbanguiste oyo ekangami, na Calemba 2, pene na PEP — Kilamba Kiaxi, Luanda, Angola.',
+            'Moto ya bokambi na mikapo: lingomba Templo Árvore da Vida (T.A.V.) — lingomba ya Kimbanguiste oyo ekangami, Calemba 2, pene na PEP, Kilamba Kiaxi, Luanda. Kobenga biso: <a href="mailto:temploarvoredavida@gmail.com">temploarvoredavida@gmail.com</a> · 931 089 204 · 921 227 093 · 948 226 809 · 945 125 149.'
           ]
         },
         {

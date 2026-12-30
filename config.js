@@ -18,7 +18,7 @@ window.APP_CONFIG = Object.assign(
       fullName: 'Templo Árvore da Vida — 4ª Geração (T.A.V.)',
       sigle: 'T.A.V.',
       sigleFull: 'T.A.V. — 4ª Geração',
-      confession: 'Igreja Kimbanguista',
+      confession: 'Comunidade kimbanguista afiliada',
       country: 'Angola',
       city: 'Luanda',
       municipality: 'Kilamba Kiaxi',

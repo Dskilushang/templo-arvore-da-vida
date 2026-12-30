@@ -5,7 +5,7 @@
 ## 1. Vision du projet
 
 Site officiel de la communauté **Templo Árvore da Vida — 4ª Geração (T.A.V.)**,
-Igreja Kimbanguista, située à **Calemba 2, junto à PEP, Kilamba Kiaxi, Luanda (Angola)**,
+communauté kimbanguiste afiliada, située à **Calemba 2, junto à PEP, Kilamba Kiaxi, Luanda (Angola)**,
 sous la direction spirituelle du **Papa Simão Kimbangu Kiangani**. Verset : Apocalipse 22:14.
 Contacts officiels : 931 089 204 · 921 227 093 · 948 226 809 · 945 125 149 · temploarvoredavida@gmail.com.
 Lema : **Bolingo · Mibéko · Misala** (amour, commandements, œuvres).
@@ -153,7 +153,7 @@ Page `privacidade.html` (PT/FR), liée depuis le pied de page et sous le formula
 
 | Élément | Valeur retenue |
 |---|---|
-| Responsable | Comunidade Templo Árvore da Vida (T.A.V.) — Igreja Kimbanguista em Angola, Calemba 2, junto à PEP — Kilamba Kiaxi, Luanda (communauté religieuse, pas une association civile → aucun numéro d'enregistrement à faire figurer) |
+| Responsable | Comunidade Templo Árvore da Vida (T.A.V.) — comunidade kimbanguista afiliada, Calemba 2, junto à PEP — Kilamba Kiaxi, Luanda (communauté religieuse, pas une association civile → aucun numéro d'enregistrement à faire figurer) |
 | Contact droits | temploarvoredavida@gmail.com · 931 089 204 · 921 227 093 · 948 226 809 · 945 125 149 |
 | Données formulaire | nom, email, message, langue — **évaluées sous 7 jours** : messages sans valeur durable supprimés, les autres conservés tant qu'ils restent utiles (suppression possible à tout moment à la demande de l'auteur) |
 | Membres | nom, département, email, téléphone — non publics, accès admin seulement ; supprimés quand la personne quitte la communauté |
@@ -162,7 +162,7 @@ Page `privacidade.html` (PT/FR), liée depuis le pied de page et sous le formula
 | Cookies / analytics | aucun |
 | Droits | accès, rectification, suppression, retrait du consentement |
 
-Statut du responsable : **communauté religieuse** (Igreja Kimbanguista) — il n'y a pas d'association civile
+Statut du responsable : **communauté religieuse kimbanguiste afiliada** — il n'y a pas d'association civile
 donc pas de numéro d'enregistrement à indiquer. Les durées de conservation sont fixées par la communauté
 (7 jours d'évaluation pour les messages, appartenance pour les membres).
 
@@ -190,3 +190,15 @@ Deus Espírito Santo de Angola · 4ª Geração »**. Ce nom n'apparaissait null
 (seuls « T.A.V. — 4ª Geração » et le nom du leader étaient présents). Ajouté dans
 **Sobre nós → A nossa identidade** sous « Nome do templo / Nom du temple », dans les 4 langues,
 sans changer le nom de la communauté (Templo Árvore da Vida — 4ª Geração).
+
+### 4.7 Description officielle : « comunidade kimbanguista afiliada » (30/12/2026)
+
+Décision du responsable : le nom reste **Templo Árvore da Vida — 4ª Geração (T.A.V.)** ; la
+description devient **« comunidade kimbanguista afiliada »** (communauté kimbanguiste affiliée).
+Le T.A.V. partage la foi doctrinale du kimbanguisme, sous la direction spirituelle du Papa
+Simão Kimbangu Kiangani, mais **n'est pas une cellule officielle de l'Igreja Kimbanguista**.
+
+Remplacé partout (PT/FR/KG/LN) : `config.js` (`confession`), `i18n.js` (meta, tagline, badge,
+identité, histoire), `index.html`, `admin.html`, `404.html`, `privacidade.html`, `site.js`,
+`README.md`. L'histoire précise désormais le lien d'affiliation et le fait qu'il ne s'agit pas
+d'une cellule officielle.

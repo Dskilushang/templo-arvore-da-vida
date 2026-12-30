@@ -18,8 +18,8 @@
     document.documentElement.lang = currentLang;
     document.documentElement.setAttribute('data-lang', currentLang);
     document.title = t('meta.description').split(' — ')[0] + ' — ' +
-      (currentLang === 'pt' ? 'Igreja Kimbanguista em Calemba 2, Luanda'
-        : currentLang === 'fr' ? 'Église kimbanguiste à Calemba 2, Luanda'
+      (currentLang === 'pt' ? 'Comunidade Kimbanguista afiliada, Calemba 2, Luanda'
+        : currentLang === 'fr' ? 'Communauté kimbanguiste affiliée, Calemba 2, Luanda'
         : 'Calemba 2, Luanda');
 
     Utils.$$('[data-i18n]').forEach(function (el) {
