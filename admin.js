@@ -55,6 +55,7 @@
   }
 
   function pageTitle(page) {
+    if (page === 'bcmp') return 'BCMP — Structure et nominations';
     var keys = {
       dashboard: 'admin.dashboardTitle',
       contenu: 'nav.content',
@@ -65,8 +66,7 @@
       evenements: 'nav.events',
       groupes: 'nav.groups',
       inscriptions: 'admin.subscriptionsTitle',
-      'palavra-passe': 'admin.passwordTitle',
-      bcmp: 'BCMP — Structure et nominations'
+      'palavra-passe': 'admin.passwordTitle'
     };
     return t(keys[page] || 'admin.dashboardTitle');
   }
