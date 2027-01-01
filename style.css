@@ -576,6 +576,45 @@ a.ci-value:hover { color: var(--green-700); text-decoration: underline; }
 .login-subtitle { font-size: 14px; color: var(--muted); margin-bottom: 24px; }
 .login-form { display: grid; gap: 16px; text-align: left; }
 .login-form .field { gap: 6px; }
+.password-input-wrap { position: relative; display: flex; align-items: center; }
+.password-input-wrap input { padding-right: 54px; }
+.password-toggle {
+  position: absolute;
+  right: 4px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 44px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--green-800);
+  font-size: 19px;
+  cursor: pointer;
+}
+.password-toggle:hover { background: var(--green-100); }
+.password-toggle:focus-visible, .login-forgot-link:focus-visible {
+  outline: 3px solid rgba(227, 180, 72, 0.65);
+  outline-offset: 2px;
+}
+.login-forgot-link {
+  justify-self: center;
+  border: 0;
+  padding: 8px 10px;
+  background: transparent;
+  color: var(--green-700);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.login-forgot-link:hover { text-decoration: underline; }
+.login-reset-form { display: grid; gap: 16px; margin-top: 16px; text-align: left; }
+.login-reset-form[hidden] { display: none !important; }
+.login-form[hidden] { display: none !important; }
 .demo-hint {
   margin-top: 18px;
   font-size: 13px;
