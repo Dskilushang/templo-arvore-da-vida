@@ -806,6 +806,16 @@
 
     if (DataService.isConfigured() && window.supabaseClient) {
       try {
+        // Sécurité : ne jamais restaurer automatiquement une session admin
+        // lors d'une nouvelle ouverture/recharge de cette page.
+        // On efface uniquement la session locale de ce navigateur/appareil.
+        await window.supabaseClient.auth.signOut({ scope: 'local' });
+      } catch (error) {
+        console.error('Supabase Auth: impossible de réinitialiser la session locale', error);
+        showView('login');
+        return;
+      }
+      try {
         window.supabaseClient.auth.onAuthStateChange(function (event, sess) {
           // INITIAL_SESSION est émis par Supabase à l'initialisation du client.
           // Différer le rendu hors du callback Auth évite les appels Supabase
