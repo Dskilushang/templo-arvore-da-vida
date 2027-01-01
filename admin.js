@@ -177,6 +177,8 @@
 
   function bindPasswordVisibility(button, input) {
     if (!button || !input) return;
+    button.setAttribute('aria-label', t('admin.showPassword'));
+    button.setAttribute('title', t('admin.showPassword'));
     button.addEventListener('click', function () {
       var visible = input.type === 'password';
       input.type = visible ? 'text' : 'password';
