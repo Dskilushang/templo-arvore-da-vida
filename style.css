@@ -1561,3 +1561,18 @@ html[data-theme="dark"] .consent-row { color: var(--ink); }
 html[data-theme="dark"] .cf-lang, html[data-theme="dark"] .cf-tab { background: transparent; color: var(--ink-soft); }
 html[data-theme="dark"] .cf-tab.active { background: rgba(227,180,72,0.14); }
 html[data-theme="dark"] .cf-field input[type="text"], html[data-theme="dark"] .cf-field textarea, html[data-theme="dark"] .cf-search { background: rgba(255,255,255,0.04); }
+
+
+/* Administration institutionnelle du BCMP */
+.bcmp-form { display: grid; gap: 14px; }
+.bcmp-form select, .bcmp-form input, .bcmp-form textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--white);
+  color: var(--ink);
+  font: inherit;
+}
+.bcmp-form .btn { justify-self: start; }
+.bcmp-form .form-message { margin: 0; }
