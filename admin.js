@@ -772,18 +772,45 @@
     bindEvents();
     updateDemoHint();
 
+    // Afficher immédiatement l'écran de connexion : une lecture de session
+    // Supabase bloquée ne doit jamais laisser le spinner affiché indéfiniment.
+    showView('login');
+
+    if (DataService.isConfigured() && window.supabaseClient) {
+      try {
+        window.supabaseClient.auth.onAuthStateChange(function (event, sess) {
+          // INITIAL_SESSION est émis par Supabase à l'initialisation du client.
+          // Différer le rendu hors du callback Auth évite les appels Supabase
+          // imbriqués pendant que le verrou interne d'authentification est détenu.
+          if (event === 'INITIAL_SESSION' || event === 'SIGNED_IN') {
+            window.setTimeout(function () {
+              if (sess && sess.user) {
+                state.user = sess.user;
+                enterApp();
+              } else if (event === 'INITIAL_SESSION') {
+                state.user = null;
+                showView('login');
+              }
+            }, 0);
+          } else if (event === 'SIGNED_OUT') {
+            state.user = null;
+            showView('login');
+          }
+        });
+      } catch (error) {
+        console.error('Supabase Auth: écoute de session impossible', error);
+        showView('login');
+      }
+      return;
+    }
+
+    // Mode démo uniquement : il ne bloque pas sur Supabase.
     var session = await getSession();
     if (session) {
       state.user = session.user;
       enterApp();
     } else {
       showView('login');
-    }
-
-    if (DataService.isConfigured() && window.supabaseClient) {
-      window.supabaseClient.auth.onAuthStateChange(function (event, sess) {
-        if (!sess && event === 'SIGNED_OUT') showView('login');
-      });
     }
   }
 
