@@ -56,10 +56,45 @@
           </div>
           <div class="field">
             <label for="login-password" data-i18n="admin.password">Palavra-passe</label>
-            <input id="login-password" name="password" type="password" autocomplete="current-password" required>
+            <div class="password-input-wrap">
+              <input id="login-password" name="password" type="password" autocomplete="current-password" required>
+              <button type="button" class="password-toggle" id="login-password-toggle" aria-label="Mostrar palavra-passe" aria-pressed="false" title="Mostrar palavra-passe"><i class="bi bi-eye" aria-hidden="true"></i></button>
+            </div>
           </div>
           <button class="btn btn-primary btn-block" type="submit" id="login-submit" data-i18n="admin.login">Entrar</button>
+          <button type="button" class="login-forgot-link" id="forgot-password-btn" data-i18n="admin.forgotPassword">Esqueceu-se da palavra-passe?</button>
           <p class="form-message" id="login-message" hidden></p>
+        </form>
+
+        <form id="forgot-password-form" class="login-reset-form" hidden novalidate>
+          <p data-i18n="admin.resetIntro">Indique o endereço de email da sua conta para receber um link de recuperação.</p>
+          <div class="field">
+            <label for="reset-email" data-i18n="admin.email">Email</label>
+            <input id="reset-email" name="email" type="email" autocomplete="email" required>
+          </div>
+          <button class="btn btn-primary btn-block" type="submit" id="reset-email-submit" data-i18n="admin.resetSend">Enviar link de recuperação</button>
+          <button type="button" class="login-forgot-link" id="back-to-login-btn" data-i18n="admin.backToLogin">Voltar à ligação</button>
+          <p class="form-message" id="reset-email-message" hidden></p>
+        </form>
+
+        <form id="recovery-password-form" class="login-reset-form" hidden novalidate>
+          <p data-i18n="admin.resetPasswordIntro">Defina uma nova palavra-passe para a sua conta.</p>
+          <div class="field">
+            <label for="recovery-password" data-i18n="admin.newPassword">Nova palavra-passe</label>
+            <div class="password-input-wrap">
+              <input id="recovery-password" name="password" type="password" autocomplete="new-password" minlength="8" required>
+              <button type="button" class="password-toggle" data-toggle-password="recovery-password" aria-label="Mostrar palavra-passe" aria-pressed="false" title="Mostrar palavra-passe"><i class="bi bi-eye" aria-hidden="true"></i></button>
+            </div>
+          </div>
+          <div class="field">
+            <label for="recovery-password-confirm" data-i18n="admin.confirmPassword">Confirmar nova palavra-passe</label>
+            <div class="password-input-wrap">
+              <input id="recovery-password-confirm" name="confirm" type="password" autocomplete="new-password" minlength="8" required>
+              <button type="button" class="password-toggle" data-toggle-password="recovery-password-confirm" aria-label="Mostrar palavra-passe" aria-pressed="false" title="Mostrar palavra-passe"><i class="bi bi-eye" aria-hidden="true"></i></button>
+            </div>
+          </div>
+          <button class="btn btn-primary btn-block" type="submit" id="recovery-password-submit" data-i18n="admin.resetSave">Guardar nova palavra-passe</button>
+          <p class="form-message" id="recovery-password-message" hidden></p>
         </form>
 
         <p class="demo-hint" id="demo-hint" hidden data-i18n="admin.demoMode">Modo demonstração — dados locais, sem ligação ao Supabase.</p>
