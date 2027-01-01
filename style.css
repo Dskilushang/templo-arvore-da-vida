@@ -1576,3 +1576,7 @@ html[data-theme="dark"] .cf-field input[type="text"], html[data-theme="dark"] .c
 }
 .bcmp-form .btn { justify-self: start; }
 .bcmp-form .form-message { margin: 0; }
+
+
+/* Fix: l'écran de chargement ne doit plus réserver 100vh lorsqu'il est masqué. */
+.admin-view#view-loading[hidden] { display: none; }
