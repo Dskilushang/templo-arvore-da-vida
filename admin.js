@@ -56,6 +56,7 @@
 
   function pageTitle(page) {
     if (page === 'bcmp') return 'BCMP — Structure et nominations';
+    if (page === 'personnes') return 'Registre central des personnes';
     var keys = {
       dashboard: 'admin.dashboardTitle',
       contenu: 'nav.content',
@@ -218,6 +219,7 @@
       else if (page === 'contenu' && window.AdminContent) html = await window.AdminContent.render();
       else if (page === 'palavra-passe') html = renderPasswordPage();
       else if (page === 'bcmp' && window.BcmpAdmin) html = await window.BcmpAdmin.render();
+      else if (page === 'personnes' && window.PeopleAdmin) html = await window.PeopleAdmin.render();
       else if (page === 'inscriptions') html = await renderSubscriptions();
       else if (COLLECTIONS[page]) html = await renderCollection(page);
       else html = '<p class="empty">' + esc(t('admin.empty')) + '</p>';
@@ -229,6 +231,7 @@
     if (page === 'contenu' && window.AdminContent) window.AdminContent.bind();
     else if (page === 'palavra-passe') bindPasswordEvents();
     else if (page === 'bcmp' && window.BcmpAdmin) window.BcmpAdmin.bind();
+    else if (page === 'personnes' && window.PeopleAdmin) window.PeopleAdmin.bind();
     else if (page === 'inscriptions') bindSubscriptionsEvents();
     else if (COLLECTIONS[page]) bindCollectionEvents(page);
   }
@@ -333,6 +336,8 @@
     var activites = results[4].data || [];
     var rapports = results[5].data || [];
 
+    var institutionalSummary = window.PeopleAdmin ? await window.PeopleAdmin.dashboardSummary() : '';
+
     var statsHtml = [
       t('admin.stats.members'),
       t('admin.stats.activities'),
@@ -363,6 +368,7 @@
     return '' +
       (hadError ? '<div class="alert alert-error" role="alert">' + esc(t('admin.error')) + '</div>' : '') +
       '<section class="stats-grid">' + statsHtml + '</section>' +
+      institutionalSummary +
       '<section class="panel">' +
         '<h2 class="panel-title">' + esc(t('admin.nextActivities')) + '</h2>' +
         '<ul class="rows">' + activitiesHtml + '</ul>' +
