@@ -11,6 +11,14 @@
   var DEMO_SESSION_KEY = 'templo_demo_session';
   var DEMO_EMAIL = 'admin@temploarvoredavida.ao';
   var DEMO_PASSWORD = 'demo1234';
+  var AUTHORIZED_ADMIN_UIDS = [
+    '5e911b42-94ae-4146-98dc-19e34a1fe6be', // Leadership visionnaire
+    '54012610-365c-4693-9fc0-598c6f809e9e'  // Administrateur technique
+  ];
+
+  function isAuthorizedAdmin(user) {
+    return !!(user && user.id && AUTHORIZED_ADMIN_UIDS.indexOf(user.id) !== -1);
+  }
 
   var state = {
     user: null,
@@ -78,6 +86,10 @@
       try {
         var res = await window.supabaseClient.auth.getSession();
         if (res && res.data && res.data.session && res.data.session.user) {
+          if (!isAuthorizedAdmin(res.data.session.user)) {
+            await window.supabaseClient.auth.signOut();
+            return null;
+          }
           return { user: res.data.session.user, demo: false };
         }
       } catch (e) { /* ignore */ }
@@ -94,6 +106,10 @@
     if (DataService.isConfigured()) {
       var res = await window.supabaseClient.auth.signInWithPassword({ email: email, password: password });
       if (res.error) throw res.error;
+      if (!isAuthorizedAdmin(res.data.user)) {
+        await window.supabaseClient.auth.signOut();
+        throw new Error('unauthorized-admin-account');
+      }
       return { user: res.data.user, demo: false };
     }
     if (email.trim().toLowerCase() === DEMO_EMAIL && password === DEMO_PASSWORD) {
@@ -765,6 +781,12 @@
   }
 
   function enterApp() {
+    if (DataService.isConfigured() && !isAuthorizedAdmin(state.user)) {
+      state.user = null;
+      showView('login');
+      window.supabaseClient.auth.signOut();
+      return;
+    }
     var emailEl = Utils.$('#admin-user-email');
     if (emailEl) emailEl.textContent = (state.user && state.user.email) || '—';
     showView('app');
@@ -790,9 +812,13 @@
           // imbriqués pendant que le verrou interne d'authentification est détenu.
           if (event === 'INITIAL_SESSION' || event === 'SIGNED_IN') {
             window.setTimeout(function () {
-              if (sess && sess.user) {
+              if (sess && sess.user && isAuthorizedAdmin(sess.user)) {
                 state.user = sess.user;
                 enterApp();
+              } else if (sess && sess.user && !isAuthorizedAdmin(sess.user)) {
+                state.user = null;
+                showView('login');
+                window.supabaseClient.auth.signOut();
               } else if (event === 'INITIAL_SESSION') {
                 state.user = null;
                 showView('login');
