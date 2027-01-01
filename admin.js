@@ -143,6 +143,51 @@
     }
   }
 
+  function isRecoveryRedirect() {
+    return /(?:^|[?&])mode=recovery(?:&|$)/.test(window.location.search || '') ||
+      /(?:^|[&#])type=recovery(?:&|$)/.test(window.location.hash || '');
+  }
+
+  function showRecoveryForm() {
+    var loginForm = Utils.$('#loginForm');
+    var forgotForm = Utils.$('#forgot-password-form');
+    var recoveryForm = Utils.$('#recovery-password-form');
+    var title = Utils.$('.login-title');
+    var subtitle = Utils.$('.login-subtitle');
+    if (loginForm) loginForm.hidden = true;
+    if (forgotForm) forgotForm.hidden = true;
+    if (recoveryForm) recoveryForm.hidden = false;
+    if (title) title.textContent = t('admin.resetPasswordTitle');
+    if (subtitle) subtitle.textContent = t('admin.resetPasswordIntro');
+    showView('login');
+  }
+
+  function showLoginForm() {
+    var loginForm = Utils.$('#loginForm');
+    var forgotForm = Utils.$('#forgot-password-form');
+    var recoveryForm = Utils.$('#recovery-password-form');
+    var title = Utils.$('.login-title');
+    var subtitle = Utils.$('.login-subtitle');
+    if (loginForm) loginForm.hidden = false;
+    if (forgotForm) forgotForm.hidden = true;
+    if (recoveryForm) recoveryForm.hidden = true;
+    if (title) title.textContent = t('admin.loginTitle');
+    if (subtitle) subtitle.textContent = t('admin.loginSubtitle');
+  }
+
+  function bindPasswordVisibility(button, input) {
+    if (!button || !input) return;
+    button.addEventListener('click', function () {
+      var visible = input.type === 'password';
+      input.type = visible ? 'text' : 'password';
+      button.setAttribute('aria-pressed', visible ? 'true' : 'false');
+      button.setAttribute('aria-label', visible ? t('admin.hidePassword') : t('admin.showPassword'));
+      button.setAttribute('title', visible ? t('admin.hidePassword') : t('admin.showPassword'));
+      var icon = button.querySelector('i');
+      if (icon) icon.className = visible ? 'bi bi-eye-slash' : 'bi bi-eye';
+    });
+  }
+
   /* ---------- Définitions des collections (CRUD) ---------- */
   var JOUR_OPTIONS = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
 
@@ -752,7 +797,99 @@
       });
     }
 
-    Utils.$$('.admin-nav-item').forEach(function (btn) {
+    bindPasswordVisibility(Utils.$('#login-password-toggle'), Utils.$('#login-password'));
+    Utils.$('.password-toggle[data-toggle-password]').forEach(function (button) {
+      bindPasswordVisibility(button, Utils.$('#' + button.getAttribute('data-toggle-password')));
+    });
+
+    var forgotButton = Utils.$('#forgot-password-btn');
+    var forgotForm = Utils.$('#forgot-password-form');
+    var backButton = Utils.$('#back-to-login-btn');
+    if (forgotButton && forgotForm) {
+      forgotButton.addEventListener('click', function () {
+        var emailInput = Utils.$('#login-email');
+        var resetEmail = Utils.$('#reset-email');
+        if (emailInput && resetEmail && emailInput.value) resetEmail.value = emailInput.value;
+        if (loginForm) loginForm.hidden = true;
+        forgotForm.hidden = false;
+        if (resetEmail) resetEmail.focus();
+      });
+    }
+    if (backButton) backButton.addEventListener('click', showLoginForm);
+
+    if (forgotForm) {
+      forgotForm.addEventListener('submit', async function (event) {
+        event.preventDefault();
+        var email = (Utils.$('#reset-email').value || '').trim();
+        var message = Utils.$('#reset-email-message');
+        var button = Utils.$('#reset-email-submit');
+        Utils.hideMessage(message);
+        if (!DataService.isConfigured() || !window.supabaseClient) {
+          Utils.showMessage(message, t('admin.resetUnavailable'), 'error');
+          return;
+        }
+        if (button) button.disabled = true;
+        try {
+          var redirect = new URL(window.location.href);
+          redirect.search = '?mode=recovery';
+          redirect.hash = '';
+          var result = await window.supabaseClient.auth.resetPasswordForEmail(email, {
+            redirectTo: redirect.toString()
+          });
+          if (result.error) throw result.error;
+          Utils.showMessage(message, t('admin.resetEmailSent'), 'success');
+        } catch (error) {
+          console.error('Supabase password recovery:', error);
+          Utils.showMessage(message, t('admin.resetError'), 'error');
+        } finally {
+          if (button) button.disabled = false;
+        }
+      });
+    }
+
+    var recoveryForm = Utils.$('#recovery-password-form');
+    if (recoveryForm) {
+      recoveryForm.addEventListener('submit', async function (event) {
+        event.preventDefault();
+        var password = Utils.$('#recovery-password').value;
+        var confirm = Utils.$('#recovery-password-confirm').value;
+        var message = Utils.$('#recovery-password-message');
+        var button = Utils.$('#recovery-password-submit');
+        Utils.hideMessage(message);
+        if (password.length < 8) {
+          Utils.showMessage(message, t('admin.passwordTooShort'), 'error');
+          return;
+        }
+        if (password !== confirm) {
+          Utils.showMessage(message, t('admin.passwordMismatch'), 'error');
+          return;
+        }
+        if (!window.supabaseClient) {
+          Utils.showMessage(message, t('admin.resetUnavailable'), 'error');
+          return;
+        }
+        if (button) button.disabled = true;
+        try {
+          var updated = await window.supabaseClient.auth.updateUser({ password: password });
+          if (updated.error) throw updated.error;
+          await window.supabaseClient.auth.signOut({ scope: 'local' });
+          state.user = null;
+          showLoginForm();
+          var loginMessage = Utils.$('#login-message');
+          Utils.showMessage(loginMessage, t('admin.resetSuccess'), 'success');
+          var cleanUrl = window.location.pathname;
+          window.history.replaceState({}, document.title, cleanUrl);
+          recoveryMode = false;
+        } catch (error) {
+          console.error('Supabase password update:', error);
+          Utils.showMessage(message, t('admin.resetError'), 'error');
+        } finally {
+          if (button) button.disabled = false;
+        }
+      });
+    }
+
+    Utils.$('.admin-nav-item').forEach(function (btn) {
       btn.addEventListener('click', function () {
         state.editing = null;
         renderPage(btn.dataset.page);
@@ -794,30 +931,46 @@
     renderPage('dashboard');
   }
 
+  var recoveryMode = false;
+
   async function init() {
     currentLang = initialLang();
     applyTranslations();
     bindEvents();
     updateDemoHint();
+    recoveryMode = isRecoveryRedirect();
 
     // Afficher immédiatement l'écran de connexion : une lecture de session
     // Supabase bloquée ne doit jamais laisser le spinner affiché indéfiniment.
     showView('login');
 
     if (DataService.isConfigured() && window.supabaseClient) {
-      try {
-        // Sécurité : ne jamais restaurer automatiquement une session admin
-        // lors d'une nouvelle ouverture/recharge de cette page.
-        // On efface uniquement la session locale de ce navigateur/appareil.
-        await window.supabaseClient.auth.signOut({ scope: 'local' });
-      } catch (error) {
-        console.error('Supabase Auth: impossible de réinitialiser la session locale', error);
-        showView('login');
-        return;
+      if (!recoveryMode) {
+        try {
+          // En ouverture normale, exiger une nouvelle connexion locale.
+          await window.supabaseClient.auth.signOut({ scope: 'local' });
+        } catch (error) {
+          console.error('Supabase Auth: impossible de réinitialiser la session locale', error);
+          showView('login');
+          return;
+        }
       }
       try {
         window.supabaseClient.auth.onAuthStateChange(function (event, sess) {
-          // INITIAL_SESSION est émis par Supabase à l'initialisation du client.
+          if (event === 'PASSWORD_RECOVERY') {
+            window.setTimeout(showRecoveryForm, 0);
+            return;
+          }
+          if (recoveryMode && event === 'INITIAL_SESSION') {
+            window.setTimeout(function () {
+              if (sess && sess.user) showRecoveryForm();
+              else {
+                showLoginForm();
+                Utils.showMessage(Utils.$('#login-message'), t('admin.resetInvalidLink'), 'error');
+              }
+            }, 0);
+            return;
+          }
           // Différer le rendu hors du callback Auth évite les appels Supabase
           // imbriqués pendant que le verrou interne d'authentification est détenu.
           if (event === 'INITIAL_SESSION' || event === 'SIGNED_IN') {
