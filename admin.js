@@ -65,6 +65,7 @@
   function pageTitle(page) {
     if (page === 'bcmp') return 'BCMP — Structure et nominations';
     if (page === 'personnes') return 'Registre central des personnes';
+    if (page === 'nominations') return 'Nominations institutionnelles';
     var keys = {
       dashboard: 'admin.dashboardTitle',
       contenu: 'nav.content',
@@ -283,6 +284,7 @@
       else if (page === 'palavra-passe') html = renderPasswordPage();
       else if (page === 'bcmp' && window.BcmpAdmin) html = await window.BcmpAdmin.render();
       else if (page === 'personnes' && window.PeopleAdmin) html = await window.PeopleAdmin.render();
+      else if (page === 'nominations' && window.NominationsAdmin) html = await window.NominationsAdmin.render();
       else if (page === 'inscriptions') html = await renderSubscriptions();
       else if (COLLECTIONS[page]) html = await renderCollection(page);
       else html = '<p class="empty">' + esc(t('admin.empty')) + '</p>';
@@ -295,6 +297,7 @@
     else if (page === 'palavra-passe') bindPasswordEvents();
     else if (page === 'bcmp' && window.BcmpAdmin) window.BcmpAdmin.bind();
     else if (page === 'personnes' && window.PeopleAdmin) window.PeopleAdmin.bind();
+    else if (page === 'nominations' && window.NominationsAdmin) window.NominationsAdmin.bind();
     else if (page === 'inscriptions') bindSubscriptionsEvents();
     else if (COLLECTIONS[page]) bindCollectionEvents(page);
   }
@@ -926,6 +929,8 @@
       window.supabaseClient.auth.signOut();
       return;
     }
+    var nominationsNav = Utils.$('#nav-nominations');
+    if (nominationsNav) nominationsNav.hidden = !state.user || state.user.id !== '5e911b42-94ae-4146-98dc-19e34a1fe6be';
     var emailEl = Utils.$('#admin-user-email');
     if (emailEl) emailEl.textContent = (state.user && state.user.email) || '—';
     showView('app');
