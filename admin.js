@@ -956,16 +956,8 @@
     // L'écran de connexion est affiché avant tout appel réseau à Supabase.
 
     if (DataService.isConfigured() && window.supabaseClient) {
-      if (!recoveryMode) {
-        try {
-          // En ouverture normale, exiger une nouvelle connexion locale.
-          await window.supabaseClient.auth.signOut({ scope: 'local' });
-        } catch (error) {
-          console.error('Supabase Auth: impossible de réinitialiser la session locale', error);
-          showView('login');
-          return;
-        }
-      }
+      // Ne pas déconnecter l'utilisateur au chargement : Supabase restaure
+      // la session persistée et INITIAL_SESSION décide de la vue à afficher.
       try {
         window.supabaseClient.auth.onAuthStateChange(function (event, sess) {
           if (event === 'PASSWORD_RECOVERY') {
