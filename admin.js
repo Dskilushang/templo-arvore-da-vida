@@ -800,7 +800,7 @@
     }
 
     bindPasswordVisibility(Utils.$('#login-password-toggle'), Utils.$('#login-password'));
-    Utils.$('.password-toggle[data-toggle-password]').forEach(function (button) {
+    Utils.$$('.password-toggle[data-toggle-password]').forEach(function (button) {
       bindPasswordVisibility(button, Utils.$('#' + button.getAttribute('data-toggle-password')));
     });
 
