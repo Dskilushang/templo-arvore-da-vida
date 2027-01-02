@@ -936,15 +936,24 @@
   var recoveryMode = false;
 
   async function init() {
-    currentLang = initialLang();
-    applyTranslations();
-    bindEvents();
-    updateDemoHint();
-    recoveryMode = isRecoveryRedirect();
-
-    // Afficher immédiatement l'écran de connexion : une lecture de session
-    // Supabase bloquée ne doit jamais laisser le spinner affiché indéfiniment.
+    // Ne jamais laisser l'écran de chargement visible si une étape secondaire
+    // d'initialisation (langue, traduction ou liaison d'événements) échoue.
     showView('login');
+    try {
+      currentLang = initialLang();
+      applyTranslations();
+      bindEvents();
+      updateDemoHint();
+      recoveryMode = isRecoveryRedirect();
+    } catch (initError) {
+      console.error('T.A.V. admin initialization:', initError);
+      showView('login');
+      var loginMessage = Utils.$('#login-message');
+      Utils.showMessage(loginMessage, 'Não foi possível inicializar o painel. Atualize a página e tente novamente.', 'error');
+      return;
+    }
+
+    // L'écran de connexion est affiché avant tout appel réseau à Supabase.
 
     if (DataService.isConfigured() && window.supabaseClient) {
       if (!recoveryMode) {
