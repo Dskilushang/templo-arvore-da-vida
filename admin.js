@@ -891,7 +891,7 @@
       });
     }
 
-    Utils.$('.admin-nav-item').forEach(function (btn) {
+    Utils.$$('.admin-nav-item').forEach(function (btn) {
       btn.addEventListener('click', function () {
         state.editing = null;
         renderPage(btn.dataset.page);
